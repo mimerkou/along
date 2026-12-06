@@ -4,7 +4,7 @@
    Brand vocabulary as mechanics: the Dot is an aperture, the o–n connection
    is a mask, the Shared Path is progress. */
 
-.proto-b { background: var(--cocoa); }
+.proto-b { --b-immersive: var(--olive); --b-immersive-deep: #535D3F; background: var(--b-immersive); }
 .proto-b main { background: var(--parchment); }
 
 /* ---------- Type voice ---------- */
@@ -30,7 +30,7 @@
 }
 .b-header[data-over="light"] { color: var(--cocoa); }
 .b-header.is-scrolled[data-over="light"] { background: var(--parchment); box-shadow: 0 1px 0 var(--cocoa-14); }
-.b-header.is-scrolled[data-over="dark"] { background: rgb(58 48 44 / .86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.b-header.is-scrolled[data-over="dark"] { background: rgb(102 114 78 / .94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .b-header__logo { position: relative; width: 112px; height: 42px; }
 .b-header__logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: left center; transition: opacity var(--t-mid) var(--ease-out); }
 .b-header .logo-dark { opacity: 0; }
@@ -66,7 +66,7 @@
 
 /* Mobile menu */
 .b-menu {
-  position: fixed; inset: 0; z-index: 120; background: var(--cocoa); color: var(--parchment);
+  position: fixed; inset: 0; z-index: 120; background: var(--b-immersive); color: var(--parchment);
   opacity: 0; transition: opacity var(--t-mid) var(--ease-out); overscroll-behavior: contain; overflow-y: auto;
 }
 .b-menu.is-open { opacity: 1; }
@@ -82,7 +82,7 @@
 html.menu-open { overflow: hidden; }
 
 /* ================= 2. Hero · Dot Aperture ================= */
-.b-hero { position: relative; height: 270vh; background: var(--cocoa); color: var(--parchment); }
+.b-hero { position: relative; height: 270vh; background: var(--b-immersive); color: var(--parchment); }
 .b-hero__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .b-hero__film {
   position: absolute; inset: 0; z-index: 1;
@@ -181,7 +181,7 @@ html.menu-open { overflow: hidden; }
 }
 
 /* ================= 4. Character Reels ================= */
-.b-reels { position: relative; background: var(--cocoa); color: var(--parchment); }
+.b-reels { position: relative; background: var(--b-immersive); color: var(--parchment); }
 .b-reels__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .b-reels__track {
   display: flex; height: 100%; width: max-content; align-items: stretch;
@@ -213,7 +213,7 @@ html.menu-open { overflow: hidden; }
 
 .b-reel--pair { width: 96vw; }
 .b-reel--pair .b-reel__frame--main { left: 4vw; top: calc(var(--header-h) + 2rem); width: 54vw; aspect-ratio: 16 / 10; max-height: 62vh; }
-.b-reel--pair .b-reel__frame--detail { left: calc(4vw + 46vw); top: 46vh; width: 17vw; aspect-ratio: 4 / 5; z-index: 2; box-shadow: 0 0 0 10px var(--cocoa); }
+.b-reel--pair .b-reel__frame--detail { left: calc(4vw + 46vw); top: 46vh; width: 17vw; aspect-ratio: 4 / 5; z-index: 2; box-shadow: 0 0 0 10px var(--b-immersive); }
 .b-reel--pair .b-reel__text { position: absolute; left: 72vw; top: calc(var(--header-h) + 2rem); width: 20vw; }
 .b-reel__word--end { position: absolute; right: 2vw; bottom: 3.2rem; font-size: clamp(4rem, 10vw, 10rem); color: var(--parch-12); }
 
@@ -237,7 +237,7 @@ html.menu-open { overflow: hidden; }
     position: relative; inset: auto; width: 100%; max-height: none; aspect-ratio: 4 / 5;
   }
   .b-reel--wide .b-reel__frame { aspect-ratio: 4 / 3; }
-  .b-reel--pair .b-reel__frame--detail { position: absolute; left: auto; right: 0; top: calc(84vw * 1.25 - 30vw); width: 34vw; box-shadow: 0 0 0 6px var(--cocoa); }
+  .b-reel--pair .b-reel__frame--detail { position: absolute; left: auto; right: 0; top: calc(84vw * 1.25 - 30vw); width: 34vw; box-shadow: 0 0 0 6px var(--b-immersive); }
   .b-reel__text, .b-reel--wide .b-reel__text, .b-reel--tall .b-reel__text, .b-reel--pair .b-reel__text { position: static; width: auto; }
   .b-reel--wide .b-reel__word { position: relative; left: auto; top: auto; font-size: 18vw; margin-bottom: -.42em; z-index: 2; }
   .b-reel--tall .b-reel__vword { position: absolute; left: auto; right: -.1em; top: 0; bottom: auto; height: calc(84vw * 1.25); font-size: 16vw; z-index: 2; color: var(--parchment); }
@@ -252,10 +252,10 @@ html.menu-open { overflow: hidden; }
 /* Founder · the human reveal (Stage 02.1) */
 .b-founder { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 6vw, 7rem); align-items: center; }
 .b-founder__portrait { margin: 0; }
-.b-founder__mask { position: relative; aspect-ratio: 4 / 5; max-height: 82svh; overflow: hidden; background: var(--cocoa); }
+.b-founder__mask { position: relative; aspect-ratio: 4 / 5; max-height: 82svh; overflow: hidden; background: var(--b-immersive); }
 .b-founder__ph { position: absolute; inset: -6% 0; display: grid; place-items: center; transform: translate3d(0, calc((.5 - var(--p, .5)) * 8%), 0); }
 .b-founder__ph img { width: 30%; opacity: .9; }
-.b-founder__phlabel { position: absolute; left: 1rem; bottom: 1rem; font-size: .625rem; color: var(--parch-64); }
+.b-founder__phlabel { position: absolute; left: 1rem; bottom: 1rem; font-size: .625rem; color: var(--parchment); }
 .b-founder__text { display: grid; gap: var(--s-3); max-width: 40rem; }
 .b-founder__title { font-size: clamp(2.2rem, 1rem + 3.4vw, 4.6rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.02; }
 .b-founder__line { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
@@ -299,7 +299,7 @@ html.menu-open { overflow: hidden; }
 @media (max-width: 699px) { .b-founder { grid-template-columns: 1fr; } .b-founder__mask { aspect-ratio: 4 / 4.4; } }
 
 /* ================= 6. Trips & Events · Programme ================= */
-.b-trips { position: relative; padding: var(--s-6) var(--gutter); background: var(--cocoa); color: var(--parchment); }
+.b-trips { position: relative; padding: var(--s-6) var(--gutter); background: var(--b-immersive); color: var(--parchment); }
 .b-trips__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s-3); margin-bottom: var(--s-4); }
 .b-trips__title { font-size: var(--fs-display); }
 .b-filter { display: inline-flex; gap: .35rem; padding: .3rem; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--parch-24); }
@@ -375,7 +375,7 @@ html.menu-open { overflow: hidden; }
 }
 
 /* ================= 7. Closing ================= */
-.b-close { position: relative; overflow: hidden; padding: var(--s-6) var(--gutter) var(--s-4); background: var(--cocoa); color: var(--parchment); min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-5); }
+.b-close { position: relative; overflow: hidden; padding: var(--s-6) var(--gutter) var(--s-4); background: var(--b-immersive); color: var(--parchment); min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-5); }
 .b-close__aperture {
   position: absolute; inset: 0; z-index: 0; clip-path: circle(var(--cr, 0px) at var(--ccx, 70%) var(--ccy, 40%));
 }
@@ -413,3 +413,27 @@ html.menu-open { overflow: hidden; }
 }
 @media (min-width: 900px) and (max-width: 1039px) { .b-row__title { font-size: clamp(2rem, 4.1vw, 2.6rem); } }
 .b-nowrap { white-space: nowrap; }
+
+/* ================= Olive Grove edition (Stage 02.1) =================
+   Olive is B's immersive surface. Parchment on Olive is 4.54:1, so text on
+   Olive is always full Parchment (hierarchy comes from size, weight and
+   tracking, not opacity), and Sienna marks switch to Parchment there because
+   Sienna on Olive is only 1.26:1. */
+.proto-b [data-tone="dark"], .b-header[data-over="dark"] {
+  --parch-80: var(--parchment); --parch-64: var(--parchment); --b-accent: var(--parchment);
+}
+.proto-b [data-tone="dark"] .b-dot, .proto-b [data-tone="dark"] .b-eyebrow__dot,
+.proto-b [data-tone="dark"] .b-reels__path i, .proto-b [data-tone="dark"] .b-preview__dot,
+.proto-b [data-tone="dark"] .b-row--feature .b-row__title::after,
+.proto-b [data-tone="dark"] .tline::after,
+.b-header[data-over="dark"] .b-nav a::after, .b-header[data-over="dark"] .b-menu-btn__dots i:last-child { background: var(--parchment); }
+.b-header[data-over="dark"] .lang a, .b-header[data-over="dark"] .lang span { opacity: 1; }
+.b-header[data-over="dark"] .lang a[aria-current] { text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1.5px; }
+/* index: no opacity dimming on Olive; the hovered row deepens instead */
+.b-programme__list:hover .b-row:not(:hover), .b-programme__list:focus-within .b-row:not(:focus-within) { opacity: 1; }
+.b-row { transition: background-color var(--t-mid) var(--ease-out); }
+.b-row:hover, .b-row:focus-within { background: var(--b-immersive-deep); }
+@media (min-width: 900px) { .b-row { margin-inline: -1rem; padding-inline: 1rem; } }
+.b-row--event .b-row__title { color: var(--parchment); font-style: normal; }
+.b-row__status { color: var(--parchment); }
+.b-reel__word--end { color: rgb(247 240 229 / .16); }
