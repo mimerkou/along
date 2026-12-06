@@ -111,16 +111,16 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { size(); A.refresh(); });
   }
 
-  /* ---------- Statement: lines are inked in as they pass ---------- */
-  var ink = document.querySelector(".b-ink");
-  if (ink) {
-    var lines = ink.querySelectorAll(".b-ink__line");
-    A.onScene(ink, function (p, el, isStatic) {
-      lines.forEach(function (line, i) {
-        var o = isStatic ? 1 : 0.18 + 0.82 * A.range(p, 0.28 + i * 0.07, 0.42 + i * 0.07);
-        line.style.setProperty("--o", o.toFixed(3));
-      });
-    });
+  /* ---------- Founder: the human reveal (mask, lines, then words) ---------- */
+  var founder = document.querySelector("[data-founder]");
+  if (founder) {
+    if (A.rm || !("IntersectionObserver" in window)) founder.classList.add("is-in");
+    else {
+      var fio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { founder.classList.add("is-in"); fio.disconnect(); } });
+      }, { threshold: 0.28 });
+      fio.observe(founder);
+    }
   }
 
   /* ---------- Programme: filter + aperture lens preview ---------- */
@@ -134,19 +134,47 @@
         rows.forEach(function (r) { r.classList.toggle("is-hidden", f !== "all" && r.dataset.kind !== f); });
       });
     });
-    var lens = prog.querySelector("[data-lens]"), lensImg = prog.querySelector("[data-lens-img]");
-    function show(row) {
-      if (lensImg.getAttribute("src") !== row.dataset.img) lensImg.src = row.dataset.img;
-      var r = row.getBoundingClientRect(), b = prog.getBoundingClientRect();
-      lens.style.setProperty("--ly", (r.top - b.top + r.height / 2) + "px");
-      lens.classList.add("is-on");
+    /* Reserved preview column: two layers cross-open through a circular aperture */
+    var preview = prog.querySelector("[data-preview]");
+    if (preview) {
+      var layers = preview.querySelectorAll("[data-layer]"),
+          capDate = preview.querySelector("[data-cap-date]"), capTitle = preview.querySelector("[data-cap-title]"),
+          idle = { date: capDate.textContent, title: capTitle.textContent };
+      var top = -1, current = null, hideT = 0, underT = 0;
+      var show = function (row) {
+        clearTimeout(hideT);
+        if (current === row) return;
+        current = row;
+        var next = top === 0 ? 1 : 0, prev = top, L = layers[next];
+        L.querySelector("img").src = row.dataset.img;
+        L.style.zIndex = 2;
+        if (prev > -1) layers[prev].style.zIndex = 1;
+        L.classList.remove("is-on"); void L.offsetWidth; L.classList.add("is-on");
+        top = next;
+        clearTimeout(underT);
+        underT = setTimeout(function () { if (prev > -1 && prev !== top) layers[prev].classList.remove("is-on"); }, 750);
+        capDate.textContent = row.querySelector(".b-row__date").textContent;
+        capTitle.textContent = row.querySelector(".b-row__title").textContent;
+        preview.classList.add("is-active");
+      };
+      var hide = function () {
+        current = null;
+        layers.forEach(function (l) { l.classList.remove("is-on"); });
+        capDate.textContent = idle.date; capTitle.textContent = idle.title;
+        preview.classList.remove("is-active");
+      };
+      var soon = function () { clearTimeout(hideT); hideT = setTimeout(hide, 120); };
+      rows.forEach(function (row) {
+        row.addEventListener("mouseenter", function () { show(row); });
+        row.addEventListener("focusin", function () { show(row); });
+      });
+      var index = prog.querySelector(".b-programme__index");
+      index.addEventListener("mouseleave", soon);
+      index.addEventListener("focusout", function (e) { if (!index.contains(e.relatedTarget)) soon(); });
+      document.querySelectorAll(".b-filter button").forEach(function (btn) {
+        btn.addEventListener("click", function () { if (current && current.classList.contains("is-hidden")) hide(); });
+      });
     }
-    rows.forEach(function (row) {
-      row.addEventListener("mouseenter", function () { show(row); });
-      row.addEventListener("focusin", function () { show(row); });
-    });
-    prog.addEventListener("mouseleave", function () { lens.classList.remove("is-on"); });
-    prog.addEventListener("focusout", function (e) { if (!prog.contains(e.relatedTarget)) lens.classList.remove("is-on"); });
   }
 
   /* ---------- Closing: the final dot opens one last time ---------- */
