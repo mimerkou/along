@@ -285,7 +285,8 @@ html:has(.page-stories) { scroll-behavior: smooth; }
   .sc-essay[data-n="1"] .sc-fig--1 .sc-frame { aspect-ratio: 4 / 5 !important; }
   .sc-essay .sc-fig--2, .sc-essay .sc-fig--3 { grid-column: span 3 !important; }
   .sc-essay .sc-fig--2 .sc-frame, .sc-essay .sc-fig--3 .sc-frame { aspect-ratio: 3 / 4 !important; }
-  .sc-essay .sc-fig--4 { display: none; }
+  .sc-essay[data-n="4"] .sc-fig--2, .sc-essay[data-n="4"] .sc-fig--3, .sc-essay[data-n="4"] .sc-fig--4 { grid-column: span 2 !important; margin-top: 0 !important; }
+  .sc-essay[data-n="4"] .sc-fig--4 .sc-frame { aspect-ratio: 3 / 4 !important; }
   .sc-essay[data-n="2"] .sc-fig--2 { grid-column: 3 / -1 !important; }
   .sc-facts { grid-template-columns: repeat(3, auto); justify-content: start; gap: 1.2rem; }
   .sc-key { margin-top: 1.6rem; }
