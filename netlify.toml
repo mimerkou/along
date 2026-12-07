@@ -17,3 +17,9 @@
   for = "/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+
+[[redirects]]
+  from = "/design-lab/chapter/*"
+  to = "/design-lab/"
+  status = 301
+  force = true

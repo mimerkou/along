@@ -1,9 +1,9 @@
-/* along. — Design Lab · «Το επόμενο κεφάλαιο» (Stage 03.5). Temporary, isolated; nothing here reaches the root page.
+/* along. — Design Lab · «Το επόμενο κεφάλαιο» (Stage 03.5), served at /design-lab/. Temporary, isolated; nothing here reaches the root page.
    Renders one of three proposals into #trips before shared/engine.js and b.js run. «current» keeps the live markup. */
 (function () {
   "use strict";
   var d = document.documentElement, V = d.dataset.v, S = d.dataset.s;
-  var M = "../../shared/media/";
+  var M = "../shared/media/";
   var sec = document.getElementById("trips");
   if (!sec) return;
 
@@ -176,5 +176,6 @@
     var b = e.target.closest("button"); if (!b || b.disabled) return;
     go(b.dataset.v || V, b.dataset.s || S);
   });
-  if (location.hash === "#trips") window.addEventListener("load", function () { setTimeout(function () { sec.scrollIntoView(); }, 60); });
+  /* the lab is about one section: open straight on it */
+  window.addEventListener("load", function () { setTimeout(function () { sec.scrollIntoView(); }, 60); });
 })();

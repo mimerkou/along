@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>along. · Design Lab (προσωρινό)</title>
-<meta name="description" content="Προσωρινό εργαστήριο σύγκρισης concepts για το along. Δεν είναι μέρος του site.">
+<title>along. · Design Lab · Το επόμενο κεφάλαιο</title>
+<meta name="description" content="Visual concept prototype B για το along. — travel &amp; beyond. Placeholder υλικό, όχι τελικό site.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#66724E">
 <link rel="icon" href="../shared/brand/favicon.ico" sizes="any">
@@ -12,21 +12,19 @@
 <link rel="alternate" hreflang="el" href="./">
 <link rel="preload" href="../shared/fonts/manrope-greek.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../shared/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../shared/media/film-poster.webp" as="image" fetchpriority="high">
-<script>document.documentElement.className='js'+(matchMedia('(prefers-reduced-motion: reduce)').matches?' rm':'');
-(function(){var q=new URLSearchParams(location.search),d=document.documentElement,
-ok={hero:['h0','h1','h2','h3','h4','h5','h6','h7'],te:['existing','a','b','c'],s:['one','mixed','many','none']},def={hero:'h7',te:'b',s:'one'};
-for(var k in ok){var v=q.get(k);d.dataset[k]=ok[k].indexOf(v)>-1?v:def[k];}})();</script>
+<link rel="preload" href="../shared/media/teide-1600.webp" as="image" imagesrcset="../shared/media/teide-800.webp 800w, ../shared/media/teide-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
+<script>document.documentElement.className='js'+(matchMedia('(prefers-reduced-motion: reduce)').matches?' rm':'');</script>
 <link rel="stylesheet" href="../shared/base.css">
+<script>(function(){var q=new URLSearchParams(location.search),d=document.documentElement,v=q.get("v"),s=q.get("s");d.dataset.v=["current","n1","n2","n3"].indexOf(v)>-1?v:"n1";d.dataset.s=["0","1","5","20"].indexOf(s)>-1?s:"1";})();</script>
 <link rel="stylesheet" href="../b.css">
-<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="chapter.css">
 </head>
 <body class="proto-b">
 <a class="skip-link" href="#main">Μετάβαση στο περιεχόμενο</a>
 
 <!-- ============ 1. Header ============ -->
 <header class="b-header" data-header data-over="dark">
-  <a class="b-header__logo" href="../" aria-label="along. — αρχική">
+  <a class="b-header__logo" href="./" aria-label="along. — αρχική">
     <img class="logo-light" src="../shared/brand/along-wordmark-parchment-trace.svg" alt="" width="968" height="359">
     <img class="logo-dark" src="../shared/brand/along-wordmark-olive-trace.svg" alt="" width="968" height="359">
   </a>
@@ -67,55 +65,15 @@ for(var k in ok){var v=q.get(k);d.dataset[k]=ok[k].indexOf(v)>-1?v:def[k];}})();
 
 <main id="main">
 
-<!-- ============ 2. Hero · Dot Aperture ============ -->
-<section class="b-hero" data-scene="pin" data-tone="dark" aria-labelledby="b-hero-title">
-  <div class="b-hero__stage">
-    <div class="b-hero__film" aria-hidden="false">
-      <video id="b-film" class="cover" data-autoplay autoplay muted loop playsinline preload="metadata" poster="../shared/media/film-poster.webp" aria-label="Placeholder film: στιγμές ταξιδιού, θάλασσα, βουνό, παρέα">
-        <source src="../shared/media/film-1280.mp4" type="video/mp4">
-      </video>
-      <p class="b-hero__subtitle" aria-hidden="true">Είτε ξεκινάς μόνος είτε με την παρέα σου, υπάρχει πάντα χώρος για σένα.</p>
-    </div>
-
-    <div class="lab-meet" aria-hidden="true">
-      <span class="lab-meet__c lab-meet__c--sea"><span><img src="../shared/media/coast-800.webp" alt="" decoding="async"></span></span>
-      <span class="lab-meet__c lab-meet__c--peak"><span><img src="../shared/media/peaks-group-800.webp" alt="" decoding="async"></span></span>
-      <span class="lab-meet__c lab-meet__c--table"><span><img src="../shared/media/long-table-800.webp" alt="" decoding="async"></span></span>
-    </div>
-
-    <div class="b-hero__content">
-      <p class="b-hero__kicker meta"><span>along. — travel &amp; beyond</span><span>Ταξίδια &amp; δράσεις · Ελλάδα και εξωτερικό</span></p>
-      <h1 class="b-hero__title" id="b-hero-title">
-        <span class="b-line">περισσότερες</span>
-        <span class="b-line">εμπειρίες</span>
-        <span class="b-line">μαζί<span class="b-dot" aria-hidden="true"></span><span class="sr-only">.</span></span>
-      </h1>
-      <div class="b-hero__aside">
-        <p class="b-hero__lead">Δεν ταξιδεύουμε για να δούμε περισσότερα μέρη. Ταξιδεύουμε για να ζήσουμε περισσότερα.</p>
-        <div class="b-hero__actions">
-          <a class="btn btn--light" href="#next"><span>Το επόμενο ταξίδι</span><span class="btn__dot" aria-hidden="true"></span></a>
-          <a class="tline" href="#reels">Πώς ταξιδεύουμε<svg class="tline__arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
-        </div>
-      </div>
-    </div>
-
-    <div class="b-hero__hud" data-hero-hud>
-      <span class="b-hero__cue meta" aria-hidden="true"><span class="b-cue-d">Κύλισε για να ανοίξει η τελεία</span><span class="b-cue-m">Κύλισε για περισσότερα</span></span>
-      <span class="ph-note meta">Placeholder film</span>
-      <button class="film-toggle" type="button" data-video-toggle="b-film" aria-pressed="false">
-        <svg class="i-pause" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10.5" fill="none" stroke="currentColor" stroke-opacity=".5"/><path d="M8.5 7v8M13.5 7v8" stroke="currentColor" stroke-width="1.6"/></svg>
-        <svg class="i-play" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10.5" fill="none" stroke="currentColor" stroke-opacity=".5"/><path d="M9 7l6 4-6 4z" fill="currentColor"/></svg>
-        <span data-label>Παύση</span>
-      </button>
-    </div>
-  </div>
-</section>
+<!-- ============ 2. Hero · H7 Βουτιά (Stage 03.4, promoted from /design-lab/) ============ -->
+<section class="lx-hero lx-hero--h7" data-scene="pin" data-tone="dark" aria-labelledby="b-hero-title"><div class="lx-stage"><div class="lx-duo lx-photo" aria-hidden="true"><img src="../shared/media/teide-1600.webp" srcset="../shared/media/teide-800.webp 800w, ../shared/media/teide-1600.webp 1600w" sizes="100vw" alt="" fetchpriority="high" decoding="async"></div><div class="lx-film"><video id="b-film" data-autoplay="" autoplay="" muted="" loop="" playsinline="" preload="metadata" poster="../shared/media/film-poster.webp" aria-label="Placeholder film: στιγμές ταξιδιού, θάλασσα, βουνό, παρέα"><source src="../shared/media/film-1280.mp4" type="video/mp4"></video></div><p class="lx-sub"><span class="lx-sub__m"><span class="lx-sub__in">Είτε ξεκινάς μόνος είτε με την παρέα σου,</span></span> <span class="lx-sub__m"><span class="lx-sub__in">υπάρχει πάντα χώρος για σένα.</span></span></p><div class="lx-content"><p class="lx-kicker meta"><span>along. — travel &amp; beyond</span><span>Ταξίδια &amp; δράσεις · Ελλάδα και εξωτερικό</span></p><div class="lx-zoom"><h1 class="lx-title" id="b-hero-title"><span class="lx-l1"><span class="lx-in">περισσότερες</span></span> <span class="lx-l2"><span class="lx-in">εμπειρίες</span></span> <span class="lx-l3"><span class="lx-in"><span class="lx-w3">μαζί</span></span><span class="b-dot" aria-hidden="true"></span><span class="sr-only">.</span></span></h1></div><div class="lx-foot"><p class="lx-lead">Ομαδικά ταξίδια και ξεχωριστές δραστηριότητες, με την ελευθερία να ανακαλύπτεις τον κόσμο πέρα από τα συνηθισμένα.</p><div class="lx-actions"><a class="btn btn--light" href="#next"><span>Το επόμενο ταξίδι</span><span class="btn__dot" aria-hidden="true"></span></a><a class="tline" href="#reels">Πώς ταξιδεύουμε<svg class="tline__arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg></a></div></div></div><div class="lx-hud" data-hero-hud=""><span class="b-hero__cue lx-cue meta" aria-hidden="true"><span class="b-cue-d">Κύλισε για περισσότερα</span><span class="b-cue-m">Κύλισε για περισσότερα</span></span><span class="lx-phnote meta">Placeholder film</span><button class="film-toggle" type="button" data-video-toggle="b-film" aria-pressed="false"><svg class="i-pause" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10.5" fill="none" stroke="currentColor" stroke-opacity=".5"></circle><path d="M8.5 7v8M13.5 7v8" stroke="currentColor" stroke-width="1.6"></path></svg><svg class="i-play" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10.5" fill="none" stroke="currentColor" stroke-opacity=".5"></circle><path d="M9 7l6 4-6 4z" fill="currentColor"></path></svg><span data-label="">Παύση</span></button></div></div></section>
 
 <!-- ============ 3. Next Journey · Connection Mask ============ -->
 <section class="b-next" id="next" data-scene="pass" data-tone="light" aria-labelledby="b-next-title">
   <div class="b-next__head">
     <p class="meta b-eyebrow"><span class="b-eyebrow__dot" aria-hidden="true"></span>Το επόμενο ταξίδι</p>
     <h2 class="b-next__title" id="b-next-title"><span>δολομίτες</span> <span class="b-next__dash" aria-hidden="true">–</span> <span>βενετία</span></h2>
+    <p class="b-next__lede">Από τα επιβλητικά ορεινά τοπία των Δολομιτών μέχρι τα γραφικά κανάλια της Βενετίας. Ένα ταξίδι γεμάτο αντιθέσεις, ανακαλύψεις και νέες εμπειρίες, σε δύο από τις πιο ξεχωριστές πλευρές της Ιταλίας.</p>
   </div>
 
   <div class="b-connect" aria-hidden="false">
@@ -225,10 +183,8 @@ for(var k in ok){var v=q.get(k);d.dataset[k]=ok[k].indexOf(v)>-1?v:def[k];}})();
   </div>
 </section>
 
-<!-- ============ 6. Trips & Events · rendered by trips.js from the selected concept + content scenario ============ -->
-<section class="b-trips lab-te" id="trips" data-tone="dark" aria-labelledby="b-trips-title" data-te-root>
-  <noscript><p>Το Design Lab χρειάζεται JavaScript.</p></noscript>
-</section>
+<!-- ============ 6. Trips & Events · B Κοντά / Μακριά (Stage 03.3–03.4, promoted from /design-lab/) ============ -->
+<section class="b-trips" id="trips" data-tone="dark" aria-labelledby="b-trips-title"><div class="te-head te-head--b"><div><p class="meta b-eyebrow on-dark"><span class="b-eyebrow__dot" aria-hidden="true"></span>Το επόμενο κεφάλαιο</p><h2 class="b-trips__title" id="b-trips-title">ο κόσμος μας μεγαλώνει<span class="b-dot" aria-hidden="true"></span><span class="sr-only">.</span></h2></div><p class="te-head__copy">Από μικρές αποδράσεις μέχρι μεγάλες περιπέτειες, πάντα υπάρχει κάτι νέο να ανακαλύψουμε μαζί.</p></div><div class="te-b" data-te-b="" data-active="trip"><div class="te-b__lanes"><section class="te-b__lane te-b__lane--trip" data-lane="trip" aria-labelledby="te-b-tr"><div class="te-b__top"><h3 class="te-b__word" id="te-b-tr">ταξίδια<span class="b-dot" aria-hidden="true"></span><span class="sr-only">.</span></h3><p class="te-b__count meta">01 επερχόμενο</p></div><p class="te-b__desc">Ομαδικά ταξίδια στην Ελλάδα και στο εξωτερικό, το καθένα με τον δικό του χαρακτήρα.</p><article class="te-b__lead" aria-labelledby="te-b-lead-t"><a class="te-b__leadimg" href="#trips" tabindex="-1" aria-hidden="true" data-future="/taxidia/dolomites-venetia-2027/" data-future-note="Η σελίδα του ταξιδιού θα προστεθεί στην επόμενη φάση."><figure class="te-media te-media--lead"><img src="../shared/media/peaks-group-800.webp" srcset="../shared/media/peaks-group-800.webp 800w, ../shared/media/peaks-group-1600.webp 1600w" sizes="(min-width: 900px) 30vw, 90vw" alt="" loading="lazy" decoding="async"></figure></a><div class="te-b__leadtxt"><p class="meta te-b__leadk">Το επόμενο ταξίδι</p><h4 class="te-b__leadtitle" id="te-b-lead-t">δολομίτες – βενετία</h4><p class="te-b__leadline">Από τα επιβλητικά ορεινά τοπία των Δολομιτών μέχρι τα γραφικά κανάλια της Βενετίας. Ένα ταξίδι γεμάτο αντιθέσεις, ανακαλύψεις και νέες εμπειρίες, σε δύο από τις πιο ξεχωριστές πλευρές της Ιταλίας.</p><dl class="te-b__facts"><div><dt class="meta">Ημερομηνίες</dt><dd>3–8 Ιουνίου 2027</dd></div><div><dt class="meta">Διάρκεια</dt><dd>6 ημέρες</dd></div><div><dt class="meta">Μορφή</dt><dd>Ομαδικό ταξίδι</dd></div><div><dt class="meta">Πρόγραμμα &amp; τιμή</dt><dd>Σύντομα</dd></div></dl><div class="te-b__acts"><a class="btn btn--ghost-light" href="#trips" data-future="/taxidia/dolomites-venetia-2027/" data-future-note="Η σελίδα του ταξιδιού θα προστεθεί στην επόμενη φάση."><span>Δες περισσότερα</span><span class="btn__dot" aria-hidden="true"></span></a><a class="btn btn--light" href="#trips" data-future="/endiaferon/?trip=dolomites-venetia-2027" data-future-note="Η φόρμα ενδιαφέροντος, με προεπιλεγμένο αυτό το ταξίδι, θα προστεθεί στην επόμενη φάση."><span>Δήλωσε ενδιαφέρον</span><span class="btn__dot" aria-hidden="true"></span></a><p class="te-b__note meta" role="status" aria-live="polite" data-future-out=""></p></div></div></article><a class="tline te-b__all" href="#trips" data-future="/taxidia/" data-future-note="θα οδηγεί στη σελίδα των ταξιδιών (/taxidia/).">Όλα τα ταξίδια</a></section><div class="te-b__axis" aria-hidden="true"><span class="te-b__dot"></span></div><section class="te-b__lane te-b__lane--event is-empty" data-lane="event" aria-labelledby="te-b-ev"><div class="te-b__top"><h3 class="te-b__word" id="te-b-ev">δράσεις<span class="b-dot" aria-hidden="true"></span><span class="sr-only">.</span></h3><p class="te-b__count meta">Σύντομα</p></div><p class="te-b__desc">Πεζοπορίες, outdoor δράσεις και retreats, για να βρισκόμαστε μαζί όλο τον χρόνο.</p><div class="te-b__soon"><img class="te-b__path" src="../shared/brand/shared-path-olive-trace.svg" alt="" width="286" height="34"><p class="te-b__soont">κάτι νέο <span class="b-nowrap">ετοιμάζεται<span class="b-dot" aria-hidden="true"></span></span><span class="sr-only">.</span></p><p class="te-b__soonp">Οι επόμενες δράσεις μας θα ανακοινωθούν σύντομα.</p></div><a class="tline te-b__all" href="#trips" data-future="/draseis/" data-future-note="θα οδηγεί στη σελίδα των δράσεων (/draseis/).">Όλες οι δράσεις</a></section></div></div></section>
 
 <!-- ============ 7. Closing CTA ============ -->
 <section class="b-close" id="come-along" data-scene="pass" data-tone="dark" aria-labelledby="b-close-title">
@@ -288,44 +244,8 @@ for(var k in ok){var v=q.get(k);d.dataset[k]=ok[k].indexOf(v)>-1?v:def[k];}})();
   </div>
 </footer>
 
-<div class="lab-toast meta" role="status" aria-live="polite" data-lab-toast></div>
-<div class="lab-panel" data-lab>
-  <button class="lab-panel__toggle" type="button" aria-expanded="false" aria-controls="lab-panel-body" data-lab-toggle>
-    <span class="lab-panel__mark" aria-hidden="true"></span><span class="lab-panel__name">Design Lab</span><span class="lab-panel__now" data-lab-now></span>
-  </button>
-  <div class="lab-panel__body" id="lab-panel-body" hidden>
-    <p class="lab-panel__intro">Προσωρινό εργαστήριο σύγκρισης. Η αρχική σελίδα δεν αλλάζει.</p>
-    <fieldset><legend>Hero</legend>
-      <button type="button" data-set="hero" data-val="h0">Existing</button>
-      <button type="button" data-set="hero" data-val="h1">Living Dot</button>
-      <button type="button" data-set="hero" data-val="h2">Συνάντηση</button>
-      <span class="lab-panel__sep">Νέα · 03.3</span>
-      <button type="button" data-set="hero" data-val="h3">Ορίζοντας</button>
-      <button type="button" data-set="hero" data-val="h4">Πέρασμα</button>
-      <button type="button" data-set="hero" data-val="h5">Μονοπάτι</button>
-      <button type="button" data-set="hero" data-val="h6">Βουτιά</button>
-      <span class="lab-panel__sep">Τελική εκδοχή · 03.4</span>
-      <button type="button" data-set="hero" data-val="h7">Βουτιά / Refined</button>
-    </fieldset>
-    <fieldset><legend>Ταξίδια &amp; Δράσεις</legend>
-      <button type="button" data-set="te" data-val="existing">Existing</button>
-      <button type="button" data-set="te" data-val="a">Η Διαδρομή</button>
-      <button type="button" data-set="te" data-val="b">Κοντά / Μακριά</button>
-      <button type="button" data-set="te" data-val="c">Εποχές</button>
-    </fieldset>
-    <fieldset><legend>Σενάριο περιεχομένου</legend>
-      <button type="button" data-set="s" data-val="one">Ένα ταξίδι</button>
-      <button type="button" data-set="s" data-val="mixed">Ταξίδια &amp; δράσεις</button>
-      <button type="button" data-set="s" data-val="many">Πολλές</button>
-      <button type="button" data-set="s" data-val="none">Καμία</button>
-    </fieldset>
-    <p class="lab-panel__foot">Εκτός από το «Ένα ταξίδι», τα σενάρια χρησιμοποιούν εικονικές εμπειρίες με σήμανση Test.</p>
-  </div>
-</div>
-
-<script src="heroes.js"></script>
-<script src="trips.js"></script>
+<script src="chapter.js"></script>
 <script src="../shared/engine.js"></script>
-<script src="lab.js"></script>
+<script src="../b.js"></script>
 </body>
 </html>
