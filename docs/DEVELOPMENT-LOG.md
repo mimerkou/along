@@ -447,3 +447,15 @@
 - Νέα πεδία `subtitle`, `partners[]`, `imageCredit`. Το «Σε συνεργασία με» δείχνει τη Δέσποινα Χρονοπούλου, Yoga & Pilates instructor, που αναφέρεται στην ανακοίνωση μαζί με τον Κωνσταντίνο. Θέλει επιβεβαίωση.
 - Το «Παραθαλάσσιο χωριό…» κρατήθηκε στο `destinationText` για τη single event page και δεν εμφανίζεται πλέον στην κάρτα.
 - Checks: αρχείο στα 1440/390, κανένα error.
+
+## Stage 07.2 — Single Event Experience (/events/{slug}/)
+
+- Ένα κοινό template για όλες τις single experience σελίδες: το εγκεκριμένο Single Trip Template (`trips/_trip/*`) σερβίρει πλέον και τις δράσεις. Νέο κέλυφος `events/_event/index.html` και Netlify rewrite `/events/*`. Ίδιο Viewfinder hero, stacked postcards, justified gallery, lightbox, motion. Μόνο οι ετικέτες και οι διαδρομές αλλάζουν ανά είδος (`K` στο trip.js). Το `/en/events/{slug}/` αναγνωρίζεται ήδη από τον resolver.
+- Ενότητες: Hero, Η εμπειρία, Highlights, Moments, The Essentials, Final Invitation. Όσες δεν έχουν περιεχόμενο κρύβονται. Το copy κάθε ενότητας μπορεί να έρθει από τα δεδομένα (`sections.*`, απλά πεδία για WordPress).
+- Essentials για δράσεις: ημερομηνίες, διάρκεια (ώρες σε μονοήμερη), ώρες, τοποθεσία, σημείο συνάντησης, δυσκολία, συμμετοχή, τιμή, παροχές, προϋποθέσεις, εξοπλισμός. Μετά την ολοκλήρωση μένουν μόνο ημερομηνίες, διάρκεια, ώρες και τοποθεσία, χωρίς CTA συμμετοχής.
+- Πρώτη εφαρμογή: Full Moon SUP Yoga Retreat, Φοινικούντα (`page: true`), με το copy του brief και τα έξι highlights της ανακοίνωσης. Δεν εμφανίζεται ο παλιός αριθμός κρατήσεων ούτε το «limited spots».
+- Media: 8 AI-generated illustrations (`foinikounta/ai-*`, `tools/media/build-foinikounta.py`) με ορατή σήμανση «Ενδεικτική εικόνα · AI» σε hero, εμπειρία, κάρτες, gallery, lightbox και κλείσιμο. Η αεροφωτογραφία του Nikos Tsiak (με credit) και η 08 του κόλπου («Εικόνα προορισμού»). Οι πηγές δηλώνονται ανά εικόνα (`source`, `credit`): η αντικατάσταση με το υλικό του Κωνσταντίνου είναι αλλαγή μόνο στα δεδομένα. Το `illustrativeGallery` μένει χωριστό από το αυθεντικό `gallery[]`, που το αντικαθιστά αυτόματα.
+- Links: /events/ και Along Stories της αρχικής δείχνουν πλέον στη σελίδα (μέσω `page: true`). Τα λεκτικά των archives δεν άλλαξαν.
+- Trip pages: ίδια εμφάνιση. Μικρό fix: η σελίδα «δεν βρέθηκε» δεν πετά πλέον JS error.
+- Checks: 1440/768/390 για όλα τα sections, lightbox (άνοιγμα, βέλη, Esc), `?asof=2026-08-01` (επερχόμενη: CTA και πλήρη Essentials), /events/nope/, regression σε Σλοβενία και Δολομίτες, /events/, αρχική. Κανένα console error ή 404, χωρίς οριζόντιο overflow.
+- Pending: αυθεντικές φωτογραφίες/videos της δράσης, ο φάκελος `finikounda-demo-media` (δεν βρέθηκε στον υπολογιστή), άδεια της `mavrovouni-beach-peloponnesos.jpg` (δεν χρησιμοποιήθηκε), επιβεβαίωση συνεργάτιδας, αγγλική έκδοση, WordPress.

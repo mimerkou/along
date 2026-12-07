@@ -82,3 +82,8 @@ Builder: `tools/media/build-events.py`. Καμία από αυτές δεν πα
 - The Along Spirit: `events/friends-trail` (05), `events/terrace-yoga` (03), `events/long-table` (04), `events/beach-walk` (02), `events/olive-table` (11).
 - Τελική πρόσκληση: `events/sunset-picnic` (07, 1200px).
 - Αρχείο · Φοινικούντα: `foinikounta/bay` (08, 702px) ως «Εικόνα προορισμού». Θέλει επιβεβαίωση ότι είναι η Φοινικούντα, και αυθεντικές φωτογραφίες της δράσης.
+
+## Stage 07.2 · Full Moon SUP Yoga, Φοινικούντα (φάκελος `along/full moon sup yoga`)
+Builder: `tools/media/build-foinikounta.py`. Όλες οι `foinikounta/ai-*` είναι **AI-generated illustrations**, προσωρινές, με `source: "ai"` και ορατή ένδειξη. Δεν παρουσιάζονται ως καταγραφή της δράσης.
+- Hero: `ai-moon-salute` (+ `-p` για κινητό). Εμπειρία: `ai-sunset-board`, `ai-beach-circle`. Κάρτες: `ai-sunset-paddler`, `ai-moon-sup`, `ai-moon-meditation`, `ai-moon-sea`, `full-moon-sup` (Nikos Tsiak, credit), `ai-morning-paddle`. Gallery (ενδεικτική): 4 AI + `bay` («Εικόνα προορισμού»). Κλείσιμο: `ai-moon-sea`.
+- Δεν χρησιμοποιήθηκαν: `mavrovouni-beach-peloponnesos.jpg` (άγνωστη άδεια), `sup-01.png` (η ανακοίνωση, με τηλέφωνο κρατήσεων).

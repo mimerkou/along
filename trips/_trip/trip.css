@@ -231,3 +231,19 @@
 .rm .tp-hero__true img, .rm .tp-j__ph img { transform: none; }
 .rm .tp-hl__card { position: relative; top: auto; margin-bottom: var(--s-3); }
 .rm .tp-lb__item { transition: none; }
+
+/* ---------- Stage 07.2 · shared with the single event pages (/events/{slug}/) ---------- */
+/* provenance tags: temporary AI illustrations, destination images, photo credits (from the data, never hard-coded) */
+.tp-tag { position: absolute; z-index: 2; left: .7rem; bottom: .65rem; padding: .3rem .55rem; border-radius: 999px; background: rgb(58 48 44 / .62); color: var(--parchment); font-size: .5625rem; letter-spacing: .12em; line-height: 1.2; pointer-events: none; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.tp-tag--mo { left: .5rem; bottom: .5rem; }
+.tp-cap { margin-top: .6rem; color: var(--cocoa-56); font-size: .5625rem; }
+/* an event's own name can be longer than a trip's destination: one step smaller, same voice */
+.tp-hero__title--long { font-size: clamp(3rem, .4rem + 6.6vw, 7.8rem); max-width: 12ch; }
+.tp-ess__sub { display: block; margin-top: .3rem; font-size: .9375rem; font-weight: 500; color: var(--cocoa-56); }
+.tp-ess__done { margin-top: 1.2rem; color: var(--olive); }
+@media (max-width: 699px) and (orientation: portrait) {
+  .tp-hero__title--long { font-size: clamp(2.6rem, 11.6vw, 4rem); }
+  .tp-tag { left: .5rem; bottom: .5rem; }
+  /* the provenance line leaves the top edge to the viewfinder's place name */
+  .tp-hero .tp-src { top: auto; bottom: .8rem; left: auto; right: var(--gutter); }
+}

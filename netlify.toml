@@ -43,3 +43,10 @@
   from = "/trips/*"
   to = "/trips/_trip/index.html"
   status = 200
+
+# Stage 07.2: one template for every single event page /events/{slug}/ (same engine as the trip pages).
+# Existing files (/events/index.html, events.css, events.js) still win. /en/events/{slug}/ will use the same rule.
+[[redirects]]
+  from = "/events/*"
+  to = "/events/_event/index.html"
+  status = 200

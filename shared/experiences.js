@@ -173,9 +173,12 @@ window.ALONG_EXPERIENCES = [
     /* ---- Event entry (Stage 07.1). Same lifecycle, publication and availability rules as the trips.
        Fields for the future single event page (/events/{slug}/, Stage 08) are optional and stay null/empty until
        along. confirms them: docs/EVENT-PAGE-SCHEMA.md. No day-by-day programme for events. ---- */
-    id: "foinikounta", type: "event", status: "publish", page: false,
+    id: "foinikounta", type: "event", status: "publish", page: true,   /* single event page live since Stage 07.2 */
     slug: "foinikounta",
     title: "Φοινικούντα", subtitle: "Full Moon SUP Yoga", place: "Φοινικούντα", region: "Παραλία Μαυροβούνι · Μεσσηνία",
+    /* single event page (Stage 07.2): the event's own name and place line; archives keep title/subtitle */
+    pageTitle: "Full Moon SUP Yoga Retreat", locationLabel: "Μαυροβούνι, Φοινικούντα",
+    timeNote: "28/8 από τις 19:30 · 29/8 από τις 10:00",
     /* dates and times from the event's own announcement (soma-old/text/Mavrovouni Beach Foinikounta 28-29 August 2026) */
     start: "2026-08-28", end: "2026-08-29", timezone: "Europe/Athens",
     startTime: "19:30", endTime: null,         /* optional "HH:MM", local time; day 2 started 10:00 */
@@ -192,8 +195,57 @@ window.ALONG_EXPERIENCES = [
     image: "foinikounta/full-moon-sup",
     imageAlt: "Σανίδες SUP σε σχήμα λουλουδιού πάνω στο νερό, από ψηλά",
     imageCredit: "Φωτογραφία: Nikos Tsiak",
-    hero: null, gallery: [], highlights: [],
-    practical: { difficulty: null, requirements: [], equipment: [], price: null, included: [], excluded: [], notes: "" },
+    heroCopy: "Δύο ημέρες με τη θάλασσα, την κίνηση και τη μαγεία της πανσελήνου.",
+    journeyText: [
+      "Με φόντο την καλοκαιρινή ομορφιά της Φοινικούντας, το Full Moon SUP Yoga Retreat σχεδιάστηκε ως μια ξεχωριστή συνάντηση με τη φύση, τη θάλασσα και τον εαυτό μας.",
+      "Δύο ημέρες αφιερωμένες στην κίνηση, την αναπνοή και τη χαλάρωση. Από τη yoga στην παραλία την ώρα του ηλιοβασιλέματος και την ισορροπία πάνω στο νερό κάτω από το φως της πανσελήνου, μέχρι την αναζωογονητική ενέργεια του επόμενου πρωινού.",
+      "Μια όμορφη αφορμή να αφήσουμε για λίγο τους ρυθμούς της καθημερινότητας και να μοιραστούμε μια διαφορετική εμπειρία, εκεί όπου η στεριά συναντά τη θάλασσα."
+    ],
+    /* section copy from the Stage 07.2 brief (WordPress: plain text fields) */
+    sections: {
+      journey: { eyebrow: "Η εμπειρία", title: "στον ρυθμό της θάλασσας." },
+      highlights: { eyebrow: "Experience highlights", title: "η εμπειρία με μια ματιά." },
+      moments: { eyebrow: "Moments along the way", title: "ανάμεσα στο φως και το νερό.", previewTitle: "ανάμεσα στο φως και το νερό." },
+      final: { eyebrow: "More experiences together", title: "η επόμενη στιγμή μάς περιμένει.",
+        copy: "Πάντα υπάρχει μια νέα αφορμή να βρεθούμε, να δοκιμάσουμε κάτι διαφορετικό και να δημιουργήσουμε νέες αναμνήσεις μαζί.",
+        cta: "Ανακάλυψε τις επόμενες δράσεις" }
+    },
+    /* MEDIA · temporary. source: "ai" = AI-generated illustration of the theme, NOT a photograph of the event (labelled on the page).
+       When Konstantinos' authentic photos/videos arrive: replace src (or use { video }) and drop source: "ai"; put the event's own
+       photos in gallery[] (it replaces illustrativeGallery automatically). No template, layout or motion change needed. */
+    hero: { image: "foinikounta/ai-moon-salute", portrait: "foinikounta/ai-moon-salute-p", video: null, source: "ai",
+      alt: "Yoga πάνω σε σανίδες SUP στο σούρουπο, με την πανσέληνο πάνω από τη θάλασσα" },
+    journeyMedia: [
+      { src: "foinikounta/ai-sunset-board", ratio: 1.5, source: "ai", alt: "Σανίδα SUP και κουπί στο νερό την ώρα του ηλιοβασιλέματος" },
+      { src: "foinikounta/ai-beach-circle", ratio: 0.8, source: "ai", alt: "Παρέα στην άμμο δίπλα στις σανίδες SUP, στο χρυσό φως του απογεύματος" }
+    ],
+    /* the six highlights of the event's announcement (no invented activities) */
+    highlights: [
+      { title: "Sunset Beach Yoga", text: "Κίνηση και συνειδητή αναπνοή στην παραλία, με φόντο τα χρώματα του ηλιοβασιλέματος.",
+        media: { src: "foinikounta/ai-sunset-paddler", source: "ai", alt: "Ηλιοβασίλεμα πάνω από ήρεμη θάλασσα" } },
+      { title: "Full Moon SUP Yoga", text: "Μια διαφορετική εμπειρία yoga πάνω στο νερό, κάτω από το φως της πανσελήνου.",
+        media: { src: "foinikounta/ai-moon-sup", source: "ai", alt: "Yoga πάνω σε σανίδες SUP κάτω από την πανσέληνο" } },
+      { title: "Floating Relaxation & Moon Meditation", text: "Στιγμές χαλάρωσης και διαλογισμού, με τον φυσικό ρυθμό της θάλασσας.",
+        media: { src: "foinikounta/ai-moon-meditation", source: "ai", alt: "Διαλογισμός πάνω σε σανίδες SUP στο σούρουπο" } },
+      { title: "Moon Gathering", text: "Μια στιγμή σύνδεσης και συντροφικότητας, με αφέψημα βοτάνων κάτω από τον νυχτερινό ουρανό.",
+        media: { src: "foinikounta/ai-moon-sea", source: "ai", alt: "Η πανσέληνος πάνω από τη θάλασσα και τα βράχια της ακτής" } },
+      { title: "Morning SUP Yoga", text: "Ένα αναζωογονητικό ξεκίνημα της ημέρας με κίνηση και ισορροπία πάνω στο νερό.",
+        media: { src: "foinikounta/full-moon-sup", credit: "Φωτογραφία: Nikos Tsiak", alt: "Σανίδες SUP σε σχήμα λουλουδιού πάνω στο νερό, από ψηλά" } },
+      { title: "Swim & Breakfast by the Sea", text: "Χρόνος για κολύμπι, χαλάρωση και ένα όμορφο πρωινό δίπλα στη θάλασσα.",
+        media: { src: "foinikounta/ai-morning-paddle", source: "ai", alt: "Παρέα με σανίδες SUP σε καταγάλανα νερά, το πρωί" } }
+    ],
+    gallery: [],                               /* authentic photos/videos of the event: { src | video, ratio, alt } */
+    /* temporary, labelled: sunset → moonlight → morning daylight */
+    illustrativeGallery: [
+      { src: "foinikounta/ai-sunset-board", ratio: 1.5, source: "ai", alt: "Σανίδα SUP και κουπί στο ηλιοβασίλεμα" },
+      { src: "foinikounta/ai-moon-salute", ratio: 1.778, source: "ai", alt: "Yoga σε σανίδες SUP στο σούρουπο, με την πανσέληνο" },
+      { src: "foinikounta/ai-moon-meditation", ratio: 1.778, source: "ai", alt: "Διαλογισμός πάνω στο νερό, στο φως του φεγγαριού" },
+      { src: "foinikounta/ai-beach-circle", ratio: 0.8, source: "ai", alt: "Παρέα στην άμμο δίπλα στις σανίδες SUP" },
+      { src: "foinikounta/bay", ratio: 1.6, source: "destination", alt: "Ο κόλπος και η παραλία της Φοινικούντας" }
+    ],
+    closeImage: "foinikounta/ai-moon-sea", closeSource: { source: "ai" },
+    practical: { difficulty: null, requirements: [], equipment: [], price: null, included: [], excluded: [], notes: "",
+      participation: "Ολόκληρο το διήμερο ή μία ημέρα" },
     recap: null,                               /* optional after completion: { text: [], media: [] } */
     storyCategory: "Άνθρωποι & στιγμές",
     storyTitle: "Η χαρά του να είμαστε μαζί.",
