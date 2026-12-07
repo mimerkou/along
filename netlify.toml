@@ -19,7 +19,7 @@
     X-Robots-Tag = "noindex, nofollow"
 
 [[redirects]]
-  from = "/design-lab/chapter/*"
-  to = "/design-lab/"
+  from = "/design-lab/*"
+  to = "/"
   status = 301
   force = true

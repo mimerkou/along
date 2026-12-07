@@ -136,26 +136,41 @@
     }
   }
 
-  /* ---------- Trips & Events · B: lane balance (hover, focus, the switch, swipe) ---------- */
-  var bw = document.querySelector("[data-te-b]");
-  if (bw) {
-    var setLane = function (k) {
-      bw.dataset.active = k;
-      bw.querySelectorAll("[data-lane-btn]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.laneBtn === k ? "true" : "false"); });
-    };
-    bw.querySelectorAll("[data-lane-btn]").forEach(function (b) { b.addEventListener("click", function () { setLane(b.dataset.laneBtn); }); });
-    var laneDesk = window.matchMedia("(min-width: 900px) and (hover: hover)");
-    bw.querySelectorAll("[data-lane]").forEach(function (l) {
-      l.addEventListener("mouseenter", function () { if (laneDesk.matches) setLane(l.dataset.lane); });
-      l.addEventListener("focusin", function () { if (window.innerWidth >= 900) setLane(l.dataset.lane); });
+  /* ---------- Το επόμενο κεφάλαιο · Δίπτυχο ----------
+     Each half carries its upcoming months in data-upcoming ("2027-06,2027-09"); the status line and the
+     twelve month ticks are drawn from it for the rolling year that starts this month. Markup holds a static fallback. */
+  var nc = document.querySelector("[data-nc1]");
+  if (nc) {
+    var MON = ["Ιανουάριος", "Φεβρουάριος", "Μάρτιος", "Απρίλιος", "Μάιος", "Ιούνιος", "Ιούλιος", "Αύγουστος", "Σεπτέμβριος", "Οκτώβριος", "Νοέμβριος", "Δεκέμβριος"];
+    var MSH = ["Ιαν", "Φεβ", "Μαρ", "Απρ", "Μάι", "Ιούν", "Ιούλ", "Αύγ", "Σεπ", "Οκτ", "Νοέ", "Δεκ"];
+    var WORDS = { trip: ["επερχόμενο ταξίδι", "επερχόμενα ταξίδια", "Τα επόμενα ταξίδια ανακοινώνονται σύντομα."],
+                  event: ["επερχόμενη δράση", "επερχόμενες δράσεις", "Οι επόμενες δράσεις ανακοινώνονται σύντομα."] };
+    var now = new Date(), k0 = now.getFullYear() * 12 + now.getMonth();
+    nc.querySelectorAll(".nc1__half").forEach(function (h) {
+      var W = WORDS[h.dataset.kind]; if (!W) return;
+      var ks = (h.dataset.upcoming || "").split(",").filter(Boolean).map(function (v) { var p = v.split("-"); return +p[0] * 12 + (+p[1] - 1); })
+        .filter(function (k) { return k >= k0; }).sort(function (a, b) { return a - b; });
+      var st = h.querySelector("[data-status]"), tk = h.querySelector(".nc1__ticks");
+      h.classList.toggle("is-quiet", !ks.length);
+      if (st) st.innerHTML = ks.length
+        ? (ks.length < 10 ? "0" : "") + ks.length + " " + (ks.length === 1 ? W[0] : W[1]) + " · " + (ks.length === 1 ? "" : "από ") + MON[ks[0] % 12] + " " + Math.floor(ks[0] / 12)
+        : '<span class="nc-none">' + W[2] + "</span>";
+      if (tk) {
+        var html = "";
+        for (var i = 0; i < 12; i++) {
+          var k = k0 + i, n = ks.filter(function (x) { return x === k; }).length;
+          html += '<i class="' + (n ? "is-on" : "") + '" style="--n:' + Math.min(n, 3) + '"><b>' + MSH[k % 12] + "</b></i>";
+        }
+        tk.innerHTML = html;
+      }
     });
-    var x0 = null;
-    bw.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-    bw.addEventListener("touchend", function (e) {
-      if (x0 === null || window.innerWidth >= 900) return;
-      var dx = e.changedTouches[0].clientX - x0; x0 = null;
-      if (Math.abs(dx) > 60) setLane(dx < 0 ? "event" : "trip");
-    }, { passive: true });
+    /* touch: the second scene opens once, as each half arrives */
+    var halvesN = nc.querySelectorAll(".nc1__half");
+    if (A.rm || !("IntersectionObserver" in window)) halvesN.forEach(function (el) { el.classList.add("is-in"); });
+    else {
+      var nio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); nio.unobserve(e.target); } }); }, { threshold: 0.3 });
+      halvesN.forEach(function (el) { nio.observe(el); });
+    }
   }
 
   /* ---------- Closing: the final dot opens one last time ---------- */

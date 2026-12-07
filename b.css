@@ -823,3 +823,109 @@ a:hover .te-media img, a:focus-visible .te-media img { transform: scale(1.045); 
   .b-reel--intro .b-reel__note { font-size: 1rem; }
   .b-reel--intro::after { content: ""; display: block; width: 3rem; height: 1px; margin-top: .6rem; background: var(--parch-24); }
 }
+
+/* =====================================================================
+   Stage 03.6 · Το επόμενο κεφάλαιο · Δίπτυχο (N1, approved in the Design Lab)
+   ===================================================================== */
+.nc { position: relative; padding: var(--s-6) var(--gutter) var(--s-5); background: var(--b-immersive); color: var(--parchment); }
+.nc .b-eyebrow { margin-bottom: 1.1rem; }
+.nc-title { font-weight: 800; letter-spacing: -.045em; text-transform: lowercase; line-height: .88; font-size: clamp(2.8rem, 1.2rem + 4.6vw, 6.25rem); }
+.nc-copy { max-width: 25rem; font-size: var(--fs-lead); line-height: 1.5; color: var(--parch-80); }
+.nc-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--s-2) var(--s-4); }
+.nc-head > .b-eyebrow { grid-column: 1 / -1; margin-bottom: 0; }
+.nc-note { min-height: 1.2em; margin-top: var(--s-2); color: var(--parch-64); }
+.nc .tline { color: inherit; }
+.nc .tline::after { background: var(--sienna); }
+.nc .b-dot { background: var(--sienna); }
+@media (max-width: 899px) {
+  .nc { padding: var(--s-5) var(--gutter) var(--s-4); }
+  .nc-head { grid-template-columns: 1fr; }
+  .nc-copy { font-size: 1rem; }
+}
+
+/* =====================================================================
+   N1 · Δίπτυχο. Concept B grown into two photographic worlds.
+   The lanes still trade width on hover, but now each one is a full photograph that changes scene
+   through a bottom-up mask; the upcoming programme is a quiet line of twelve month ticks.
+   ===================================================================== */
+.nc1 { display: flex; gap: 10px; height: clamp(34rem, 80vh, 48rem); margin-top: var(--s-4); }
+.nc1__half {
+  position: relative; display: block; flex: 1.18 1 0; min-width: 0; overflow: hidden; isolation: isolate;
+  color: var(--parchment); transition: flex-grow .95s var(--ease-io);
+}
+.nc1__half--event { flex-grow: 1; }
+.nc1__half:hover, .nc1__half:focus-visible { flex-grow: 1.75; }
+.nc1__media { position: absolute; inset: 0; z-index: -1; background: var(--b-immersive-deep); }
+.nc1__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.nc1__a { transform: scale(1.06); transition: transform 1.4s var(--ease-out); }
+.nc1__b { clip-path: inset(100% 0 0 0); transform: scale(1.12); transition: clip-path 1.05s var(--ease-io), transform 1.6s var(--ease-out); }
+.nc1__half:hover .nc1__a, .nc1__half:focus-visible .nc1__a { transform: scale(1); }
+.nc1__half:hover .nc1__b, .nc1__half:focus-visible .nc1__b { clip-path: inset(0 0 0 0); transform: scale(1.02); }
+.nc1__media::after { content: ""; position: absolute; inset: 0; background:
+  linear-gradient(180deg, rgb(23 18 15 / .42) 0%, rgb(23 18 15 / 0) 30%),
+  linear-gradient(0deg, rgb(23 18 15 / .72) 0%, rgb(23 18 15 / .3) 38%, rgb(23 18 15 / 0) 62%); }
+.nc1__word {
+  position: absolute; left: clamp(1.25rem, 2.4vw, 2.25rem); top: clamp(1rem, 2.2vw, 2rem);
+  font-weight: 800; letter-spacing: -.05em; line-height: .8; text-transform: lowercase; white-space: nowrap;
+  font-size: clamp(3.4rem, 1rem + 6vw, 8.25rem); transition: transform .95s var(--ease-io);
+}
+.nc1__half:hover .nc1__word { transform: translateX(.04em); }
+.nc1__foot {
+  position: absolute; left: clamp(1.25rem, 2.4vw, 2.25rem); right: clamp(1.25rem, 2.4vw, 2.25rem); bottom: clamp(1.25rem, 2.4vw, 2rem);
+  display: grid; gap: .85rem; justify-items: start; max-width: 30rem;
+}
+.nc1__lead { max-width: 22rem; font-size: 1rem; line-height: 1.45; color: var(--parch-80); }
+.nc1__status { color: var(--parchment); }
+.nc1__ticks { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; align-items: end; width: min(100%, 22rem); height: 30px; padding-top: 12px; }
+.nc1__ticks i { position: relative; height: 4px; background: rgb(247 240 229 / .3); border-radius: 1px; transition: height .6s var(--ease-out); }
+.nc1__ticks i.is-on { height: calc(8px + var(--n) * 5px); background: var(--parchment); }
+.nc1__ticks i b { position: absolute; left: 50%; bottom: calc(100% + 4px); transform: translateX(-50%); font-size: .625rem; font-weight: 600; letter-spacing: .04em; white-space: nowrap; opacity: 0; transition: opacity .4s; }
+.nc1__ticks i.is-on b { opacity: .9; }
+.nc1__half:not(:hover):not(:focus-visible) .nc1__ticks i.is-on ~ i.is-on b { opacity: 0; } /* at rest, name only the first month */
+.nc1__cta { margin-top: .15rem; }
+.nc1__half:hover .nc1__cta::after, .nc1__half:focus-visible .nc1__cta::after { left: calc(100% - 7px); }
+.nc1__half:hover .tline__arrow, .nc1__half:focus-visible .tline__arrow { transform: translateX(4px); }
+.nc1__half:focus-visible { outline: 2px solid var(--parchment); outline-offset: -6px; }
+@media (max-width: 899px) {
+  .nc1 { flex-direction: column; height: auto; gap: 8px; margin-top: var(--s-3); }
+  .nc1__half { flex: none; aspect-ratio: 4 / 5; max-height: 82svh; width: 100%; }
+  .nc1__half--trip { aspect-ratio: 4 / 5.2; }
+  .nc1__word { font-size: clamp(3.4rem, 17vw, 6rem); }
+  .nc1__lead { font-size: .9375rem; }
+}
+/* touch: the scene changes once, as each half arrives */
+@media (hover: none) {
+  .nc1__half.is-in .nc1__b { clip-path: inset(0 0 0 0); transform: scale(1.02); transition-delay: .35s; }
+  .nc1__half.is-in .nc1__a { transform: scale(1); }
+  .nc1__half.is-in .nc1__ticks i.is-on ~ i.is-on b { opacity: 0; }
+}
+.nc-none { text-transform: none; letter-spacing: 0; font-size: .9375rem; font-weight: 600; }
+.rm .nc1__half, .rm .nc1__a, .rm .nc1__b { transition: none; }
+/* Image treatment: the hero's veil (even .24 + top and bottom gradients), same values as .lx-photo::after */
+.nc1__media::after { background:
+  linear-gradient(rgb(23 18 15 / .24), rgb(23 18 15 / .24)),
+  linear-gradient(180deg, rgb(23 18 15 / .38) 0%, rgb(23 18 15 / 0) 22%),
+  linear-gradient(0deg, rgb(23 18 15 / .5) 0%, rgb(23 18 15 / .14) 34%, rgb(23 18 15 / 0) 52%); }
+.nc1__head { font-size: clamp(1.35rem, 1rem + .9vw, 1.9rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
+.nc1__foot { max-width: 31rem; gap: .75rem; }
+.nc1__lead { max-width: 28rem; }
+.nc1__status { margin-top: .35rem; }
+@media (max-width: 899px) {
+  .nc1__media::after { background:
+    linear-gradient(rgb(23 18 15 / .16), rgb(23 18 15 / .16)),
+    linear-gradient(180deg, rgb(23 18 15 / .42) 0%, rgb(23 18 15 / .3) 40%, rgb(23 18 15 / .08) 62%, rgb(23 18 15 / .35) 100%); }
+  .nc1__half, .nc1__half--trip { aspect-ratio: auto; min-height: 36rem; max-height: none; }
+  .nc1__head { font-size: 1.35rem; }
+}
+@media (min-width: 600px) and (max-width: 899px) { .nc1__half, .nc1__half--trip { min-height: 34rem; } }
+/* readability: the hero veil, with a deeper bottom where this section carries more copy */
+.nc1__media::after { background:
+  linear-gradient(rgb(23 18 15 / .24), rgb(23 18 15 / .24)),
+  linear-gradient(180deg, rgb(23 18 15 / .38) 0%, rgb(23 18 15 / 0) 22%),
+  linear-gradient(0deg, rgb(23 18 15 / .62) 0%, rgb(23 18 15 / .3) 32%, rgb(23 18 15 / 0) 56%); }
+@media (max-width: 899px) {
+  .nc1__media::after { background:
+    linear-gradient(rgb(23 18 15 / .2), rgb(23 18 15 / .2)),
+    linear-gradient(180deg, rgb(23 18 15 / .42) 0%, rgb(23 18 15 / 0) 26%),
+    linear-gradient(0deg, rgb(23 18 15 / .74) 0%, rgb(23 18 15 / .46) 40%, rgb(23 18 15 / 0) 68%); }
+}
