@@ -11,7 +11,8 @@
      never presented as trip records (mediaKind: "destination").
    - Σλοβενία, Μαρόκο: dates and places read from the EXIF/GPS of Konstantinos' original material (to be confirmed
      by along.). Copy is factual: destination facts plus what the photos/videos show; no invented narrative.
-   - Φοινικούντα: demo stand-in with placeholder dates. */
+   - Φοινικούντα: first event. Dates are placeholders (to be confirmed); no authentic photographs yet, so /events/
+     shows a destination view of the bay (mediaKind: "destination"). Events: /events/ (Stage 07.1). */
 window.ALONG_EXPERIENCES = [
   {
     /* ---- A · Basics ---- */
@@ -169,13 +170,27 @@ window.ALONG_EXPERIENCES = [
     storyImage: "morocco/souk-lanterns"
   },
   {
-    id: "foinikounta", type: "event", status: "publish", placeholder: true,
-    title: "Φοινικούντα", place: "Φοινικούντα",
-    start: "2026-08-28", end: "2026-08-29",
+    /* ---- Event entry (Stage 07.1). Same lifecycle, publication and availability rules as the trips.
+       Fields for the future single event page (/events/{slug}/, Stage 08) are optional and stay null/empty until
+       along. confirms them: docs/EVENT-PAGE-SCHEMA.md. No day-by-day programme for events. ---- */
+    id: "foinikounta", type: "event", status: "publish", placeholder: true, page: false,
     slug: "foinikounta",
-    summary: "", image: "surf-run",
-    statusOverride: null,
+    title: "Φοινικούντα", place: "Φοινικούντα", region: "Μεσσηνία",
+    start: "2026-08-28", end: "2026-08-29", timezone: "Europe/Athens",
+    startTime: null, endTime: null,            /* optional "HH:MM", local time */
+    locations: [{ name: "Φοινικούντα", lat: 36.806, lon: 21.808, precision: "village" }],
+    meetingPoint: null,                        /* { name, note, lat, lon } */
+    availability: null, statusOverride: null, interest: true,
     url: "/events/foinikounta/",
+    summary: "",
+    /* destination facts only (never presented as a record of the event) */
+    destinationText: ["Παραθαλάσσιο χωριό της νότιας Μεσσηνίας, ανάμεσα στη Μεθώνη και την Κορώνη."],
+    mediaKind: "destination",                  /* "event" once authentic photographs of the day are supplied */
+    image: "foinikounta/bay",
+    imageAlt: "Ο κόλπος της Φοινικούντας",
+    hero: null, gallery: [], highlights: [],
+    practical: { difficulty: null, requirements: [], equipment: [], price: null, included: [], excluded: [], notes: "" },
+    recap: null,                               /* optional after completion: { text: [], media: [] } */
     storyCategory: "Άνθρωποι & στιγμές",
     storyTitle: "Η χαρά του να είμαστε μαζί.",
     storyExcerpt: "",

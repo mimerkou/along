@@ -74,3 +74,11 @@ Hero film (25″, σειρά): 6007 Bled από ψηλά → 6161 Vintgar ποτ
 | SI IMG_6176.MOV (4K60, 7.6″) | 0–7″ | κίνηση πάνω στο ξύλινο μονοπάτι του Vintgar | section «ημέρα με ημέρα» | ≈70 καρέ, μικρό βάρος |
 
 Σύγκριση: Η **image sequence σε canvas** δίνει ακριβές, ομαλό scrubbing και στα κινητά, όμως κοστίζει σε bytes (ένα αρχείο ανά καρέ) και θέλει preload. Το **direct video scrubbing** (`currentTime` με το scroll) είναι ελαφρύτερο, αλλά «κολλάει» αν το video δεν είναι encoded all-intra, και στο iOS είναι ασταθές. Πρόταση: image sequence με FFmpeg (`fps=8–10`, WebP q≈70, 1280w), canvas μέσα στο υπάρχον motion engine (το GSAP δεν χρειάζεται). Με reduced motion δείχνουμε ένα στατικό καρέ.
+
+## Stage 07.1 · /events/ (φάκελος `along/events-pics`, brand editorial, προέλευση C)
+Builder: `tools/media/build-events.py`. Καμία από αυτές δεν παρουσιάζεται ως καταγραφή ολοκληρωμένης δράσης.
+- Hero: `events/hero-leap` (10), `events/forest-hikers` (01), `events/swim-laugh` (06, 480px, μόνο μικρή χρήση).
+- Upcoming, άδεια κατάσταση: `events/yoga-rocks` (09).
+- The Along Spirit: `events/friends-trail` (05), `events/terrace-yoga` (03), `events/long-table` (04), `events/beach-walk` (02), `events/olive-table` (11).
+- Τελική πρόσκληση: `events/sunset-picnic` (07, 1200px).
+- Αρχείο · Φοινικούντα: `foinikounta/bay` (08, 702px) ως «Εικόνα προορισμού». Θέλει επιβεβαίωση ότι είναι η Φοινικούντα, και αυθεντικές φωτογραφίες της δράσης.

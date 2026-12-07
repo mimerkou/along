@@ -42,6 +42,14 @@ window.AlongData = (function () {
     if (a.m !== b.m) return a.d + " " + MON_G[a.m] + " – " + b.d + " " + MON_G[b.m] + " " + b.y;
     return a.d + "–" + b.d + " " + MON_G[a.m] + " " + a.y;
   }
+  /* optional local times ("HH:MM") for events; empty when not set */
+  function time(x) { return x.startTime ? x.startTime + (x.endTime ? "–" + x.endTime : "") : ""; }
+  function hours(x) {
+    if (!x.startTime || !x.endTime || x.start !== endOf(x)) return "";
+    var a = x.startTime.split(":"), b = x.endTime.split(":"), m = (+b[0] * 60 + +b[1]) - (+a[0] * 60 + +a[1]);
+    if (m <= 0) return "";
+    var h = Math.round(m / 30) / 2; return (h === 1 ? "1 ώρα" : String(h).replace(".", ",") + " ώρες");
+  }
   function month(x) { var a = parts(x.start); return MON_N[a.m] + " " + a.y; }
   function short(x) { var a = parts(x.start); return { d: pad(a.d), m: MON_S[a.m], y: a.y, mm: pad(a.m + 1) }; }
 
@@ -62,9 +70,9 @@ window.AlongData = (function () {
   function bySlug(slug) { for (var i = 0; i < ALL.length; i++) if (ALL[i].slug === slug && ALL[i].status === "publish") return ALL[i]; return null; }
 
   return {
-    all: ALL, interestOpen: interestOpen, bySlug: bySlug, today: today, state: state, stateLabel: function (x, iso) { return STATE[state(x, iso)] || ""; },
+    all: ALL, interestOpen: interestOpen, bySlug: bySlug, today: today, state: state, stateLabel: function (x, iso) { var s = state(x, iso); return (x.type === "event" && s === "upcoming") ? "Επερχόμενη" : (STATE[s] || ""); },
     availability: function (x) { return (x.availability && AVAIL[x.availability]) || ""; },
-    days: days, duration: duration, range: range, month: month, short: short, endOf: endOf,
+    days: days, duration: duration, time: time, hours: hours, range: range, month: month, short: short, endOf: endOf,
     upcoming: upcoming, completed: completed, published: published
   };
 })();
