@@ -31,8 +31,8 @@ window.ALONG_EXPERIENCES = [
     journeyTitle: "ανάμεσα σε κορυφές και κανάλια",
     journeyText: [],
     highlights: [
-      { kind: "destination", title: "Οι Δολομίτες", text: "Οροσειρά των Ανατολικών Άλπεων, Μνημείο Παγκόσμιας Φυσικής Κληρονομιάς της UNESCO από το 2009, με κατακόρυφες κορυφές και αλπικά λιβάδια." },
-      { kind: "destination", title: "Η Βενετία", text: "Η πόλη πάνω στη λιμνοθάλασσα, με τα κανάλια, τις γέφυρες και τα παλάτσο της. Μνημείο Παγκόσμιας Κληρονομιάς της UNESCO από το 1987." }
+      { kind: "destination", title: "Οι Δολομίτες", text: "Οροσειρά των Ανατολικών Άλπεων, Μνημείο Παγκόσμιας Φυσικής Κληρονομιάς της UNESCO από το 2009, με κατακόρυφες κορυφές και αλπικά λιβάδια.", media: { src: "dolomites-venice/dolomites-peaks", alt: "Βραχώδεις κορυφές των Δολομιτών και μονοπάτι" } },
+      { kind: "destination", title: "Η Βενετία", text: "Η πόλη πάνω στη λιμνοθάλασσα, με τα κανάλια, τις γέφυρες και τα παλάτσο της. Μνημείο Παγκόσμιας Κληρονομιάς της UNESCO από το 1987.", media: { src: "dolomites-venice/venice-campo", alt: "Κανάλι και πρόσοψη σκουόλας στη Βενετία" } }
     ],
     /* ---- C · Media ---- */
     mediaKind: "destination",
@@ -45,8 +45,6 @@ window.ALONG_EXPERIENCES = [
     destinationGallery: [
       { src: "dolomites-venice/venice-rio", ratio: 0.667, alt: "Κανάλι ανάμεσα σε χρωματιστά σπίτια στη Βενετία" },
       { src: "dolomites-venice/alpine-meadow", ratio: 2.575, alt: "Αλπικό λιβάδι και κορυφές των Δολομιτών στο ηλιοβασίλεμα" },
-      { src: "dolomites-venice/venice-campo", ratio: 1.5, alt: "Κανάλι και πρόσοψη σκουόλας στη Βενετία" },
-      { src: "dolomites-venice/dolomites-peaks", ratio: 1.781, alt: "Βραχώδεις κορυφές των Δολομιτών και πεζοπόρος στο μονοπάτι" },
       { src: "dolomites-venice/venice-gondola", ratio: 1.5, alt: "Γόνδολα σε κανάλι της Βενετίας" }
     ],
     closeImage: "dolomites-venice/grand-canal",
@@ -102,8 +100,7 @@ window.ALONG_EXPERIENCES = [
       { src: "slovenia/g-dinner", ratio: 0.75, alt: "Πιάτο στο δείπνο" }
     ],
     closeImage: "slovenia/lake-boats",
-    /* optional scroll-driven image sequence (frames NN.webp in the folder); static fallback = poster */
-    sequence: { frames: "slovenia/seq-bled", count: 64, ratio: 0.5625, posterFrame: 40, eyebrow: "Μπλεντ", title: "η λίμνη, από ψηλά", alt: "Πανοραμική κίνηση πάνω από τη λίμνη του Μπλεντ και το νησάκι της" },
+    sequence: null, /* optional scroll-driven image sequence; the Bled test was removed in 06.2 (template support kept) */
     practical: null,
     recap: null,
     storyCategory: "Ταξιδιωτικό ημερολόγιο",

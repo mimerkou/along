@@ -433,26 +433,40 @@
       var prev = sec.querySelector("[data-done-preview]"), pl = prev.querySelectorAll("[data-layer]"), pi = 0, pt = 0;
       var cMeta = prev.querySelector("[data-cap-meta]"), cTitle = prev.querySelector("[data-cap-title]");
       var canHover = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 1100px)");
+      /* each switch gets a token: a late image decode or a pending cleanup from an earlier hover can never
+         hide the current photo or reveal a stale one (fast A → B → A moves used to leave the wrong image) */
+      var tok = 0, ct = 0, warmed = false;
+      var warm = function () { if (warmed) return; warmed = true; rowsD.forEach(function (r) { var i = new Image(); i.src = M + r.querySelector("a").dataset.img + "-800.webp"; }); };
       var showPrev = function (a) {
         if (!canHover.matches) return;
         clearTimeout(pt);
-        if (prev.dataset.cur === a.dataset.img + a.dataset.title) return;
-        prev.dataset.cur = a.dataset.img + a.dataset.title;
+        var key = a.dataset.img + a.dataset.title;
+        if (prev.dataset.cur === key) return;
+        prev.dataset.cur = key;
+        var my = ++tok; clearTimeout(ct);
         var L = pl[pi = 1 - pi], O = pl[1 - pi], im = L.querySelector("img");
+        L.classList.remove("is-on"); L.style.zIndex = 2; O.style.zIndex = 1;
         im.src = M + a.dataset.img + "-800.webp";
-        L.classList.remove("is-on"); void L.offsetWidth; L.style.zIndex = 2; O.style.zIndex = 1; L.classList.add("is-on");
-        setTimeout(function () { if (L.classList.contains("is-on")) O.classList.remove("is-on"); }, 800);
+        var reveal = function () {
+          if (my !== tok) return;
+          void L.offsetWidth; L.classList.add("is-on");
+          ct = setTimeout(function () { if (my === tok) O.classList.remove("is-on"); }, 850);
+        };
+        if (im.decode) im.decode().then(reveal, reveal); else reveal();
         cMeta.textContent = a.dataset.cap; cTitle.textContent = a.dataset.title;
         prev.classList.add("is-active"); done.classList.add("is-peek");
         rowsD.forEach(function (r) { r.classList.toggle("is-cur", r.contains(a)); });
       };
       var hidePrev = function () {
+        clearTimeout(pt);
         pt = setTimeout(function () {
+          tok++; clearTimeout(ct);
           prev.classList.remove("is-active"); done.classList.remove("is-peek"); prev.dataset.cur = "";
           pl.forEach(function (l) { l.classList.remove("is-on"); }); rowsD.forEach(function (r) { r.classList.remove("is-cur"); });
           cMeta.textContent = "Αρχείο ταξιδιών"; cTitle.textContent = "διάλεξε έναν προορισμό";
         }, 220);
       };
+      done.addEventListener("mouseenter", warm);
       done.addEventListener("mouseover", function (e) { var a = e.target.closest(".tc-row__a"); if (a) showPrev(a); });
       done.addEventListener("mouseleave", hidePrev);
       done.addEventListener("focusin", function (e) { var a = e.target.closest(".tc-row__a"); if (a) showPrev(a); });
