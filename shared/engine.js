@@ -149,14 +149,18 @@
     var menu = document.getElementById(toggle ? toggle.getAttribute("aria-controls") : "");
     if (!toggle || !menu) return;
     var closeBtns = menu.querySelectorAll("[data-menu-close], a");
-    function focusables() { return menu.querySelectorAll("a, button"); }
+    var label = toggle.querySelector("[data-menu-label]");
+    function setLabel(o) { if (label) label.textContent = o ? "Κλείσιμο" : "Μενού"; }
+    /* the header toggle stays inside the focus loop: it is the visible close control */
+    function focusables() { return [toggle].concat(Array.prototype.slice.call(menu.querySelectorAll("a, button"))); }
     function open() {
       menu.hidden = false; requestAnimationFrame(function () { menu.classList.add("is-open"); });
       toggle.setAttribute("aria-expanded", "true"); doc.classList.add("menu-open");
-      var f = focusables(); if (f[0]) f[0].focus();
+      setLabel(true);
+      var f = focusables(); if (f[1]) f[1].focus();
     }
     function close(returnFocus) {
-      menu.classList.remove("is-open"); toggle.setAttribute("aria-expanded", "false"); doc.classList.remove("menu-open");
+      menu.classList.remove("is-open"); toggle.setAttribute("aria-expanded", "false"); doc.classList.remove("menu-open"); setLabel(false);
       setTimeout(function () { if (!menu.classList.contains("is-open")) menu.hidden = true; }, Along.rm ? 0 : 420);
       if (returnFocus) toggle.focus();
     }
