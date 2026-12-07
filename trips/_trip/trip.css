@@ -28,7 +28,7 @@
 .tp-hero__duo::before, .tp-fin__duo::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgb(58 48 44 / .1), rgb(58 48 44 / .35)); }
 
 /* ================= 01 · Destination Hero ================= */
-.tp-hero { position: relative; height: 175vh; height: 175svh; background: var(--cocoa); color: var(--parchment); }
+.tp-hero { position: relative; height: 205vh; height: 205svh; background: var(--cocoa); color: var(--parchment); }
 .tp-hero__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; --vt: 15%; --vr: 12%; --vb: 27%; --vl: 42%; }
 .tp-hero__duo, .tp-hero__true { position: absolute; inset: 0; }
 .tp-hero__duo picture, .tp-hero__true picture, .tp-hero__duo img, .tp-hero__true img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -174,7 +174,7 @@
 
 /* ================= responsive ================= */
 @media (max-width: 899px) {
-  .tp-hero { height: 150svh; }
+  .tp-hero { height: 175svh; }
   .tp-hero__cue { display: none; }
   .tp-hero__stage { --vt: 14%; --vr: 10%; --vb: 34%; --vl: 34%; }
   .tp-hero__title { grid-column: 1 / -1; }

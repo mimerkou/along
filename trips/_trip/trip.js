@@ -345,11 +345,11 @@
         var draw = function () {
           raf = 0;
           cx += (tx - cx) * .12; cy += (ty - cy) * .12;
-          var e = eo(rng(hp, .02, .62)), k = 1 - e, r = rect(false);
+          var e = eo(rng(hp, .02, .46)), k = 1 - e, r = rect(false);
           var dx = cx * 2.4 * k, dy = cy * 1.8 * k;
           setRect(hs, [r[0] * k + dy, r[1] * k - dx, r[2] * k - dy, r[3] * k + dx]);
           hs.style.setProperty("--e", e.toFixed(3));
-          hs.style.setProperty("--fade", rng(hp, .72, 1).toFixed(3));
+          hs.style.setProperty("--fade", rng(hp, .8, 1).toFixed(3)); // copy holds ~2 wheel steps after the frame opens, then fades
           if (Math.abs(tx - cx) > .002 || Math.abs(ty - cy) > .002) raf = requestAnimationFrame(draw);
         };
         var kick = function () { if (!raf) raf = requestAnimationFrame(draw); };
