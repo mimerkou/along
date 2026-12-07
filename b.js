@@ -136,6 +136,13 @@
     }
   }
 
+  /* «Το επόμενο κεφάλαιο» reads its upcoming months from the same source */
+  if (window.ALONG_EXPERIENCES) document.querySelectorAll("[data-nc1] .nc1__half[data-kind]").forEach(function (h) {
+    var t = new Date(), iso2 = t.toISOString().slice(0, 10);
+    h.dataset.upcoming = window.ALONG_EXPERIENCES.filter(function (x) { return x.type === h.dataset.kind && x.status === "publish" && x.start >= iso2; })
+      .map(function (x) { return x.start.slice(0, 7); }).join(",");
+  });
+
   /* ---------- Το επόμενο κεφάλαιο · Δίπτυχο ----------
      Each half carries its upcoming months in data-upcoming ("2027-06,2027-09"); the status line is drawn from it for the rolling year that starts this month. Markup holds a static fallback. */
   var nc = document.querySelector("[data-nc1]");
@@ -165,6 +172,43 @@
 
   /* ---------- Along Stories: up to three stories; the spread adapts to 1, 2 or 3 and hides itself at 0 ---------- */
   var st = document.getElementById("stories"), stGrid = st && st.querySelector("[data-stories]");
+  /* Content comes from the shared trips & events (shared/experiences.js), never from a separate Stories list:
+     featured = latest completed trip, then the previous completed trip, then the latest completed event.
+     Empty positions take the most recent remaining completed experiences, without duplicates.
+     Order is by completion date (end, or start for one-day events). Upcoming, cancelled and unpublished never show.
+     Editorial fields (storyTitle, storyExcerpt, storyCategory, storyImage) are optional and fall back to the base ones.
+     The static markup stays as the no-JS fallback. Rules for WordPress: docs/ALONG-STORIES-RULES.md */
+  var EXP = window.ALONG_EXPERIENCES;
+  if (st && stGrid && EXP) {
+    var today = new Date(), iso = today.getFullYear() + "-" + ("0" + (today.getMonth() + 1)).slice(-2) + "-" + ("0" + today.getDate()).slice(-2);
+    var doneOn = function (x) { return x.end || x.start; };
+    var done = EXP.filter(function (x) { return x.status === "publish" && doneOn(x) < iso; })
+      .sort(function (a, b) { return doneOn(a) < doneOn(b) ? 1 : -1; });
+    var dTrips = done.filter(function (x) { return x.type === "trip"; }), dEvents = done.filter(function (x) { return x.type === "event"; });
+    var picks = [dTrips[0], dTrips[1], dEvents[0]], used = {};
+    picks.forEach(function (x) { if (x) used[x.id] = 1; });
+    picks = picks.map(function (x) {
+      if (x) return x;
+      for (var i = 0; i < done.length; i++) if (!used[done[i].id]) { used[done[i].id] = 1; return done[i]; }
+      return null;
+    }).filter(Boolean);
+    var esc = function (t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
+    var arrowSvg = '<svg class="tline__arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
+    var SIZES = ["(min-width: 900px) 58vw, 100vw", "(min-width: 900px) 26vw, 34vw", "(min-width: 900px) 36vw, 34vw"];
+    stGrid.innerHTML = picks.map(function (x, i) {
+      var img = x.storyImage || x.image, M = "shared/media/";
+      var note = x.type === "trip" ? "Η σελίδα του ταξιδιού θα προστεθεί σε επόμενη φάση." : "Η σελίδα της δράσης θα προστεθεί σε επόμενη φάση.";
+      var fut = 'href="#stories" data-future="' + esc(x.url) + '" data-future-note="' + note + '"';
+      var title = x.storyTitle || x.title, excerpt = x.storyExcerpt || x.summary, cat = x.storyCategory || (x.type === "trip" ? "Ταξίδι" : "Δράση");
+      var h = '<article class="st-story st-story--' + (i ? "side" : "feature") + '" data-story data-kind="' + x.type + '" data-date="' + doneOn(x) + '">' +
+        '<a class="st-frame" ' + fut + ' tabindex="-1" aria-hidden="true"><span class="st-media"><img src="' + M + img + '-800.webp" srcset="' + M + img + "-800.webp 800w, " + M + img + '-1600.webp 1600w" sizes="' + SIZES[i] + '" alt="" loading="lazy" decoding="async"></span></a>' +
+        (i ? "" : '<span class="st-place" aria-hidden="true">' + esc(x.place.toLocaleLowerCase("el")) + "</span>") +
+        '<div class="st-cap"><p class="st-meta meta"><span class="st-no">0' + (i + 1) + '</span><span class="st-cat">' + esc(cat) + '</span><span class="st-dest">' + esc(x.place) + "</span></p>" +
+        '<h3 class="st-h"><a ' + fut + ">" + esc(title) + "</a></h3>";
+      if (!i) h += (excerpt ? '<p class="st-ex">' + esc(excerpt) + "</p>" : "") + '<a class="tline st-cta" ' + fut + ">Διάβασε την ιστορία" + arrowSvg + "</a>";
+      return h + "</div></article>";
+    }).join("");
+  }
   if (st && stGrid) {
     var stories = stGrid.querySelectorAll("[data-story]");
     if (!stories.length) { st.hidden = true; }
