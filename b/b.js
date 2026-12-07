@@ -15,6 +15,7 @@
     var stage = hero.querySelector(".b-hero__stage");
     var film = hero.querySelector(".b-hero__film");
     var dot = hero.querySelector(".b-hero__title .b-dot");
+    var hud = hero.querySelector("[data-hero-hud]");
     var geo = null;
     function measure() {
       // Measure with the content at rest so the dot position is stable.
@@ -35,6 +36,14 @@
       stage.style.setProperty("--e", e.toFixed(4));
       stage.style.setProperty("--fade", A.range(e, 0.42, 0.78).toFixed(3));
       stage.style.setProperty("--sub", A.range(p, 0.78, 0.9).toFixed(3));
+      /* the film control only exists once the film fills most of the frame */
+      if (hud) {
+        var on = e > 0.62;
+        if (on !== hud.classList.contains("is-film")) {
+          hud.classList.toggle("is-film", on);
+          if (!on && hud.contains(document.activeElement)) document.activeElement.blur();
+        }
+      }
     });
     window.addEventListener("resize", function () { geo = null; });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { geo = null; A.refresh(); });
@@ -194,4 +203,44 @@
   }
 
   A.start();
+  /* ---------- Stage 02.2 ---------- */
+  /* Film control mirrors the real playback state (scroll pauses, manual pauses, autoplay) */
+  var vid = document.getElementById("b-film"), vbtn = document.querySelector('[data-video-toggle="b-film"]');
+  if (vid && vbtn) {
+    var vlabel = vbtn.querySelector("[data-label]");
+    var sync = function () {
+      var paused = vid.paused;
+      vbtn.setAttribute("aria-pressed", paused ? "true" : "false");
+      if (vlabel) vlabel.textContent = paused ? "Αναπαραγωγή" : "Παύση";
+      vbtn.setAttribute("aria-label", paused ? "Αναπαραγωγή βίντεο" : "Παύση βίντεο");
+    };
+    ["play", "playing", "pause", "ended"].forEach(function (ev) { vid.addEventListener(ev, sync); });
+    sync();
+  }
+
+  /* «Πώς ταξιδεύουμε»: smooth scroll to the start of the reels, focus moves with it */
+  var how = document.querySelector('.b-hero__actions a[href="#reels"]'), reels = document.getElementById("reels");
+  if (how && reels) {
+    how.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      var top = reels.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: top, behavior: A.rm ? "auto" : "smooth" });
+      var h = document.getElementById("b-reels-title");
+      if (h) setTimeout(function () { h.focus({ preventScroll: true }); }, A.rm ? 0 : 700);
+      if (history.replaceState) history.replaceState(null, "", "#reels");
+    });
+  }
+
+  /* Future destinations (trip page, interest form): safe prototype behaviour */
+  var out = document.querySelector("[data-future-out]");
+  document.querySelectorAll("[data-future]").forEach(function (a) {
+    a.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      if (out) out.textContent = "Prototype · " + a.dataset.futureNote;
+    });
+  });
+
+  /* Footer year */
+  document.querySelectorAll("[data-year]").forEach(function (y) { y.textContent = new Date().getFullYear(); });
+
 })();
