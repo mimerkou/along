@@ -92,7 +92,8 @@ Builder: `tools/media/build-foinikounta.py`. Όλες οι `foinikounta/ai-*` ε
 Καμία λήψη δεν επαναλαμβάνεται από άλλη σελίδα.
 - Hero (A): `p-rider-smile` (1187), `p-helmet` (SI 6165), `p-grass` (SI 5803), `v-circle` (video 0647, συνεταιρισμός αργκάν), `p-rider-scarf` (1203), `p-rider-pink` (1210), `p-rider-young` (1191).
 - How It All Began (A): `movement` (SI 6127), `v-arrival` (video 0668, άφιξη στην Εσαουίρα), `v-park-yoga` (video SI 5806), `group-dusk` (MA 0981).
-- Manifesto: `m-people` (1197, A), `m-ocean` (MA 0698, A), `m-cultures` (1493, A), `m-shore` / `m-shore-w` (MA 0697, A, πλήρης οθόνη). Brand editorial (C, φάκελος `together`): `m-peaks` (together-02, κομμένη στις κορυφές) και `m-volcanic` (together-16). Μόνο ως εικόνες τόπων, ποτέ ως συμμετέχοντες.
+- Manifesto (08.1): `b-people` (1197, A), discovery index `d-ocean` (MA 0698, A), `d-peaks` (together-14, C), `d-volcanic` (together-16, C), `d-cultures` (1493, A), `d-new` (together-15, C). Πλήρης οθόνη: `m-shore` / `m-shore-w` (MA 0697, A). Το brand editorial (C) χρησιμοποιείται μόνο για τόπους, ποτέ ως συμμετέχοντες.
+- Κλείσιμο (08.1): `i-together` (together-13, C, εικόνα διάθεσης).
 - Room for You (A): `c-savasana` (MA 0750), `c-rider` (1201), `c-meadow` (SI 6471), `v-dance` (video 1537, χειροκρότημα στο δείπνο).
 - Konstantinos: placeholder (monogram). Δεν χρησιμοποιήθηκε κανένα πορτραίτο ή AI πρόσωπο.
-- Διαθέσιμα από το `together` για μελλοντική χρήση (C): 01, 03–15, 17.
+- Διαθέσιμα από το `together` για μελλοντική χρήση (C): 01–12, 17.

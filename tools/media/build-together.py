@@ -20,12 +20,15 @@ IMAGES = [
     # how it all began
     ("movement",          "SI_IMG_6127.jpg",    4/5,    .55,  .5,   1600),
     ("group-dusk",        "MA_IMG_0981.jpg",    2/1,    .68,  .5,   1600),
-    # manifesto (inline images + the cinematic reveal)
-    ("m-ocean",           "MA_IMG_0698.jpg",    1/1,    .62,  .5,   800),
-    ("m-peaks",           "together-02.jpg",    1/1,    .2,   .62,  800),
-    ("m-volcanic",        "together-16.jpg",    1/1,    .5,   .5,   800),
-    ("m-cultures",        "XX_IMG_1493.jpg",    1/1,    .62,  .5,   800),
-    ("m-people",          "XX_IMG_1197.jpg",    1/1,    .28,  .5,   800),
+    # manifesto · belief 01 (spread) and belief 02 (discovery index: one large panel per discovery)
+    ("b-people",          "XX_IMG_1197.jpg",    4/5,    .3,   .5,   1600),
+    ("d-ocean",           "MA_IMG_0698.jpg",    4/5,    .7,   .5,   1600),
+    ("d-peaks",           "together-14.jpg",    4/5,    .3,   .5,   1600),
+    ("d-volcanic",        "together-16.jpg",    4/5,    .5,   .5,   1600),
+    ("d-cultures",        "XX_IMG_1493.jpg",    4/5,    .62,  .5,   1600),
+    ("d-new",             "together-15.jpg",    4/5,    .5,   .42,  1600),
+    # final invitation (brand editorial, mood only)
+    ("i-together",        "together-13.jpg",    4/5,    .5,   .5,   1600),
     ("m-shore",           "MA_IMG_0697.jpg",    None,   .5,   .5,   1600),
     ("m-shore-w",         "MA_IMG_0697.jpg",    16/10,  .78,  .5,   1600),
     # there is room for you (authentic only)
@@ -60,9 +63,13 @@ def find(src, name):
 
 os.makedirs(ROOT, exist_ok=True)
 masters, vids = sys.argv[1], sys.argv[2]
-ZOOM = {"p-rider-scarf": (.72, .12, .5), "p-rider-smile": (.72, .12, .45), "p-rider-pink": (.72, .1, .5), "p-rider-young": (.72, .12, .5), "m-peaks": (.55, 0, .75)}
+ZOOM = {"p-rider-scarf": (.72, .12, .5), "p-rider-smile": (.72, .12, .45), "p-rider-pink": (.72, .1, .5), "p-rider-young": (.72, .12, .5)}
+CROP = {}
 for name, master, aspect, fy, fx, mw in IMAGES:
-    im = crop(Image.open(os.path.join(masters, master)).convert("RGB"), aspect, fy, fx)
+    src = Image.open(os.path.join(masters, master)).convert("RGB")
+    if name in CROP:
+        l, t, r, b = CROP[name]; src = src.crop((round(src.width * l), round(src.height * t), round(src.width * r), round(src.height * b)))
+    im = crop(src, aspect, fy, fx)
     for w in (800, 1600):
         if w > mw: continue
         if name in ZOOM and w == 800: im = zoom(im, *ZOOM[name])
