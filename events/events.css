@@ -271,14 +271,12 @@
 .em__kicker { display: flex; gap: .9rem; color: var(--olive); }
 .em__no { color: var(--sienna); }
 .em__title { margin-top: .6rem; font-size: clamp(1.7rem, 1rem + 1.6vw, 2.6rem); font-weight: 800; letter-spacing: -.045em; line-height: .95; text-transform: lowercase; }
-.em__title a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size .7s var(--ease-io); }
 .em__meta { margin-top: .7rem; font-weight: 600; color: var(--cocoa-72); }
 .em__meta i { font-style: normal; margin: 0 .35rem; color: var(--sienna); }
 .em__copy { margin-top: 1rem; max-width: 42ch; line-height: 1.65; color: var(--cocoa-72); }
 .em__cta { margin-top: 1rem; }
 @media (hover: hover) {
   .em:hover .em__print { transform: rotate(0) translateY(-4px); box-shadow: 0 1px 2px rgb(58 48 44 / .08), 0 28px 50px -24px rgb(58 48 44 / .5); }
-  .em:hover .em__title a { background-size: 100% 2px; }
 }
 .em:focus-within .em__print { transform: rotate(0); }
 /* the latest memory leads: a large print beside its story */

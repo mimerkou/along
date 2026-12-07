@@ -436,4 +436,5 @@
 - Τίτλοι ίδιοι με τους αντίστοιχους των /trips/ και single trip: hero = `.th__title` (και οι δύο γραμμές, κινητό 12.4vw, με το «καθημερινότητα.» να μικραίνει μόνο όσο χρειάζεται για να χωρέσει), section titles = `.t-title`, κλείσιμο = `.tn__title`, τίτλοι δράσεων = `.tu-title` / `.tu-card .tu-title`.
 - Eyebrows: Along Events, Upcoming Events, Events we’ve shared.
 - The Along Spirit «The Path Nearby»: αντί για το collage, ήρεμο editorial split σε Olive. Το κείμενο μένει sticky αριστερά, οι φωτογραφίες περνούν δεξιά (ανοίγουν από μια κάθετη γραμμή, ήπιο parallax) και κάτω από το copy ένα λεπτό Shared Path με τις τέσσερις θεματικές. Η Τελεία περπατά πάνω του και σταματά στη θεματική της φωτογραφίας που βλέπεις. Στο κινητό: απλή ροή με captions. Το copy έμεινε ίδιο.
+- Ο τίτλος της δράσης στο αρχείο (π.χ. φοινικούντα) δεν έχει πλέον underline στο hover.
 - Checks: 1024/1280/1440/1920 (το hero copy δεν ακουμπά τον τίτλο), 1440 και 390 για το Spirit, κανένα error.
