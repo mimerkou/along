@@ -66,11 +66,18 @@
     return { p: x.image, label: x.mediaKind === "destination" ? "Φωτογραφία προορισμού" : "" };
   }
   stories.forEach(function (x) { x._cover = cover(x); used[x._cover.p] = 1; });
-  function leaves(x) {
-    var list = [].concat(x.journeyMedia || [], x.hero && x.hero.image ? [{ src: x.hero.image, source: x.hero.source, alt: x.hero.alt }] : [])
-      .map(function (m) { return norm(m, x); }).filter(function (m) { return m && m.src && !used[m.src]; });
-    return list.slice(0, 3);
-  }
+  /* the photo essay of each story: its cover, then up to three gallery moments spread across the gallery
+     (photos only; the clips and the storyMoments stay for «The Moments In Between») */
+  stories.forEach(function (x) {
+    var c = x._cover, first = isVid(c.p) ? { video: c.p } : { src: c.p };
+    first.alt = (x.demo ? "" : altOf(c.p, x)) || x.region || x.place || ""; first.label = c.label; first.credit = c.credit;
+    var keep = {}; (x.storyMoments || []).forEach(function (p) { keep[p] = 1; });
+    var pool = x.demo ? [] : (x.gallery || []).map(function (m) { return norm(m, x); }).filter(function (m) { return m && m.src && !keep[m.src] && !used[m.src]; });
+    var picks = [], want = Math.min(3, pool.length);
+    for (var k = 0; k < want; k++) picks.push(pool[Math.floor((k + .5) * pool.length / want)]);
+    picks.forEach(function (m) { used[m.src] = 1; });
+    x._essay = [first].concat(picks);
+  });
 
   /* ================= 01 · Hero · The Memory Wall ================= */
   var sw = document.querySelector("[data-sw]"), wall = sw && sw.querySelector("[data-sw-wall]");
@@ -130,7 +137,7 @@
     function measure() {
       var W = stage.clientWidth, H = stage.clientHeight, n = prints.length;
       geo = prints.map(function (p) {
-        return { cx: p.offsetLeft, cy: p.offsetTop, w: p.offsetWidth, h: p.offsetHeight, r: parseFloat(getComputedStyle(p).getPropertyValue("--r")) || 0, d: parseFloat(getComputedStyle(p).getPropertyValue("--d")) || 1, row: +p.dataset.row };
+        return { cx: p.offsetLeft, cy: p.offsetTop + wall.offsetTop, w: p.offsetWidth, h: p.offsetHeight, r: parseFloat(getComputedStyle(p).getPropertyValue("--r")) || 0, d: parseFloat(getComputedStyle(p).getPropertyValue("--d")) || 1, row: +p.dataset.row };
       });
       if (!mqDesk.matches) return;
       /* the row: same height, natural widths, centred, in chronological order */
@@ -176,55 +183,47 @@
 
   /* ================= 02 · The Stories Collection ================= */
   var sc = document.getElementById("collection"), list = sc && sc.querySelector("[data-sc-list]");
-  var PAGE = 7; /* cover story + six */
+  var PAGE = 5; /* the latest story + four */
   var state = { type: "all", year: "all", shown: PAGE };
   function yearOf(x) { return D.endOf(x).slice(0, 4); }
   function filtered() {
     return stories.filter(function (x) { return (state.type === "all" || x.type === state.type) && (state.year === "all" || yearOf(x) === state.year); });
   }
-  function itemHTML(x, i, role) {
-    var c = x._cover, title = x.storyTitle || x.title, cat = x.storyCategory || (x.type === "trip" ? "Ταξίδι" : "Δράση");
+  /* each experience is told as a short photo essay: its story line, a few moments with their own captions, the facts last */
+  function storyHTML(x, i, feature, flip) {
+    var title = x.storyTitle || x.title, cat = x.storyCategory || (x.type === "trip" ? "Ταξίδι" : "Δράση");
     var excerpt = x.storyExcerpt || x.summary || "", kind = x.type === "trip" ? "Ταξίδι" : "Δράση";
     var href = 'href="' + esc(x.url) + '"' + (x.demo ? ' data-sample aria-disabled="true"' : "");
-    var sizes = role === "cover" ? "(min-width: 900px) 62vw, 100vw" : role === "wide" ? "(min-width: 900px) 64vw, 100vw" : "(min-width: 900px) 40vw, 100vw";
-    var lv = x.demo ? [] : leaves(x);
-    var m = isVid(c.p) ? { video: c.p } : { src: c.p };
-    var frame = '<a class="sc-frame" ' + href + ' tabindex="-1" aria-hidden="true"' + (lv.length ? ' data-leaf="' + esc(JSON.stringify(lv.map(function (l) { return l.src; }))) + '"' : "") + '><span class="sc-media">' +
-      media(m, "sc-img", sizes, true) + "</span>" +
-      (lv.length ? '<span class="sc-leafn meta"><span data-leaf-i>1</span> / ' + (lv.length + 1) + "</span>" : "") +
-      (c.label ? '<span class="sc-label meta">' + esc(c.label) + "</span>" : "") +
-      (c.credit ? '<span class="sc-credit">' + esc(c.credit) + "</span>" : "") + "</a>";
+    var ess = (x._essay || []).slice(0, feature ? 4 : 3), n = ess.length;
+    var SZ = { 4: ["34vw", "25vw", "25vw", "17vw"], 3: ["50vw", "25vw", "25vw"], 2: ["58vw", "34vw"], 1: ["66vw"] }[n] || ["50vw"];
     var no = ("0" + (i + 1)).slice(-2);
-    var showEx = (role === "cover" || role === "wide" || role === "tall") && excerpt;
-    var cap = '<div class="sc-cap">' +
-      (role === "cover" ? '<p class="sc-kicker meta">Η πιο πρόσφατη ιστορία</p>' : "") +
-      '<p class="sc-meta meta"><span class="sc-no">' + no + '</span><span class="sc-cat">' + esc(cat) + '</span><span class="sc-dest">' + esc(x.place) + "</span></p>" +
-      '<h3 class="sc-h"><a ' + href + ">" + esc(title) + "</a></h3>" +
-      (showEx ? '<p class="sc-ex">' + esc(excerpt) + "</p>" : "") +
-      '<p class="sc-when"><span class="sc-kind">' + kind + '</span><time datetime="' + x.start + '">' + esc(D.range(x)) + "</time></p>" +
-      (role === "cover" || role === "wide" ? '<a class="tline sc-go" ' + href + ">Δες περισσότερα" + ARROW + "</a>" : "") +
-      "</div>";
-    var spine = role === "cover" ? '<span class="sc-spine" aria-hidden="true">' + esc(String(x.place).toLowerCase()) + "</span>" : "";
-    return '<article class="sc-item sc-item--' + role + (x.demo ? " is-sample" : "") + '" data-kind="' + x.type + '">' + spine + frame + cap + "</article>";
+    var figs = ess.map(function (m, k) {
+      return '<figure class="sc-fig sc-fig--' + (k + 1) + '" data-f="' + k + '"><a class="sc-frame" ' + href + ' tabindex="-1" aria-hidden="true"><span class="sc-media">' +
+        media(m, "sc-img", "(min-width: 900px) " + SZ[k] + ", " + (k ? "50vw" : "100vw"), true) + "</span>" +
+        (n > 1 ? '<span class="sc-fno meta">' + (k + 1) + "</span>" : "") +
+        (m.label ? '<span class="sc-label meta">' + esc(m.label) + "</span>" : "") +
+        (m.credit ? '<span class="sc-credit">' + esc(m.credit) + "</span>" : "") + "</a></figure>";
+    }).join("");
+    var key = n > 1 ? '<ol class="sc-key">' + ess.map(function (m, k) { return '<li data-f="' + k + '"><span class="sc-key__n meta">' + (k + 1) + "</span>" + esc(m.alt) + "</li>"; }).join("") + "</ol>"
+      : (ess[0] && ess[0].alt ? '<p class="sc-key sc-key--one">' + esc(ess[0].alt) + "</p>" : "");
+    var days = x.start ? D.duration(x) : "";
+    return '<article class="sc-item sc-story' + (feature ? " is-feature" : "") + (flip ? " is-flip" : "") + (x.demo ? " is-sample" : "") + '" data-kind="' + x.type + '">' +
+      '<header class="sc-shead">' + (feature ? '<p class="sc-kicker meta">Η πιο πρόσφατη ιστορία</p>' : "") +
+      '<p class="sc-meta meta"><span class="sc-no">Ιστορία ' + no + '</span><span class="sc-cat">' + esc(cat) + "</span></p>" +
+      '<h3 class="sc-h"><a ' + href + '><span class="sc-qm" aria-hidden="true">«</span>' + esc(title) + '<span class="sc-qm" aria-hidden="true">»</span></a></h3></header>' +
+      '<div class="sc-essay" data-n="' + n + '">' + figs + "</div>" +
+      '<div class="sc-sfoot">' +
+        '<dl class="sc-facts"><div><dt class="meta">Πού</dt><dd>' + esc(x.place) + (x.region ? '<span class="sc-reg">' + esc(x.region) + "</span>" : "") + '</dd></div>' +
+        '<div><dt class="meta">Πότε</dt><dd><time datetime="' + x.start + '">' + esc(D.range(x)) + "</time></dd></div>" +
+        '<div><dt class="meta">' + kind + "</dt><dd>" + esc(days) + "</dd></div></dl>" +
+        key +
+        '<div class="sc-sfx">' + (excerpt ? '<p class="sc-ex">' + esc(excerpt) + "</p>" : "") +
+        '<a class="tline sc-go" ' + href + ">" + (x.type === "trip" ? "Ξαναζήσε το ταξίδι" : "Ξαναζήσε τη δράση") + ARROW + "</a></div>" +
+      "</div></article>";
   }
-  /* rhythm after the cover story: wide → pair → tall (portrait with a large title) → wide (mirrored) … */
-  function render(from) {
-    var all = filtered(), shown = all.slice(0, state.shown), html = "", i = from || 0, k = 0, groups = [];
-    if (!shown.length) return { html: "", count: 0, total: all.length };
-    groups.push({ role: "cover", items: [0] });
-    var j = 1, step = 0;
-    while (j < shown.length) {
-      var kind = ["wide", "pair", "tall"][step % 3], flip = Math.floor(step / 3) % 2 === 1;
-      if (kind === "pair" && j + 1 >= shown.length) kind = "tall";
-      if (kind === "pair") { groups.push({ role: "pair", items: [j, j + 1], flip: flip }); j += 2; }
-      else { groups.push({ role: kind, items: [j], flip: flip }); j += 1; }
-      step++;
-    }
-    groups.forEach(function (g) {
-      var inner = g.items.map(function (n) { return itemHTML(shown[n], n, g.role === "pair" ? (n === g.items[0] ? "pa" : "pb") : g.role); }).join("");
-      html += '<div class="sc-row sc-row--' + g.role + (g.flip ? " is-flip" : "") + '" data-first="' + g.items[0] + '">' + inner + "</div>";
-    });
-    return { html: html, count: shown.length, total: all.length };
+  function render() {
+    var all = filtered(), shown = all.slice(0, state.shown);
+    return { html: shown.map(function (x, i) { return storyHTML(x, i, i === 0, i % 2 === 1); }).join(""), count: shown.length, total: all.length };
   }
   if (sc && list) (function collection() {
     var bar = sc.querySelector("[data-sc-bar]"), status = sc.querySelector("[data-sc-status]"), empty = sc.querySelector("[data-sc-empty]");
@@ -252,13 +251,12 @@
       var on = types.querySelector('[aria-pressed="true"]'); if (!on || !tdot) return;
       tdot.style.transform = "translateX(" + (on.offsetLeft + on.offsetWidth / 2 - 3.5).toFixed(1) + "px)";
     }
-    function paint(append) {
+    function paint() {
       var r = render();
       list.innerHTML = r.html;
       empty.hidden = !!r.count;
       more.hidden = r.count >= r.total;
       moreN.textContent = r.count + " από " + r.total;
-      list.dataset.count = Math.min(r.count, 4);
       wire();
       return r;
     }
@@ -290,35 +288,33 @@
     });
     moreBtn.addEventListener("click", function () {
       var before = list.querySelectorAll(".sc-item").length;
-      state.shown += 6;
+      state.shown += 4;
       var r = paint();
       var items = list.querySelectorAll(".sc-item");
       for (var i = before; i < items.length; i++) items[i].classList.add("is-new");
       var first = items[before] && items[before].querySelector(".sc-h a"); if (first) first.focus({ preventScroll: true });
       status.textContent = "Εμφανίζονται " + r.count + " από " + r.total + " ιστορίες.";
     });
-    /* hover: leaf through a few more authentic photos of the same experience */
+    /* the caption key and the photographs answer each other: point at one, the rest step back */
     function wire() {
       list.querySelectorAll("[data-sample]").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); }); });
-      if (!finePointer.matches || A.rm) return;
-      list.querySelectorAll(".sc-item").forEach(function (it) {
-        var fr = it.querySelector("[data-leaf]"); if (!fr) return;
-        var srcs = JSON.parse(fr.dataset.leaf), box = fr.querySelector(".sc-media"), n = fr.querySelector("[data-leaf-i]"), imgs = null, k = 0, timer = 0;
-        function build() {
-          imgs = srcs.map(function (s) { var im = new Image(); im.className = "sc-img sc-leaf"; im.alt = ""; im.decoding = "async"; im.sizes = "40vw"; im.srcset = M + s + "-800.webp 800w, " + M + s + "-1600.webp 1600w"; im.src = M + s + "-800.webp"; box.appendChild(im); return im; });
+      if (!finePointer.matches) return;
+      list.querySelectorAll(".sc-story").forEach(function (it) {
+        var ess = it.querySelector(".sc-essay"), figs = it.querySelectorAll(".sc-fig"), lis = it.querySelectorAll(".sc-key li");
+        if (figs.length < 2) return;
+        function focus(k) {
+          ess.classList.toggle("is-focus", k !== null);
+          figs.forEach(function (f, j) { f.classList.toggle("is-on", j === k); });
+          lis.forEach(function (l, j) { l.classList.toggle("is-on", j === k); });
         }
-        function show(i) { k = i; imgs.forEach(function (im, j) { im.classList.toggle("is-on", j === k - 1); }); if (n) n.textContent = k + 1; }
-        it.addEventListener("pointerenter", function () {
-          if (!imgs) build();
-          clearInterval(timer); timer = setInterval(function () { show((k + 1) % (srcs.length + 1)); }, 1050);
-        });
-        it.addEventListener("pointerleave", function () { clearInterval(timer); if (imgs) show(0); });
+        [].forEach.call(figs, function (f) { f.addEventListener("pointerenter", function () { focus(+f.dataset.f); }); f.addEventListener("pointerleave", function () { focus(null); }); });
+        [].forEach.call(lis, function (l) { l.addEventListener("pointerenter", function () { focus(+l.dataset.f); }); l.addEventListener("pointerleave", function () { focus(null); }); });
       });
     }
     counts(); var r0 = paint(); announce(r0);
     requestAnimationFrame(moveDot); window.addEventListener("resize", moveDot);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveDot);
-    /* slow drift of each cover inside its frame */
+    /* each photograph drifts slowly inside its frame */
     A.onScene(sc, function (p, el, isStatic) {
       if (isStatic) return;
       var vh = window.innerHeight;
@@ -356,7 +352,8 @@
     if (stops.length < 4 || total < 6) { sm.remove(); return; } /* not enough authentic material: the section steps aside */
     sm.hidden = false;
     var desk = mqDesk.matches, cap = desk ? 32 : 20;
-    var sheetN = Math.max(stops.length, Math.min(cap, total));
+    var colsN = desk ? 8 : 4, sheetN = Math.max(stops.length, Math.min(cap, total));
+    if (sheetN >= colsN * 2) sheetN -= sheetN % colsN; /* full rows only: the sheet reads as one contact print */
     var extra = sheetPool.slice(0, sheetN - stops.length);
     /* spread the stops over the sheet: evenly spaced cells, rest filled with the other moments */
     var cells = new Array(sheetN), stopCell = [];
@@ -374,7 +371,7 @@
     sheet.style.setProperty("--n", cells.length);
     sheet.innerHTML = cells.map(function (m, i) {
       var st = stopCell.indexOf(i);
-      var im = m.video ? '<img src="' + M + m.video + '.webp" alt="" loading="lazy" decoding="async">' : '<img src="' + M + m.src + '-800.webp" alt="" loading="lazy" decoding="async">';
+      var im = '<img data-src="' + M + (m.video ? m.video + ".webp" : m.src + "-800.webp") + '" alt="" decoding="async">';
       return '<span class="sm-cell' + (m.video ? " is-clip" : "") + '"' + (st > -1 ? ' data-stop="' + st + '"' : "") + ">" + im + (st > -1 ? '<i class="sm-mark"></i>' : "") + "</span>";
     }).join("");
     lens.innerHTML = stops.map(function (m, i) {
@@ -422,33 +419,47 @@
       var m = stops[i], x = m.x || {};
       say.textContent = m.alt || ""; src.textContent = (x.place || "") + (x.start ? " · " + D.month(x) : "");
       idx.textContent = ("0" + (i + 1)).slice(-2);
-      capEl.classList.remove("is-swap"); void say.offsetWidth; capEl.classList.add("is-swap");
+      capEl.classList.remove("is-swap"); requestAnimationFrame(function () { capEl.classList.add("is-swap"); capW = capEl.offsetWidth; capH = capEl.offsetHeight; });
     }
-    function paint(p) {
-      lastP = p;
-      if (!pts.length) return;
+    /* scroll sets a target; the loupe follows it with a little inertia, so wheel steps never jump */
+    var cur = { x: 0, y: 0 }, tgt = { x: 0, y: 0, g: 0, i: 0, f: 0 }, raf = 0, capW = 0, capH = 0, W = 0, H = 0, started = false;
+    function target(p) {
       var n = pts.length, u = A.range(p, .03, .94) * (n - 1), i = Math.min(n - 2, Math.floor(u)), f = u - i;
       if (n === 1) { i = 0; f = 0; }
       var g = A.ease(A.clamp((f - .3) / .4, 0, 1)); /* rest on each moment, then glide */
       var a = pts[i], b = pts[Math.min(n - 1, i + 1)];
-      var x = a.x + (b.x - a.x) * g, y = a.y + (b.y - a.y) * g;
-      loupe.style.transform = "translate3d(" + (x - R).toFixed(1) + "px," + (y - R).toFixed(1) + "px,0)";
-      var dx = b.x - a.x, dy = b.y - a.y, moving = Math.sin(g * Math.PI);
-      lens.style.setProperty("--lx", (-dx * .06 * moving).toFixed(1) + "px"); lens.style.setProperty("--ly", (-dy * .06 * moving).toFixed(1) + "px");
-      lens.style.setProperty("--ls", (1.08 - .05 * moving).toFixed(3));
-      /* the caption travels with the loupe, on whichever side has room */
-      var W = stage.clientWidth, H = stage.clientHeight, cw = capEl.offsetWidth, ch = capEl.offsetHeight, cx, cy;
-      if (mqDesk.matches) { cx = x < W * .58 ? x + R + 28 : x - R - 28 - cw; cy = y + R * .25 - ch / 2; }
-      else { cx = x - R; cy = y + R + 18; if (cy + ch > H - 12) cy = y - R - 18 - ch; }
-      cx = Math.max(12, Math.min(W - cw - 12, cx)); cy = Math.max(80, Math.min(H - ch - 12, cy));
-      capEl.style.transform = "translate3d(" + cx.toFixed(1) + "px," + cy.toFixed(1) + "px,0)";
-      var cur = g < .5 ? i : Math.min(n - 1, i + 1);
-      setActive(cur);
-      marks.forEach(function (mk) { var s = +mk.dataset.stop; mk.classList.toggle("is-kept", s < cur || (s === cur && g < .5 && f > .02) || (s === cur && cur === n - 1)); mk.classList.toggle("is-lit", s === cur); });
-      sm.style.setProperty("--mv", moving.toFixed(3));
+      tgt.x = a.x + (b.x - a.x) * g; tgt.y = a.y + (b.y - a.y) * g; tgt.g = g; tgt.i = i; tgt.f = f; tgt.dx = b.x - a.x; tgt.dy = b.y - a.y;
+      var c = g < .5 ? i : Math.min(n - 1, i + 1);
+      if (c !== active) {
+        setActive(c);
+        marks.forEach(function (mk) { var st = +mk.dataset.stop; mk.classList.toggle("is-kept", st < c || (st === c && c === n - 1)); mk.classList.toggle("is-lit", st === c); });
+      }
     }
+    function frame() {
+      raf = 0;
+      cur.x += (tgt.x - cur.x) * .16; cur.y += (tgt.y - cur.y) * .16;
+      var x = cur.x, y = cur.y, moving = Math.sin(tgt.g * Math.PI);
+      loupe.style.transform = "translate3d(" + (x - R).toFixed(1) + "px," + (y - R).toFixed(1) + "px,0)";
+      lens.style.setProperty("--lx", (-tgt.dx * .06 * moving).toFixed(1) + "px"); lens.style.setProperty("--ly", (-tgt.dy * .06 * moving).toFixed(1) + "px");
+      lens.style.setProperty("--ls", (1.08 - .05 * moving).toFixed(3));
+      /* the caption travels with the loupe, on whichever side has room (sizes cached, no layout reads per frame) */
+      var cx, cy;
+      if (mqDesk.matches) { cx = x < W * .58 ? x + R + 28 : x - R - 28 - capW; cy = y + R * .25 - capH / 2; }
+      else { cx = x - R; cy = y + R + 18; if (cy + capH > H - 12) cy = y - R - 18 - capH; }
+      cx = Math.max(12, Math.min(W - capW - 12, cx)); cy = Math.max(80, Math.min(H - capH - 12, cy));
+      capEl.style.transform = "translate3d(" + cx.toFixed(1) + "px," + cy.toFixed(1) + "px,0)";
+      if (Math.abs(tgt.x - cur.x) > .3 || Math.abs(tgt.y - cur.y) > .3) raf = requestAnimationFrame(frame);
+    }
+    function paint(p) {
+      lastP = p;
+      if (!pts.length) return;
+      target(p);
+      if (!started) { started = true; cur.x = tgt.x; cur.y = tgt.y; }
+      if (!raf) raf = requestAnimationFrame(frame);
+    }
+    function sizes() { W = stage.clientWidth; H = stage.clientHeight; capW = capEl.offsetWidth; capH = capEl.offsetHeight; }
     A.onScene(scene, paint);
-    function remeasure() { measure(); paint(lastP); }
+    function remeasure() { measure(); sizes(); started = false; paint(lastP); }
     window.addEventListener("resize", function () { clearTimeout(remeasure._t); remeasure._t = setTimeout(remeasure, 150); });
     mqDesk.addEventListener("change", function () { location.reload(); });
     if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
@@ -458,8 +469,12 @@
         if (visible) { load(0); load(1); }
       });
     }, { rootMargin: "200px 0px" }).observe(stage);
-    requestAnimationFrame(function () { measure(); paint(lastP); });
-    sheet.querySelectorAll("img").forEach(function (im) { if (!im.complete) im.addEventListener("load", function () { if (!pts.length) measure(); }, { once: true }); });
+    requestAnimationFrame(function () { measure(); sizes(); paint(lastP); });
+    /* warm the sheet well before the scene arrives, so nothing decodes while it is pinned */
+    var sheetImgs = sheet.querySelectorAll("img[data-src]");
+    function warm() { sheetImgs.forEach(function (im) { im.src = im.dataset.src; im.removeAttribute("data-src"); }); }
+    if ("IntersectionObserver" in window) { var wio = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { wio.disconnect(); warm(); load(0); load(1); } }, { rootMargin: "150% 0px" }); wio.observe(sm); }
+    else warm();
   })();
 
   /* ================= 04 · The Next Story ================= */
