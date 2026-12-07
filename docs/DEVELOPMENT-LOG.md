@@ -260,3 +260,12 @@
   - Screenshots 1440/390, ίδια με πριν.
   - Σενάρια: default, χωρίς δράσεις, 1 ταξίδι + 2 δράσεις, ακυρωμένο/draft, καμία ολοκληρωμένη (κρυφό).
   - Κανένα error.
+
+## Stage 04.2a — Along Stories: χωρίς κάθετο spine, νέο CTA
+
+- **Built:** αφαιρέθηκε το μεγάλο κάθετο όνομα προορισμού (`.st-place`) από markup, JS render και CSS. Ο προορισμός μένει μόνο στο meta line.
+- **Rebalance:** desktop: το featured frame πιάνει όλο το πλάτος της στήλης του (16:10.5) και η caption plate κόβει μέσα στο κάδρο από τη στήλη 4 και μετά. Με 1 ιστορία το frame γίνεται 2.2:1 και η plate ξεκινά από τη στήλη 7.
+- **Mobile/tablet:** η plate πατάει πάνω στο κάδρο (−3.5rem, εσοχή 12% στο mobile και 30% στο tablet). Frame 4:4.6 στα 390 και 3:2.1 στα 768.
+- **Copy:** το CTA του featured story άλλαξε από «Διάβασε την ιστορία» σε «Δείτε περισσότερα» (static fallback + render στο b.js).
+- **Checks:** στιγμιότυπα του #stories σε 1440/768/390. Τα scn.js data scenarios περνούν (def, noEvents, oneTrip2Ev, cancelledDraft, none).
+- **Pending:** καθαρισμός των υπολειμμάτων `.st-place` και `.te-*` στο Final QA. Επόμενο: FAQ ανάμεσα στο Stories και το come along.

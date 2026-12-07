@@ -1047,3 +1047,16 @@ a:hover .te-media img, a:focus-visible .te-media img { transform: scale(1.045); 
   .st-story--feature .st-cap { margin-left: 30%; }
   .st-story--side, .st-story--side:nth-child(3) { grid-template-columns: 11rem minmax(0, 1fr); }
 }
+/* Along Stories · round 3: no vertical destination; the featured frame takes the whole spread width */
+.st-place { display: none; }
+.st-story--feature .st-frame { grid-column: 1 / -1; aspect-ratio: 16 / 10.5; }
+.st-story--feature .st-cap { grid-column: 4 / -1; padding-right: 0; }
+.st-grid[data-count="1"] .st-story--feature .st-frame { grid-column: 1 / -1; aspect-ratio: 2.2 / 1; }
+.st-grid[data-count="1"] .st-story--feature .st-cap { grid-column: 7 / -1; }
+@media (max-width: 899px) {
+  .st-story--feature, .st-grid[data-count="1"] > .st-story--feature { display: block; }
+  .st-story--feature .st-cap, .st-grid[data-count="1"] .st-story--feature .st-cap { position: relative; margin: -3.5rem 0 0 12%; padding: 1.25rem 0 0 1.25rem; }
+}
+@media (min-width: 600px) and (max-width: 899px) { .st-story--feature .st-cap { margin-left: 30%; } }
+@media (max-width: 899px) { .st-story--feature .st-frame, .st-grid[data-count="1"] .st-story--feature .st-frame { aspect-ratio: 4 / 4.6; } }
+@media (min-width: 600px) and (max-width: 899px) { .st-story--feature .st-frame, .st-grid[data-count="1"] .st-story--feature .st-frame { aspect-ratio: 3 / 2.1; } }

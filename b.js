@@ -202,10 +202,9 @@
       var title = x.storyTitle || x.title, excerpt = x.storyExcerpt || x.summary, cat = x.storyCategory || (x.type === "trip" ? "Ταξίδι" : "Δράση");
       var h = '<article class="st-story st-story--' + (i ? "side" : "feature") + '" data-story data-kind="' + x.type + '" data-date="' + doneOn(x) + '">' +
         '<a class="st-frame" ' + fut + ' tabindex="-1" aria-hidden="true"><span class="st-media"><img src="' + M + img + '-800.webp" srcset="' + M + img + "-800.webp 800w, " + M + img + '-1600.webp 1600w" sizes="' + SIZES[i] + '" alt="" loading="lazy" decoding="async"></span></a>' +
-        (i ? "" : '<span class="st-place" aria-hidden="true">' + esc(x.place.toLocaleLowerCase("el")) + "</span>") +
         '<div class="st-cap"><p class="st-meta meta"><span class="st-no">0' + (i + 1) + '</span><span class="st-cat">' + esc(cat) + '</span><span class="st-dest">' + esc(x.place) + "</span></p>" +
         '<h3 class="st-h"><a ' + fut + ">" + esc(title) + "</a></h3>";
-      if (!i) h += (excerpt ? '<p class="st-ex">' + esc(excerpt) + "</p>" : "") + '<a class="tline st-cta" ' + fut + ">Διάβασε την ιστορία" + arrowSvg + "</a>";
+      if (!i) h += (excerpt ? '<p class="st-ex">' + esc(excerpt) + "</p>" : "") + '<a class="tline st-cta" ' + fut + ">Δείτε περισσότερα" + arrowSvg + "</a>";
       return h + "</div></article>";
     }).join("");
   }
