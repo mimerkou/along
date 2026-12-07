@@ -232,10 +232,10 @@
   }
 
   /* Future destinations (trip page, interest form): safe prototype behaviour */
-  var out = document.querySelector("[data-future-out]");
   document.querySelectorAll("[data-future]").forEach(function (a) {
     a.addEventListener("click", function (ev) {
       ev.preventDefault();
+      var out = a.parentElement.querySelector("[data-future-out]");
       if (out) out.textContent = "Prototype · " + a.dataset.futureNote;
     });
   });

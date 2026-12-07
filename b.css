@@ -512,3 +512,9 @@ html.menu-open { overflow: hidden; }
 
 /* Selection in brand Sienna (B only) */
 .proto-b ::selection { background: #B56A4D; color: #17120F; }
+.b-close__note { flex-basis: 100%; color: var(--parchment); text-transform: none; letter-spacing: 0; font-size: .8125rem; min-height: 1.2em; }
+.b-footer__social { transition: color var(--t-fast); }
+.b-footer__social:hover, .b-footer__social:focus-visible { color: var(--olive); }
+.b-footer__col--contact li a { font-weight: 600; min-height: 40px; display: inline-flex; align-items: center; transition: color var(--t-fast); }
+.b-footer__col--contact li a:hover, .b-footer__col--contact li a:focus-visible { color: var(--olive); }
+.b-footer__copy { color: var(--cocoa); }
