@@ -29,7 +29,7 @@
 .eh__ph--swim { --d: 1.5; left: 64%; top: -5%; width: clamp(120px, 12vw, 200px); aspect-ratio: 1; z-index: 2; }
 .eh__ph--swim .eh__frame { border-radius: 50%; box-shadow: 0 0 0 clamp(5px, .5vw, 8px) var(--parchment); }
 .eh__title { position: relative; z-index: 2; font-weight: 800; letter-spacing: -.05em; line-height: .88; text-transform: lowercase; }
-.eh__l { display: block; overflow: hidden; padding: .02em 0 .1em; }
+.eh__l { display: block; overflow: hidden; padding: .02em 0 .1em; letter-spacing: -.05em; line-height: .86; } /* tracking set per line, at the line's own size (as on /trips/) */
 .eh__l--1 { font-size: var(--fs1); }
 .eh__l--2 { font-size: var(--fs2); margin-top: -.06em; white-space: nowrap; }
 .eh__in { display: inline-block; }
@@ -59,7 +59,7 @@
 
 @media (max-width: 899px) {
   /* /trips/ mobile hero size; «καθημερινότητα.» steps down only as far as it needs to fit the line */
-  .eh { --fs2: min(clamp(2.9rem, 12.4vw, 6rem), calc((100vw - 2 * var(--gutter)) / 8.35)); --fs1: var(--fs2); min-height: 600px; grid-template-rows: auto minmax(0, 1fr) auto auto; }
+  .eh { --fs2: min(clamp(2.9rem, 12.4vw, 6rem), calc((100vw - 2 * var(--gutter)) / 7.9)); --fs1: var(--fs2); min-height: 600px; grid-template-rows: auto minmax(0, 1fr) auto auto; }
   .eh__stage { margin-block: .9rem 1rem; }
   .eh__ph--leap { left: 0; top: 6%; width: 82%; height: 88%; }
   .eh__ph--hike { left: auto; right: 0; top: 0; width: 30%; }
