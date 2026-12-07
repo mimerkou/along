@@ -280,3 +280,7 @@
 - **CTA:** το «Όλες οι συχνές ερωτήσεις» οδηγεί στο /syxnes-erotiseis/ με την preview navigation policy.
 - **Checks:** 1440/768/390. Ελέγχθηκαν: άνοιγμα και κλείσιμο, όλες κλειστές, 5 γρήγορα κλικ, πλήκτρα, Enter, CTA note, σειρά ενοτήτων. Κανένα console error.
 - **Pending:** αυτόνομη σελίδα FAQ και WordPress integration σε επόμενη φάση.
+
+## Stage 04.3a — Along Stories CTA copy
+
+- Το CTA του featured story (Σλοβενία) άλλαξε από «Δείτε περισσότερα» σε «Δες περισσότερα» (static fallback + render στο b.js). Δεν άλλαξε τίποτα άλλο.
