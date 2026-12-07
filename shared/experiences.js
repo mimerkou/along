@@ -37,7 +37,7 @@ window.ALONG_EXPERIENCES = [
     storyCategory: "Ταξιδιωτικό ημερολόγιο",
     storyTitle: "Εκεί που η φύση ορίζει τον ρυθμό.",
     storyExcerpt: "Ένα ταξίδι ανάμεσα σε βουνά, λίμνες και νέους ορίζοντες.",
-    storyImage: "slovenia/meadow-path"
+    storyImage: "slovenia/bled-lake-church"
   },
   {
     id: "maroko", type: "trip", status: "publish", placeholder: true,
@@ -51,7 +51,7 @@ window.ALONG_EXPERIENCES = [
     storyCategory: "Φωτογραφικό ημερολόγιο",
     storyTitle: "Ένας κόσμος γεμάτος χρώματα.",
     storyExcerpt: "",
-    storyImage: "morocco/medina-alley"
+    storyImage: "morocco/souk-lanterns"
   },
   {
     id: "foinikounta", type: "event", status: "publish", placeholder: true,
