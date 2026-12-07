@@ -244,7 +244,7 @@
       var k = A.easeOut(A.range(p, 0.18, 0.62));
       var max = Math.min(close.clientWidth, close.clientHeight) * (mqDesk.matches ? 0.42 : 0.36);
       ap.style.setProperty("--ccx", c.x + "px");
-      ap.style.setProperty("--ccy", c.y + "px");
+      ap.style.setProperty("--ccy", (c.y + (close.clientHeight / 2 - c.y) * k).toFixed(1) + "px"); // settles on the section's vertical centre, like the copy
       ap.style.setProperty("--cr", (c.r + (max - c.r) * k).toFixed(1) + "px");
     });
   }
