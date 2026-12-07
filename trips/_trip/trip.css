@@ -28,14 +28,14 @@
 .tp-hero__duo::before, .tp-fin__duo::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgb(58 48 44 / .1), rgb(58 48 44 / .35)); }
 
 /* ================= 01 · Destination Hero ================= */
-.tp-hero { position: relative; height: 205vh; height: 205svh; background: var(--cocoa); color: var(--parchment); }
+.tp-hero { position: relative; height: 150vh; height: 150svh; background: var(--cocoa); color: var(--parchment); }
 .tp-hero__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; --vt: 15%; --vr: 12%; --vb: 27%; --vl: 42%; }
 .tp-hero__duo, .tp-hero__true { position: absolute; inset: 0; }
 .tp-hero__duo picture, .tp-hero__true picture, .tp-hero__duo img, .tp-hero__true img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .tp-hero__true { z-index: 1; clip-path: inset(var(--vt) var(--vr) var(--vb) var(--vl)); }
 .tp-hero__true img { transform: scale(calc(1.06 - var(--e, 0) * .06)); }
 .tp-hero__veil { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(180deg, rgb(58 48 44 / .3) 0%, transparent 24%, transparent 36%, rgb(58 48 44 / .8) 100%); opacity: calc(.55 + var(--e, 0) * .45); }
-.tp-hero__content { position: absolute; z-index: 3; left: var(--gutter); right: var(--gutter); bottom: clamp(1.6rem, 4vh, 3rem); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-3); opacity: calc(1 - var(--fade, 0) * .9); transform: translateY(calc(var(--fade, 0) * -40px)); }
+.tp-hero__content { position: absolute; z-index: 3; left: var(--gutter); right: var(--gutter); bottom: clamp(1.6rem, 4vh, 3rem); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-3); opacity: calc(1 - var(--fade, 0)); }
 .tp-hero__eyebrow { grid-column: 1 / -1; flex-wrap: wrap; row-gap: .5rem; margin-bottom: 1.1rem; }
 .tp-state { display: inline-flex; align-items: center; padding: .28rem .6rem; border: 1px solid var(--parch-64); border-radius: 999px; font-size: .625rem; letter-spacing: .14em; }
 .tp-state--completed { background: var(--parchment); color: var(--cocoa); border-color: var(--parchment); }
@@ -174,7 +174,7 @@
 
 /* ================= responsive ================= */
 @media (max-width: 899px) {
-  .tp-hero { height: 175svh; }
+  .tp-hero { height: 140svh; }
   .tp-hero__cue { display: none; }
   .tp-hero__stage { --vt: 14%; --vr: 10%; --vb: 34%; --vl: 34%; }
   .tp-hero__title { grid-column: 1 / -1; }

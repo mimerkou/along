@@ -345,11 +345,14 @@
         var draw = function () {
           raf = 0;
           cx += (tx - cx) * .12; cy += (ty - cy) * .12;
-          var e = eo(rng(hp, .02, .46)), k = 1 - e, r = rect(false);
+          var e = eo(rng(hp, .02, .9)), k = 1 - e, r = rect(false);
           var dx = cx * 2.4 * k, dy = cy * 1.8 * k;
           setRect(hs, [r[0] * k + dy, r[1] * k - dx, r[2] * k - dy, r[3] * k + dx]);
           hs.style.setProperty("--e", e.toFixed(3));
-          hs.style.setProperty("--fade", rng(hp, .8, 1).toFixed(3)); // copy holds ~2 wheel steps after the frame opens, then fades
+          /* once the frame is open the pin releases and the hero scrolls away with the page;
+             the copy starts fading ~2 wheel steps into that movement and fades while it moves */
+          var hb = hero.getBoundingClientRect(), past = -hb.top - (hb.height - window.innerHeight);
+          hs.style.setProperty("--fade", A.clamp((past - 160) / (window.innerHeight * .4), 0, 1).toFixed(3));
           if (Math.abs(tx - cx) > .002 || Math.abs(ty - cy) > .002) raf = requestAnimationFrame(draw);
         };
         var kick = function () { if (!raf) raf = requestAnimationFrame(draw); };
@@ -359,6 +362,7 @@
           hs.addEventListener("pointerleave", function () { tx = ty = 0; kick(); });
         }
         window.addEventListener("resize", kick);
+        window.addEventListener("scroll", function () { if (hero.getBoundingClientRect().bottom > 0) kick(); }, { passive: true });
         draw(); hs.classList.add("is-live");
       }
     }
