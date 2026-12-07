@@ -163,6 +163,33 @@
     }
   }
 
+  /* ---------- Along Stories: up to three stories; the spread adapts to 1, 2 or 3 and hides itself at 0 ---------- */
+  var st = document.getElementById("stories"), stGrid = st && st.querySelector("[data-stories]");
+  if (st && stGrid) {
+    var stories = stGrid.querySelectorAll("[data-story]");
+    if (!stories.length) { st.hidden = true; }
+    else {
+      stGrid.dataset.count = Math.min(stories.length, 3);
+      var stHead = st.querySelector(".st-head"), stIn = [stHead].concat(Array.prototype.slice.call(stories));
+      if (A.rm || !("IntersectionObserver" in window)) stIn.forEach(function (el) { el.classList.add("is-in"); });
+      else {
+        var sio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); sio.unobserve(e.target); } }); }, { threshold: 0.22, rootMargin: "0px 0px -6% 0px" });
+        stIn.forEach(function (el) { sio.observe(el); });
+      }
+      /* slow parallax: each image drifts against the scroll inside its frame */
+      var media = st.querySelectorAll(".st-media");
+      A.onScene(st, function (p, el, isStatic) {
+        if (isStatic) return;
+        var vh = window.innerHeight;
+        media.forEach(function (m) {
+          var r = m.parentNode.getBoundingClientRect();
+          var off = ((r.top + r.height / 2) - vh / 2) / vh;
+          m.style.setProperty("--py", (off * -r.height * 0.05).toFixed(1) + "px");
+        });
+      });
+    }
+  }
+
   /* ---------- Closing: the final dot opens one last time ---------- */
   var close = document.querySelector(".b-close");
   if (close) {
