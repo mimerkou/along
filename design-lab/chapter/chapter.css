@@ -1,0 +1,221 @@
+/* along. — Design Lab · «Το επόμενο κεφάλαιο» (Stage 03.5). Loaded after /b.css, only on /design-lab/chapter/. */
+
+/* ---------- shared frame ---------- */
+.nc { position: relative; padding: var(--s-6) var(--gutter) var(--s-5); background: var(--b-immersive); color: var(--parchment); }
+.nc .b-eyebrow { margin-bottom: 1.1rem; }
+.nc-title { font-weight: 800; letter-spacing: -.045em; text-transform: lowercase; line-height: .88; font-size: clamp(2.8rem, 1.2rem + 4.6vw, 6.25rem); }
+.nc-copy { max-width: 25rem; font-size: var(--fs-lead); line-height: 1.5; color: var(--parch-80); }
+.nc-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--s-2) var(--s-4); }
+.nc-head > .b-eyebrow { grid-column: 1 / -1; margin-bottom: 0; }
+.nc-note { min-height: 1.2em; margin-top: var(--s-2); color: var(--parch-64); }
+.nc .tline { color: inherit; }
+.nc .tline::after { background: var(--sienna); }
+.nc .b-dot { background: var(--sienna); }
+@media (max-width: 899px) {
+  .nc { padding: var(--s-5) var(--gutter) var(--s-4); }
+  .nc-head { grid-template-columns: 1fr; }
+  .nc-copy { font-size: 1rem; }
+}
+
+/* =====================================================================
+   N1 · Δίπτυχο. Concept B grown into two photographic worlds.
+   The lanes still trade width on hover, but now each one is a full photograph that changes scene
+   through a bottom-up mask; the upcoming programme is a quiet line of twelve month ticks.
+   ===================================================================== */
+.nc1 { display: flex; gap: 10px; height: clamp(34rem, 80vh, 48rem); margin-top: var(--s-4); }
+.nc1__half {
+  position: relative; display: block; flex: 1.18 1 0; min-width: 0; overflow: hidden; isolation: isolate;
+  color: var(--parchment); transition: flex-grow .95s var(--ease-io);
+}
+.nc1__half--event { flex-grow: 1; }
+.nc1__half:hover, .nc1__half:focus-visible { flex-grow: 1.75; }
+.nc1__media { position: absolute; inset: 0; z-index: -1; background: var(--b-immersive-deep); }
+.nc1__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.nc1__a { transform: scale(1.06); transition: transform 1.4s var(--ease-out); }
+.nc1__b { clip-path: inset(100% 0 0 0); transform: scale(1.12); transition: clip-path 1.05s var(--ease-io), transform 1.6s var(--ease-out); }
+.nc1__half:hover .nc1__a, .nc1__half:focus-visible .nc1__a { transform: scale(1); }
+.nc1__half:hover .nc1__b, .nc1__half:focus-visible .nc1__b { clip-path: inset(0 0 0 0); transform: scale(1.02); }
+.nc1__media::after { content: ""; position: absolute; inset: 0; background:
+  linear-gradient(180deg, rgb(23 18 15 / .42) 0%, rgb(23 18 15 / 0) 30%),
+  linear-gradient(0deg, rgb(23 18 15 / .72) 0%, rgb(23 18 15 / .3) 38%, rgb(23 18 15 / 0) 62%); }
+.nc1__word {
+  position: absolute; left: clamp(1.25rem, 2.4vw, 2.25rem); top: clamp(1rem, 2.2vw, 2rem);
+  font-weight: 800; letter-spacing: -.05em; line-height: .8; text-transform: lowercase; white-space: nowrap;
+  font-size: clamp(3.4rem, 1rem + 6vw, 8.25rem); transition: transform .95s var(--ease-io);
+}
+.nc1__half:hover .nc1__word { transform: translateX(.04em); }
+.nc1__foot {
+  position: absolute; left: clamp(1.25rem, 2.4vw, 2.25rem); right: clamp(1.25rem, 2.4vw, 2.25rem); bottom: clamp(1.25rem, 2.4vw, 2rem);
+  display: grid; gap: .85rem; justify-items: start; max-width: 30rem;
+}
+.nc1__lead { max-width: 22rem; font-size: 1rem; line-height: 1.45; color: var(--parch-80); }
+.nc1__status { color: var(--parchment); }
+.nc1__ticks { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; align-items: end; width: min(100%, 22rem); height: 30px; padding-top: 12px; }
+.nc1__ticks i { position: relative; height: 4px; background: rgb(247 240 229 / .3); border-radius: 1px; transition: height .6s var(--ease-out); }
+.nc1__ticks i.is-on { height: calc(8px + var(--n) * 5px); background: var(--parchment); }
+.nc1__ticks i b { position: absolute; left: 50%; bottom: calc(100% + 4px); transform: translateX(-50%); font-size: .625rem; font-weight: 600; letter-spacing: .04em; white-space: nowrap; opacity: 0; transition: opacity .4s; }
+.nc1__ticks i.is-on b { opacity: .9; }
+.nc1__half:not(:hover):not(:focus-visible) .nc1__ticks i.is-on ~ i.is-on b { opacity: 0; } /* at rest, name only the first month */
+.nc1__cta { margin-top: .15rem; }
+.nc1__half:hover .nc1__cta::after, .nc1__half:focus-visible .nc1__cta::after { left: calc(100% - 7px); }
+.nc1__half:hover .tline__arrow, .nc1__half:focus-visible .tline__arrow { transform: translateX(4px); }
+.nc1__half:focus-visible { outline: 2px solid var(--parchment); outline-offset: -6px; }
+@media (max-width: 899px) {
+  .nc1 { flex-direction: column; height: auto; gap: 8px; margin-top: var(--s-3); }
+  .nc1__half { flex: none; aspect-ratio: 4 / 5; max-height: 82svh; width: 100%; }
+  .nc1__half--trip { aspect-ratio: 4 / 5.2; }
+  .nc1__word { font-size: clamp(3.4rem, 17vw, 6rem); }
+  .nc1__lead { font-size: .9375rem; }
+}
+/* touch: the scene changes once, as each half arrives */
+@media (hover: none) {
+  .nc1__half.is-in .nc1__b { clip-path: inset(0 0 0 0); transform: scale(1.02); transition-delay: .35s; }
+  .nc1__half.is-in .nc1__a { transform: scale(1); }
+  .nc1__half.is-in .nc1__ticks i.is-on ~ i.is-on b { opacity: 0; }
+}
+
+/* =====================================================================
+   N2 · Ευρετήριο. A light, editorial index of two monumental words.
+   The photographs live inside each row: a contact strip that opens under the word and follows the reader.
+   ===================================================================== */
+.nc--n2 { background: var(--parchment); color: var(--cocoa); }
+.nc--n2 .nc-copy { color: var(--cocoa-72); }
+.nc--n2 .nc-note { color: var(--cocoa-56); }
+.nc--n2 :focus-visible { outline-color: var(--cocoa); }
+.nc2 { list-style: none; margin: var(--s-4) 0 0; padding: 0; border-top: 1px solid var(--cocoa-14); }
+.nc2__row { border-bottom: 1px solid var(--cocoa-14); }
+.nc2__link {
+  position: relative; display: grid; grid-template-columns: 3.25rem minmax(0, 1fr) minmax(15rem, 21rem); align-items: end; gap: var(--s-3);
+  min-height: clamp(15rem, 27vw, 24rem); padding: clamp(1.25rem, 2.4vw, 2.25rem) 0; overflow: hidden; isolation: isolate;
+}
+.nc2__link::before { content: ""; position: absolute; inset: 0; z-index: -2; background: rgb(102 114 78 / .09); transform: scaleY(0); transform-origin: 50% 100%; transition: transform .7s var(--ease-io); }
+.nc2__link:hover::before, .nc2__link:focus-visible::before { transform: scaleY(1); }
+.nc2__no { align-self: start; padding-top: .4rem; color: var(--cocoa-56); }
+.nc2__word {
+  position: relative; z-index: 1; font-weight: 800; letter-spacing: -.055em; line-height: .78; text-transform: lowercase; white-space: nowrap;
+  font-size: clamp(4.5rem, 1rem + 12vw, 15rem); mix-blend-mode: multiply; transition: transform .9s var(--ease-io);
+}
+.nc2__link:hover .nc2__word, .nc2__link:focus-visible .nc2__word { transform: translateX(.05em); }
+.nc2__aside { position: relative; z-index: 1; display: grid; gap: .55rem; justify-items: start; padding-bottom: .35rem; }
+.nc2__lead { font-size: 1rem; line-height: 1.45; color: var(--cocoa-72); }
+.nc2__status { color: var(--cocoa); }
+.nc2__months { color: var(--cocoa-56); letter-spacing: .06em; }
+.nc2__cta { margin-top: .2rem; }
+.nc2__link:hover .nc2__cta::after, .nc2__link:focus-visible .nc2__cta::after { left: calc(100% - 7px); }
+.nc2__link:hover .tline__arrow, .nc2__link:focus-visible .tline__arrow { transform: translateX(4px); }
+.nc2__strip {
+  --x: 38vw; position: absolute; z-index: 0; top: clamp(1rem, 1.8vw, 1.5rem); bottom: clamp(1rem, 1.8vw, 1.5rem); left: 0;
+  display: flex; gap: 8px; transform: translate3d(var(--x), 0, 0); pointer-events: none;
+}
+.nc2__ph { position: relative; height: 100%; aspect-ratio: 3 / 4; overflow: hidden; clip-path: inset(100% 0 0 0); transition: clip-path .75s var(--ease-io) calc(var(--j) * 70ms); }
+.nc2__ph:nth-child(2) { margin-top: 1.5rem; height: calc(100% - 3rem); }
+.nc2__ph img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.15); transition: transform 1.2s var(--ease-out) calc(var(--j) * 70ms); }
+.nc2__link:hover .nc2__ph, .nc2__link:focus-visible .nc2__ph { clip-path: inset(0 0 0 0); }
+.nc2__link:hover .nc2__ph img, .nc2__link:focus-visible .nc2__ph img { transform: scale(1); }
+@media (max-width: 899px) {
+  .nc2__link { grid-template-columns: 1fr; gap: 1rem; min-height: 0; padding: 1.5rem 0 1.75rem; }
+  .nc2__no { padding-top: 0; }
+  .nc2__word { font-size: clamp(4rem, 22vw, 9rem); order: 1; }
+  .nc2__strip { --x: 0; position: relative; inset: auto; order: 2; transform: none; height: auto; gap: 6px; }
+  .nc2__ph { flex: 1; height: auto; aspect-ratio: 3 / 4; }
+  .nc2__ph:nth-child(2) { margin-top: 1.25rem; height: auto; }
+  .nc2__aside { order: 3; }
+  .nc2__row.is-in .nc2__ph { clip-path: inset(0 0 0 0); transition-delay: calc(.15s + var(--j) * 110ms); }
+  .nc2__row.is-in .nc2__ph img { transform: scale(1); }
+}
+
+/* =====================================================================
+   N3 · Ημερολόγιο φωτός. Each category is one wide photograph cut into the next twelve months.
+   Months with something planned let the light through; the rest stay under a veil.
+   ===================================================================== */
+.nc--n3 { background: var(--cocoa); }
+.nc3 { display: grid; gap: var(--s-5); margin-top: var(--s-4); }
+.nc3__bar { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem var(--s-3); margin-bottom: var(--s-2); }
+.nc3__word { font-weight: 800; letter-spacing: -.05em; line-height: .85; text-transform: lowercase; font-size: clamp(3rem, 1rem + 4.6vw, 6.5rem); }
+.nc3__status { color: var(--parch-80); }
+.nc3__cta { margin-left: auto; }
+.nc3__band { position: relative; aspect-ratio: 21 / 8; overflow: hidden; background: var(--b-immersive-deep); }
+.nc3__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); transition: transform 1.6s var(--ease-out); }
+.nc3__band:hover .nc3__img { transform: scale(1); }
+.nc3__cells { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.nc3__cell {
+  position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: .2rem; padding: .85rem .7rem;
+  border-left: 1px solid rgb(247 240 229 / .2); color: var(--parchment);
+  background: rgb(23 18 15 / .5); transition: background-color .6s var(--ease-out) calc(var(--j) * 45ms);
+}
+.nc3__cell:first-child { border-left: 0; }
+.nc3__cell.is-on { background: rgb(23 18 15 / .06); }
+.nc3__cell.is-on::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--sienna); }
+.nc3__cat:not(.is-in) .nc3__cell { background: rgb(23 18 15 / .9); }
+.nc3__cells:hover .nc3__cell { background: rgb(23 18 15 / .62); transition-delay: 0s; }
+.nc3__cells .nc3__cell:hover, .nc3__cells .nc3__cell:focus-visible, .nc3__cell.is-peek { background: rgb(23 18 15 / 0); }
+.nc3__cell:focus-visible { outline: 2px solid var(--parchment); outline-offset: -4px; }
+.nc3__m { font-size: .6875rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .82; }
+.nc3__n { font-size: clamp(1.25rem, 2vw, 1.9rem); font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+.nc3__tip {
+  position: absolute; left: .7rem; top: .9rem; display: grid; gap: .15rem; width: max-content; max-width: 14rem;
+  font-size: .8125rem; line-height: 1.3; opacity: 0; transform: translateY(-.4rem); transition: opacity .35s, transform .45s var(--ease-out); pointer-events: none;
+}
+.nc3__tip b { font-size: 1rem; font-weight: 800; letter-spacing: -.02em; }
+.nc3__cell:nth-child(n + 10) .nc3__tip { left: auto; right: .7rem; text-align: right; }
+.nc3__cell:hover .nc3__tip, .nc3__cell:focus-visible .nc3__tip, .nc3__cell.is-peek .nc3__tip { opacity: 1; transform: none; }
+.nc3__soon { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; text-align: center; pointer-events: none; }
+.nc3__soon span { display: inline-block; padding: .7rem 1.15rem; border-radius: 999px; background: rgb(247 240 229 / .92); color: var(--cocoa); font-size: .9375rem; font-weight: 600; }
+@media (max-width: 899px) {
+  .nc3 { gap: var(--s-4); }
+  .nc3__bar { display: grid; grid-template-columns: 1fr; gap: .4rem; }
+  .nc3__cta { margin-left: 0; grid-row: 3; }
+  .nc3__band { aspect-ratio: 3 / 4.4; }
+  .nc3__cells { grid-template-columns: 1fr; grid-template-rows: repeat(12, minmax(0, 1fr)); }
+  .nc3__cell { flex-direction: row; justify-content: space-between; align-items: center; padding: 0 1rem; border-left: 0; border-top: 1px solid rgb(247 240 229 / .2); }
+  .nc3__cell:first-child { border-top: 0; }
+  .nc3__cell.is-on::before { right: auto; bottom: 0; width: 3px; height: auto; }
+  .nc3__n { font-size: 1.1rem; }
+  .nc3__tip { display: none; }
+  .nc3__soon span { font-size: .875rem; }
+}
+
+/* Reduced motion: no masks or sweeps, the final composition stands */
+.rm .nc1__half, .rm .nc1__a, .rm .nc1__b, .rm .nc2__ph, .rm .nc2__ph img, .rm .nc2__word, .rm .nc3__cell, .rm .nc3__img { transition: none; }
+
+/* ---------- Lab panel ---------- */
+.ncl { position: fixed; left: 12px; bottom: 12px; z-index: 80; max-width: min(30rem, calc(100vw - 24px)); padding: .7rem .8rem; border-radius: 14px; background: rgb(247 240 229 / .96); color: var(--cocoa); box-shadow: 0 10px 30px rgb(23 18 15 / .25); font-size: .75rem; }
+.ncl summary { cursor: pointer; font-weight: 700; letter-spacing: .04em; list-style: none; }
+.ncl summary::-webkit-details-marker { display: none; }
+.ncl summary::after { content: " ▾"; }
+.ncl[open] summary { margin-bottom: .5rem; }
+.ncl__g { display: flex; flex-wrap: wrap; gap: .3rem; margin-bottom: .4rem; }
+.ncl button { min-height: 32px; padding: .3rem .7rem; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--cocoa-14); font-size: .75rem; font-weight: 600; }
+.ncl button[aria-pressed="true"] { background: var(--cocoa); color: var(--parchment); }
+.ncl button:disabled { opacity: .35; }
+.ncl__n { color: var(--cocoa-72); line-height: 1.35; }
+
+/* round 2 */
+.nc-none { text-transform: none; letter-spacing: 0; font-size: .9375rem; font-weight: 600; }
+@media (max-width: 899px) {
+  .nc1__media::after { background:
+    linear-gradient(180deg, rgb(23 18 15 / .45) 0%, rgb(23 18 15 / 0) 28%),
+    linear-gradient(0deg, rgb(23 18 15 / .86) 0%, rgb(23 18 15 / .55) 34%, rgb(23 18 15 / 0) 60%); }
+}
+/* N2 round 2: at rest the photograph lives inside the word; on hover the ink returns and the strip opens */
+.nc2__link { min-height: clamp(12rem, 21vw, 19rem); }
+.nc2__ink {
+  background: var(--ph) 50% 45% / cover no-repeat; -webkit-background-clip: text; background-clip: text; color: transparent;
+  transition: color .7s var(--ease-io);
+}
+.nc2__word { mix-blend-mode: normal; }
+.nc2__link:hover .nc2__ink, .nc2__link:focus-visible .nc2__ink { color: var(--cocoa); }
+.nc-none { font-size: .9375rem; }
+.nc--n3 .nc3 { margin-top: var(--s-5); }
+@media (max-width: 899px) { .nc2__row.is-in .nc2__ink { color: transparent; } .nc--n3 .nc3 { margin-top: var(--s-4); } }
+.nc2__ink { background: linear-gradient(rgb(58 48 44 / .34), rgb(58 48 44 / .34)), var(--ph) 50% 68% / cover no-repeat; -webkit-background-clip: text; background-clip: text; }
+/* round 3 */
+.nc3__tip { padding: .55rem .7rem; border-radius: 10px; background: rgb(23 18 15 / .78); backdrop-filter: blur(6px); }
+.nc3__cat.is-quiet.is-in .nc3__cell { background: rgb(23 18 15 / .3); }
+.nc3__cat.is-quiet .nc3__cells:hover .nc3__cell { background: rgb(23 18 15 / .3); }
+@media (min-width: 600px) and (max-width: 899px) {
+  .nc1__half, .nc1__half--trip { aspect-ratio: 4 / 3.3; }
+  .nc3__band { aspect-ratio: 4 / 3.6; }
+  .nc2__strip { max-width: 34rem; }
+}
+.nc3__cell:hover, .nc3__cell:focus-visible, .nc3__cell.is-peek { z-index: 2; }
