@@ -199,7 +199,7 @@ html.menu-open { overflow: hidden; }
 .b-reel__note { color: var(--parch-80); max-width: 26rem; font-size: var(--fs-lead); line-height: 1.5; }
 
 .b-reel--wide { width: 94vw; }
-.b-reel--wide .b-reel__word { position: absolute; left: 3vw; top: calc(var(--header-h) + 1vh); font-size: clamp(5rem, 15vw, 15rem); color: var(--parchment); z-index: 0; }
+.b-reel--wide .b-reel__word { position: absolute; left: 3vw; top: calc(var(--header-h) + 1vh); font-size: clamp(4rem, 10vw, 10rem); color: var(--parchment); z-index: 0; }
 .b-reel--wide .b-reel__frame { left: 12vw; right: 6vw; top: 34vh; aspect-ratio: 2.39 / 1; z-index: 1; max-height: 50vh; }
 .b-reel--wide .b-reel__text { position: absolute; right: 6vw; bottom: 4.5rem; z-index: 2; }
 
