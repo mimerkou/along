@@ -199,7 +199,12 @@
 /* below the map: every destination, as the full alternative to the map */
 .tw-below { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-3); margin-top: var(--s-4); }
 .tw-list { grid-column: 1 / -1; }
-.tw-list__lead { margin-bottom: 1.1rem; }
+.tw-pin[hidden], .tw-pin__n:empty { display: none; }
+.tw-years { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
+.tw-year { min-height: 44px; min-width: 5.5rem; padding: 0 1.25rem; border: 1px solid var(--parch-24); border-radius: 999px; color: var(--parchment); font-size: .9375rem; font-weight: 700; letter-spacing: .02em;
+  transition: background-color .35s var(--ease-out), color .35s var(--ease-out), border-color .35s; }
+.tw-year:hover { border-color: var(--parchment); }
+.tw-year[aria-pressed="true"] { background: var(--parchment); color: var(--cocoa); border-color: var(--parchment); }
 .tw-list__in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-4); align-items: start; }
 .tw-list__in > .tw-list__h:nth-of-type(1) { grid-column: 1; grid-row: 1; } .tw-list__in > .tw-list__ul:nth-of-type(1) { grid-column: 1; grid-row: 2; }
 .tw-list__in > .tw-list__h:nth-of-type(2) { grid-column: 2; grid-row: 1; margin-top: 0; } .tw-list__in > .tw-list__ul:nth-of-type(2) { grid-column: 2; grid-row: 2; }

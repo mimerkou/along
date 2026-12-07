@@ -183,7 +183,7 @@
       var pl = places[k], kind = placeKind(pl), n = pl.trips.length;
       var label = pl.name + ": " + pl.trips.map(function (x) { return x.title + " (" + D.stateLabel(x) + ", " + D.month(x) + ")"; }).join("· ");
       return '<button type="button" class="tw-pin tw-pin--' + kind + '" data-place="' + esc(k) + '" aria-label="' + esc(label) + '">' +
-        '<i class="tw-pin__mark" aria-hidden="true"></i>' + (n > 1 ? '<b class="tw-pin__n" aria-hidden="true">' + n + "</b>" : "") +
+        '<i class="tw-pin__mark" aria-hidden="true"></i><b class="tw-pin__n" aria-hidden="true"></b>' +
         '<span class="tw-pin__label" aria-hidden="true">' + esc(pl.name) + "</span></button>";
     }).join("");
     var pins = [].slice.call(pinsBox.querySelectorAll(".tw-pin"));
@@ -206,14 +206,19 @@
       var sx = Math.max(x1 - x0, minSpan), sy = Math.max(y1 - y0, minSpan * 0.6);
       return clampCam({ cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, z: Math.min(size.w / (sx * 1.7), size.h / (sy * 1.9)) });
     };
-    var allPts = function () { return order.map(function (k) { return places[k].p; }); };
+    /* year filter: the map and the list show one year at a time (never a long scroll of past trips) */
+    var years = trips.map(function (x) { return x.start.slice(0, 4); }).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort().reverse();
+    var yr = UP.length ? UP[0].start.slice(0, 4) : years[0];
+    var inYear = function (x) { return !yr || x.start.slice(0, 4) === yr; };
+    var ctxOf = function (pl) { return { trips: pl.trips.filter(inYear) }; };
+    var allPts = function () { return order.filter(function (k) { return places[k].trips.some(inYear); }).map(function (k) { return places[k].p; }); };
     var draw = function () {
       var tx = size.w / 2 - cam.cx * cam.z, ty = size.h / 2 - cam.cy * cam.z;
       g.setAttribute("transform", "translate(" + tx.toFixed(2) + " " + ty.toFixed(2) + ") scale(" + cam.z.toFixed(4) + ")");
       pins.forEach(function (b) {
         var p = places[b.dataset.place].p, x = p[0] * cam.z + tx, y = p[1] * cam.z + ty;
         b.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
-        b.classList.toggle("is-off", x < -20 || y < -20 || x > size.w + 20 || y > size.h + 20);
+        b.classList.toggle("is-off", b.hidden || x < -20 || y < -20 || x > size.w + 20 || y > size.h + 20);
       });
       map.classList.toggle("is-world", cam.z <= zWorld() * 1.05);
     };
@@ -243,8 +248,26 @@
           (noPt ? " · χωρίς σημείο στον χάρτη" : "") + "</span></button></li>";
       }).join("") + "</ul>";
     };
-    list.innerHTML = trips.length ? '<p class="tw-list__lead meta">Όλοι οι προορισμοί</p><div class="tw-list__in">' + group("Επερχόμενα", UP) + group("Ολοκληρωμένα", DONE) + "</div>" : "";
-    var dests = [].slice.call(list.querySelectorAll(".tw-dest"));
+    list.innerHTML = trips.length ? '<div class="tw-years" role="group" aria-label="Προορισμοί ανά έτος">' + years.map(function (y) {
+        return '<button type="button" class="tw-year" data-yr="' + y + '" aria-pressed="false">' + y + "</button>"; }).join("") + '</div><div class="tw-list__in" data-year-list aria-live="polite"></div>' : "";
+    var yList = list.querySelector("[data-year-list]");
+    var yBar = list.querySelector(".tw-years"); if (yBar && years.length < 2) yBar.hidden = true;
+    var dests = [];
+    var renderYear = function () {
+      list.querySelectorAll("[data-yr]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.yr === yr ? "true" : "false"); });
+      if (yList) yList.innerHTML = group("Επερχόμενα", UP.filter(inYear)) + group("Ολοκληρωμένα", DONE.filter(inYear));
+      dests = [].slice.call(list.querySelectorAll(".tw-dest"));
+      pins.forEach(function (b) {
+        var t = places[b.dataset.place].trips.filter(inYear), up = t.some(function (x) { return kindOf(x) === "up"; });
+        b.hidden = !t.length;
+        b.classList.toggle("tw-pin--up", up); b.classList.toggle("tw-pin--done", !up);
+        b.querySelector(".tw-pin__n").textContent = t.length > 1 ? t.length : "";
+        b.setAttribute("aria-label", places[b.dataset.place].name + ": " + t.map(function (x) { return x.title + " (" + D.stateLabel(x) + ", " + D.month(x) + ")"; }).join(" · "));
+      });
+      var anyLink = false;
+      Object.keys(links).forEach(function (s) { var x = trips.filter(function (t) { return t.slug === s; })[0], on = !!(x && inYear(x)); anyLink = anyLink || on; links[s].style.display = on ? "" : "none"; });
+      var lgp = mapRoot.querySelector("[data-legend-path]"); if (lgp) lgp.hidden = !anyLink;
+    };
 
     /* preview card: the photo opens from the horizon line, like the hero */
     var cur = null, placeCtx = null;
@@ -267,7 +290,7 @@
       if (card.hidden) return;
       card.classList.remove("is-open"); cur = null; placeCtx = null;
       pins.forEach(function (b) { b.classList.remove("is-sel", "lab-up", "lab-dn"); b.setAttribute("aria-pressed", "false"); });
-      dests.forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+      list.querySelectorAll(".tw-dest").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
       Object.keys(links).forEach(function (s) { links[s].classList.remove("is-sel"); });
       setTimeout(function () { if (!card.classList.contains("is-open")) card.hidden = true; }, RM ? 0 : 380);
       if (focusBack && lastTrigger) lastTrigger.focus();
@@ -292,7 +315,7 @@
         b.classList.toggle("is-sel", on); b.setAttribute("aria-pressed", on ? "true" : "false");
         b.classList.toggle("lab-up", on && pts.length > 1 && pl === top); b.classList.toggle("lab-dn", on && pts.length > 1 && pl !== top);
       });
-      dests.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.slug === x.slug ? "true" : "false"); });
+      list.querySelectorAll(".tw-dest").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.slug === x.slug ? "true" : "false"); });
       Object.keys(links).forEach(function (s) { links[s].classList.toggle("is-sel", s === x.slug); });
       if (o.pan !== false && pts.length) {
         var f = fitTo(pts.map(function (p) { return p.p; }), 60);
@@ -300,10 +323,13 @@
       }
     };
     pins.forEach(function (b) {
-      b.addEventListener("click", function () { lastTrigger = b; var pl = places[b.dataset.place]; select(pl.trips[0], { place: pl }); });
+      b.addEventListener("click", function () { lastTrigger = b; var c = ctxOf(places[b.dataset.place]); if (c.trips[0]) select(c.trips[0], { place: c }); });
     });
-    dests.forEach(function (b) {
-      b.addEventListener("click", function () { lastTrigger = b; var x = trips.filter(function (t) { return t.slug === b.dataset.slug; })[0]; if (x) select(x); });
+    list.addEventListener("click", function (e) {
+      var y = e.target.closest("[data-yr]");
+      if (y) { if (y.dataset.yr === yr) return; yr = y.dataset.yr; closeCard(false); renderYear(); flyTo(fitTo(allPts(), 90), 1100); return; }
+      var b = e.target.closest(".tw-dest"); if (!b) return;
+      lastTrigger = b; var x = trips.filter(function (t) { return t.slug === b.dataset.slug; })[0]; if (x) select(x);
     });
     mapRoot.querySelectorAll("[data-zoom]").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -331,7 +357,7 @@
     map.addEventListener("pointerup", end); map.addEventListener("pointercancel", end);
 
     var boot = function () {
-      measure(); cam = fitTo(allPts(), 90); draw();
+      renderYear(); measure(); cam = fitTo(allPts(), 90); draw();
     };
     boot();
     var rt = 0;
