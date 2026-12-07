@@ -269,3 +269,14 @@
 - **Copy:** το CTA του featured story άλλαξε από «Διάβασε την ιστορία» σε «Δείτε περισσότερα» (static fallback + render στο b.js).
 - **Checks:** στιγμιότυπα του #stories σε 1440/768/390. Τα scn.js data scenarios περνούν (def, noEvents, oneTrip2Ev, cancelledDraft, none).
 - **Pending:** καθαρισμός των υπολειμμάτων `.st-place` και `.te-*` στο Final QA. Επόμενο: FAQ ανάμεσα στο Stories και το come along.
+
+## Stage 04.3 — Before you join us (FAQ)
+
+- **Built:** νέα ενότητα `.fq#faq` ανάμεσα στο Along Stories και το «come along.». Χρησιμοποιεί το εγκεκριμένο copy αυτούσιο και τις πέντε ερωτήσεις του brief.
+- **Σύνθεση:** στο desktop, ασύμμετρο 12-column grid: intro και CTA στις στήλες 1–5, accordion στις στήλες 7–12. Στο mobile/tablet η σειρά είναι intro → accordion → CTA. Χρησιμοποιούνται μόνο λεπτές hairlines, χωρίς κάρτες, σκιές ή φωτογραφίες. Μια hairline στην κορυφή χωρίζει την ενότητα από το Stories, που είναι επίσης Parchment.
+- **Accordion:** single-open, όλες μπορούν να κλείσουν, η 01 είναι ανοιχτή από προεπιλογή. Το ύψος κινείται με `grid-template-rows` 0fr→1fr σε 520ms με `--ease-io`. Η απάντηση εμφανίζεται με opacity και vertical reveal. Το plus γίνεται minus με περιστροφή. Η ενεργή ερώτηση παίρνει Olive, το νούμερο Sienna, και η επάνω hairline γεμίζει με Olive. Οι CSS transitions αντιστρέφονται από την τρέχουσα θέση, οπότε τα γρήγορα κλικ δεν κάνουν flicker. Όταν κλείνει ένα item πιο πάνω, ένα rAF κρατά σταθερή την ερώτηση που πατήθηκε (drift 0px).
+- **A11y:** κάθε ερώτηση είναι button μέσα σε h3, με `aria-expanded` και `aria-controls`. Κάθε απάντηση είναι region με `aria-labelledby`. Τα κλειστά panels έχουν `visibility: hidden`. Πλοήγηση με ↑ ↓ Home End. Χωρίς JS όλες οι απαντήσεις είναι ανοιχτές, και σε reduced motion οι αλλαγές γίνονται χωρίς κίνηση.
+- **Data:** το `shared/faq.js` (`window.ALONG_FAQ`) περιέχει για κάθε ερώτηση: question, answer, order, showOnHomepage, status. Η αρχική δείχνει έως 5 ερωτήσεις με status publish και showOnHomepage, ταξινομημένες κατά order. Αν δεν υπάρχει καμία, η ενότητα κρύβεται. Στο WordPress: CPT faq + menu_order + ACF true/false. Το FAQPage schema θα το αναλάβει το SEO plugin.
+- **CTA:** το «Όλες οι συχνές ερωτήσεις» οδηγεί στο /syxnes-erotiseis/ με την preview navigation policy.
+- **Checks:** 1440/768/390. Ελέγχθηκαν: άνοιγμα και κλείσιμο, όλες κλειστές, 5 γρήγορα κλικ, πλήκτρα, Enter, CTA note, σειρά ενοτήτων. Κανένα console error.
+- **Pending:** αυτόνομη σελίδα FAQ και WordPress integration σε επόμενη φάση.

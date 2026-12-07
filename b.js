@@ -281,6 +281,67 @@
     });
   }
 
+  /* Stage 04.3 — Before you join us (FAQ): shared data + single-open accordion */
+  var fq = document.getElementById("faq");
+  var fqList = fq && fq.querySelector("[data-faq]");
+  if (fq && fqList) {
+    var FAQ = window.ALONG_FAQ;
+    if (Array.isArray(FAQ)) {
+      var fqEsc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
+      var fqItems = FAQ.filter(function (x) { return x && x.status === "publish" && x.showOnHomepage && x.question && x.answer; })
+        .sort(function (a, b) { return (a.order || 0) - (b.order || 0); }).slice(0, 5);
+      if (fqItems.length) {
+        fqList.innerHTML = fqItems.map(function (x, i) {
+          var k = fqEsc(x.id || ("q" + i)), open = i === 0;
+          return '<li class="fq-item' + (open ? " is-open" : "") + '"><h3 class="fq-q"><button class="fq-btn" type="button" id="fq-b-' + k + '" aria-expanded="' + open + '" aria-controls="fq-p-' + k + '">' +
+            '<span class="fq-no meta" aria-hidden="true">' + (i < 9 ? "0" : "") + (i + 1) + '</span><span class="fq-qt">' + fqEsc(x.question) + '</span><span class="fq-ic" aria-hidden="true"></span></button></h3>' +
+            '<div class="fq-panel" id="fq-p-' + k + '" role="region" aria-labelledby="fq-b-' + k + '"><div class="fq-clip"><p class="fq-a">' + fqEsc(x.answer) + "</p></div></div></li>";
+        }).join("");
+      } else { fq.hidden = true; }
+    }
+    var fqBtns = [].slice.call(fqList.querySelectorAll(".fq-btn"));
+    var setItem = function (btn, open) {
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.closest(".fq-item").classList.toggle("is-open", open);
+    };
+    /* Keep the clicked question still while an item above it collapses */
+    var fqHold = 0;
+    var holdPosition = function (btn) {
+      if (A.rm) return;
+      cancelAnimationFrame(fqHold);
+      var y0 = btn.getBoundingClientRect().top, t0 = performance.now();
+      var step = function (t) {
+        var d = btn.getBoundingClientRect().top - y0;
+        if (Math.abs(d) > 0.5) window.scrollBy(0, d);
+        if (t - t0 < 620) fqHold = requestAnimationFrame(step);
+      };
+      fqHold = requestAnimationFrame(step);
+    };
+    fqBtns.forEach(function (btn, i) {
+      btn.addEventListener("click", function () {
+        var willOpen = btn.getAttribute("aria-expanded") !== "true";
+        var above = false;
+        fqBtns.forEach(function (b, j) { if (b !== btn && b.getAttribute("aria-expanded") === "true") { if (j < i) above = true; setItem(b, false); } });
+        setItem(btn, willOpen);
+        if (willOpen && above) holdPosition(btn);
+      });
+      btn.addEventListener("keydown", function (e) {
+        var n = fqBtns.length, to = null;
+        if (e.key === "ArrowDown") to = (i + 1) % n;
+        else if (e.key === "ArrowUp") to = (i - 1 + n) % n;
+        else if (e.key === "Home") to = 0;
+        else if (e.key === "End") to = n - 1;
+        if (to !== null) { e.preventDefault(); fqBtns[to].focus(); }
+      });
+    });
+    var fqIn = [fq.querySelector(".fq-head"), fqList, fq.querySelector(".fq-foot")].filter(Boolean);
+    if (A.rm || !("IntersectionObserver" in window)) fqIn.forEach(function (el) { el.classList.add("is-in"); });
+    else {
+      var fio2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); fio2.unobserve(e.target); } }); }, { threshold: 0.18, rootMargin: "0px 0px -6% 0px" });
+      fqIn.forEach(function (el) { fio2.observe(el); });
+    }
+  }
+
   /* Future destinations (trip page, interest form): safe prototype behaviour */
   document.querySelectorAll("[data-future]").forEach(function (a) {
     a.addEventListener("click", function (ev) {

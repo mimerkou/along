@@ -1060,3 +1060,73 @@ a:hover .te-media img, a:focus-visible .te-media img { transform: scale(1.045); 
 @media (min-width: 600px) and (max-width: 899px) { .st-story--feature .st-cap { margin-left: 30%; } }
 @media (max-width: 899px) { .st-story--feature .st-frame, .st-grid[data-count="1"] .st-story--feature .st-frame { aspect-ratio: 4 / 4.6; } }
 @media (min-width: 600px) and (max-width: 899px) { .st-story--feature .st-frame, .st-grid[data-count="1"] .st-story--feature .st-frame { aspect-ratio: 3 / 2.1; } }
+
+/* ==========================================================
+   Stage 04.3 — Before you join us (FAQ): "The Conversation"
+   ========================================================== */
+.fq { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-3); grid-template-rows: auto 1fr;
+  padding: clamp(4rem, 2rem + 5vw, 7.5rem) var(--gutter) var(--s-6); background: var(--parchment); color: var(--cocoa); }
+.fq::before { content: ""; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); height: 1px; background: var(--cocoa-14); }
+.fq-head { grid-column: 1 / span 5; grid-row: 1; align-self: start; }
+.fq-head .b-eyebrow { margin-bottom: 1.4rem; }
+.fq-title { font-weight: 800; letter-spacing: -.045em; line-height: .92; text-transform: lowercase; font-size: clamp(2.5rem, 1rem + 3.7vw, 4.85rem); max-width: 9ch; }
+.fq-copy { margin-top: var(--s-3); max-width: 34ch; font-size: var(--fs-lead); line-height: 1.55; color: var(--cocoa-72); }
+.fq-foot { grid-column: 1 / span 5; grid-row: 2; align-self: start; margin-top: var(--s-4); }
+.fq-note:empty { display: none; }
+.fq-note { margin-top: 1rem; color: var(--cocoa-56); }
+
+.fq-list { grid-column: 7 / -1; grid-row: 1 / span 2; list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--cocoa-14); }
+.fq-item { position: relative; border-top: 1px solid var(--cocoa-14); }
+.fq-item::before { content: ""; position: absolute; top: -1px; left: 0; right: 0; height: 1px; background: var(--olive);
+  transform: scaleX(0); transform-origin: left; transition: transform .7s var(--ease-io); }
+.fq-item.is-open::before { transform: scaleX(1); }
+.fq-q { margin: 0; font: inherit; }
+.fq-btn { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr) 2.75rem; align-items: baseline; width: 100%; padding: 1.65rem 0; min-height: 4.5rem;
+  background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.fq-btn:focus-visible { outline-offset: -2px; }
+.fq-no { color: var(--cocoa-56); transition: color .5s var(--ease-out); }
+.fq-qt { font-size: clamp(1.125rem, .98rem + .6vw, 1.5rem); font-weight: 600; letter-spacing: -.02em; line-height: 1.3; color: var(--cocoa);
+  transition: color .5s var(--ease-out), transform .6s var(--ease-out); }
+.fq-ic { position: relative; justify-self: end; align-self: center; width: 1.05rem; height: 1.05rem; }
+.fq-ic::before, .fq-ic::after { content: ""; position: absolute; top: 50%; left: 0; width: 100%; height: 1.5px; margin-top: -.75px; background: var(--cocoa);
+  transition: transform .52s var(--ease-io), background-color .5s var(--ease-out); }
+.fq-ic::after { transform: rotate(90deg); }
+.fq-item.is-open .fq-ic::after { transform: rotate(180deg); }
+.fq-item.is-open .fq-ic::before { transform: rotate(180deg); }
+.fq-item.is-open .fq-no { color: var(--sienna); }
+.fq-item.is-open .fq-qt { color: var(--olive); }
+.fq-item.is-open .fq-ic::before, .fq-item.is-open .fq-ic::after { background: var(--olive); }
+@media (hover: hover) {
+  .fq-btn:hover .fq-qt { color: var(--olive); transform: translateX(.35rem); }
+  .fq-item.is-open .fq-btn:hover .fq-qt { transform: none; }
+  .fq-btn:hover .fq-ic::before, .fq-btn:hover .fq-ic::after { background: var(--olive); }
+}
+.fq-a { max-width: 46ch; padding: 0 2.75rem 1.9rem 3.25rem; font-size: var(--fs-body); line-height: 1.7; color: var(--cocoa-72); }
+
+/* Accordion motion (JS only; no-JS shows every answer) */
+.js .fq-panel { display: grid; grid-template-rows: 0fr; visibility: hidden;
+  transition: grid-template-rows .52s var(--ease-io), visibility 0s linear .52s; }
+.js .fq-item.is-open .fq-panel { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .52s var(--ease-io), visibility 0s; }
+.js .fq-clip { min-height: 0; overflow: hidden; }
+.js .fq-a { opacity: 0; transform: translateY(-.6rem); transition: opacity .3s var(--ease-out), transform .45s var(--ease-io); }
+.js .fq-item.is-open .fq-a { opacity: 1; transform: none; transition: opacity .5s var(--ease-out) .12s, transform .55s var(--ease-out) .06s; }
+
+/* Entrance (matches Along Stories language) */
+.js:not(.rm) .fq-head > *, .js:not(.rm) .fq-foot, .js:not(.rm) .fq-list > .fq-item { opacity: 0; transform: translateY(14px); transition: opacity .8s var(--ease-out), transform 1s var(--ease-out); }
+.js:not(.rm) .fq-head.is-in > *, .js:not(.rm) .fq-foot.is-in, .js:not(.rm) .fq-list.is-in > .fq-item { opacity: 1; transform: none; }
+.fq-head > :nth-child(2) { transition-delay: .1s; } .fq-head > :nth-child(3) { transition-delay: .2s; }
+.fq-list > .fq-item:nth-child(2) { transition-delay: .07s; } .fq-list > .fq-item:nth-child(3) { transition-delay: .14s; }
+.fq-list > .fq-item:nth-child(4) { transition-delay: .21s; } .fq-list > .fq-item:nth-child(5) { transition-delay: .28s; }
+.js:not(.rm) .fq-list.is-in > .fq-item { transition-property: opacity, transform; }
+.js:not(.rm) .fq-foot { transition-delay: .3s; }
+.rm .fq-panel, .rm .fq-a, .rm .fq-item::before, .rm .fq-ic::before, .rm .fq-ic::after, .rm .fq-qt { transition-duration: 0s !important; transition-delay: 0s !important; }
+
+@media (max-width: 899px) {
+  .fq { display: block; padding: var(--s-5) var(--gutter); }
+  .fq-title { max-width: none; }
+  .fq-list { margin-top: var(--s-4); }
+  .fq-foot { margin-top: var(--s-4); }
+  .fq-btn { grid-template-columns: 2.5rem minmax(0, 1fr) 2.25rem; padding: 1.35rem 0; min-height: 3.75rem; }
+  .fq-a { padding: 0 0 1.6rem 2.5rem; }
+}
+@media (min-width: 600px) and (max-width: 899px) { .fq-head { max-width: 36rem; } }
