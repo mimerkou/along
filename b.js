@@ -139,7 +139,7 @@
   /* «Το επόμενο κεφάλαιο» reads its upcoming months from the same source */
   if (window.ALONG_EXPERIENCES) document.querySelectorAll("[data-nc1] .nc1__half[data-kind]").forEach(function (h) {
     var t = new Date(), iso2 = t.toISOString().slice(0, 10);
-    h.dataset.upcoming = window.ALONG_EXPERIENCES.filter(function (x) { return x.type === h.dataset.kind && x.status === "publish" && x.start >= iso2; })
+    h.dataset.upcoming = window.ALONG_EXPERIENCES.filter(function (x) { return x.type === h.dataset.kind && x.status === "publish" && !/cancelled|postponed/.test(x.statusOverride || "") && x.start >= iso2; })
       .map(function (x) { return x.start.slice(0, 7); }).join(",");
   });
 
@@ -182,7 +182,7 @@
   if (st && stGrid && EXP) {
     var today = new Date(), iso = today.getFullYear() + "-" + ("0" + (today.getMonth() + 1)).slice(-2) + "-" + ("0" + today.getDate()).slice(-2);
     var doneOn = function (x) { return x.end || x.start; };
-    var done = EXP.filter(function (x) { return x.status === "publish" && doneOn(x) < iso; })
+    var done = EXP.filter(function (x) { return x.status === "publish" && (x.statusOverride === "completed" || (!x.statusOverride && doneOn(x) < iso)); })
       .sort(function (a, b) { return doneOn(a) < doneOn(b) ? 1 : -1; });
     var dTrips = done.filter(function (x) { return x.type === "trip"; }), dEvents = done.filter(function (x) { return x.type === "event"; });
     var picks = [dTrips[0], dTrips[1], dEvents[0]], used = {};

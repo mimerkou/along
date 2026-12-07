@@ -23,3 +23,16 @@
   to = "/"
   status = 301
   force = true
+
+# Stage 05.1: English slugs in both languages (old Greek preview paths move to the new architecture)
+[[redirects]]
+  from = "/taxidia/*"
+  to = "/trips/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/draseis/*"
+  to = "/events/:splat"
+  status = 301
+  force = true
