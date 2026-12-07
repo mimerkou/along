@@ -210,7 +210,7 @@
     stGrid.innerHTML = picks.map(function (x, i) {
       var img = x.storyImage || x.image, M = "shared/media/";
       var note = x.type === "trip" ? "Η σελίδα του ταξιδιού θα προστεθεί σε επόμενη φάση." : "Η σελίδα της δράσης θα προστεθεί σε επόμενη φάση.";
-      var fut = 'href="#stories" data-future="' + esc(x.url) + '" data-future-note="' + note + '"';
+      var fut = x.page ? 'href="' + esc(x.url) + '"' : 'href="#stories" data-future="' + esc(x.url) + '" data-future-note="' + note + '"';
       var title = x.storyTitle || x.title, excerpt = x.storyExcerpt || x.summary, cat = x.storyCategory || (x.type === "trip" ? "Ταξίδι" : "Δράση");
       var h = '<article class="st-story st-story--' + (i ? "side" : "feature") + '" data-story data-kind="' + x.type + '" data-date="' + doneOn(x) + '">' +
         '<a class="st-frame" ' + fut + ' tabindex="-1" aria-hidden="true"><span class="st-media"><img src="' + M + img + '-800.webp" srcset="' + M + img + "-800.webp 800w, " + M + img + '-1600.webp 1600w" sizes="' + SIZES[i] + '" alt="" loading="lazy" decoding="async"></span></a>' +

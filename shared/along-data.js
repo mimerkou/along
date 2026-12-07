@@ -14,12 +14,16 @@ window.AlongData = (function () {
   var AVAIL = { open: "Διαθέσιμες θέσεις", few: "Λίγες διαθέσιμες θέσεις", waitlist: "Λίστα αναμονής", full: "Ολοκληρώθηκαν οι θέσεις" };
 
   function pad(n) { return (n < 10 ? "0" : "") + n; }
-  function today() { var d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  /* "today" in the trip's timezone (default Europe/Athens), so a trip flips to completed at local midnight after its end date */
+  function today(tz) {
+    try { return new Intl.DateTimeFormat("en-CA", { timeZone: tz || "Europe/Athens", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); }
+    catch (e) { var d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  }
   function parts(iso) { var p = String(iso).split("-"); return { y: +p[0], m: +p[1] - 1, d: +p[2] }; }
   function endOf(x) { return x.end || x.start; }
 
   function state(x, iso) {
-    iso = iso || today();
+    iso = iso || today(x.timezone);
     if (x.statusOverride) return x.statusOverride;
     if (x.start > iso) return "upcoming";
     if (endOf(x) < iso) return "completed";
@@ -53,8 +57,12 @@ window.AlongData = (function () {
       .sort(function (a, b) { return endOf(a) < endOf(b) ? 1 : -1; });
   }
 
+  /* participation CTA: only before/while a trip can still be joined, never after it, never when cancelled */
+  function interestOpen(x, iso) { var s = state(x, iso); return x.interest !== false && (s === "upcoming" || s === "postponed"); }
+  function bySlug(slug) { for (var i = 0; i < ALL.length; i++) if (ALL[i].slug === slug && ALL[i].status === "publish") return ALL[i]; return null; }
+
   return {
-    all: ALL, today: today, state: state, stateLabel: function (x, iso) { return STATE[state(x, iso)] || ""; },
+    all: ALL, interestOpen: interestOpen, bySlug: bySlug, today: today, state: state, stateLabel: function (x, iso) { return STATE[state(x, iso)] || ""; },
     availability: function (x) { return (x.availability && AVAIL[x.availability]) || ""; },
     days: days, duration: duration, range: range, month: month, short: short, endOf: endOf,
     upcoming: upcoming, completed: completed, published: published

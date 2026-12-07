@@ -36,3 +36,10 @@
   to = "/events/:splat"
   status = 301
   force = true
+
+# Stage 06.1: one template for every single trip page. Existing files (e.g. /trips/index.html, trips.css) still win;
+# the template reads the slug from the URL. /en/trips/{slug}/ will use the same rule when the English version ships.
+[[redirects]]
+  from = "/trips/*"
+  to = "/trips/_trip/index.html"
+  status = 200

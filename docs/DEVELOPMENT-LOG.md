@@ -391,3 +391,16 @@
 - Διάγνωση: όταν αλλάζει το πλάτος των δύο μισών, το overlay με τα gradients ξαναζωγραφιζόταν σε κάθε frame. Γι' αυτό ~1 στα 3 frames ξεπερνούσε τα 25ms. Επιπλέον η δεύτερη εικόνα (lazy και κρυμμένη με clip-path) φορτωνόταν και αποκωδικοποιούνταν πάνω στο πρώτο hover.
 - Fix: το overlay μένει σταθερό σε πλάτος viewport. Τα gradients είναι μόνο κάθετα, οπότε το αποτέλεσμα είναι ίδιο. Οι εικόνες προφορτώνονται και αποκωδικοποιούνται 800px πριν φτάσει το section, και τα layers τους έγιναν compositor layers.
 - Checks: πρώτο hover στα 1440: από 19–21 αργά frames σε 0–1. Σύγκριση στιγμιότυπων rest/hover πριν και μετά: οπτικά ίδια.
+
+## Stage 06.1 — Single Trip Experience «Inside the Journey»
+
+- Ένα κοινό template για κάθε `/trips/{slug}/` στο `trips/_trip/`, με Netlify rewrite. Υλοποιήθηκαν τρία ταξίδια: δολομίτες – βενετία (επερχόμενο), Σλοβενία και Μαρόκο (ολοκληρωμένα). Schema και lifecycle: `docs/TRIP-PAGE-SCHEMA.md`.
+- Signature: το viewfinder. Ο προορισμός φαίνεται σε olive duotone και ένα κάδρο κάμερας δείχνει το αληθινό χρώμα. Το κάδρο ακολουθεί λίγο τον δείκτη και με το scroll ανοίγει σε full bleed. Στο κλείσιμο η εικόνα ξαναμαζεύεται στο κάδρο, σαν bookend.
+- Sections: η εμπειρία (ασύμμετρο editorial με parallax), highlights (sticky stacked postcards, με ή χωρίς media), moments (justified gallery που δείχνει μόνο ολόκληρες σειρές, «Δες όλο το υλικό», lightbox με FLIP, πλήκτρα, swipe και video), essentials (μόνο επιβεβαιωμένα πεδία), τελική πρόσκληση.
+- Scroll sequence στη Σλοβενία: η Μπλεντ από ψηλά, 64 καρέ από το IMG_6007 (≈1.3MB, lazy). Static fallback για reduced motion και Save-Data.
+- Lifecycle με ζώνη ώρας. Μετά το ταξίδι τα CTA και τα πρακτικά κρύβονται και οι τίτλοι αλλάζουν. Τα στοιχεία προορισμού δεν εμφανίζονται ποτέ ως «όσα ζήσαμε».
+- Δεδομένα: οι ημερομηνίες και οι τοποθεσίες Σλοβενίας (28/4–2/5/2026, Μπλεντ, Λιουμπλιάνα) και Μαρόκου (6–11/10/2026, Εσαουίρα, Μαρακές) πάρθηκαν από τα EXIF/GPS. Θέλουν επιβεβαίωση. Τα κείμενα είναι πραγματολογικά και τα highlights μόνο όσα δείχνει το υλικό.
+- Αρχική «Το επόμενο ταξίδι»: μία φωτογραφία Δολομίτες και μία Βενετία. Στο /trips/ Upcoming και στον χάρτη: Cadini. Πραγματικά links προς τις 3 σελίδες από αρχική (Next Journey, Stories), Upcoming, χάρτη και Completed. Η φόρμα παραμένει preview (`/endiaferon/?trip={slug}`).
+- Media: `tools/media/build-photos.py` (+ φάκελος dolomites-venice), 7 video loops 720p. Η χρήση καταγράφηκε στο MEDIA-REGISTER.
+- Checks: 1440/768/390 για όλα τα sections και των 3 σελίδων. Lightbox: άνοιγμα, πλήκτρα, Esc, επιστροφή focus, view all. Lifecycle με `?asof`, 404 slug. Αρχική και /trips/ χωρίς errors. Χωρίς οριζόντιο overflow.
+- Pending: επιβεβαίωση ημερομηνιών/τοποθεσιών και άδειας των demo φωτογραφιών Δολομιτών, recap κείμενα (ομάδα E), πρακτικά Δολομιτών, φόρμα ενδιαφέροντος, αγγλική έκδοση.

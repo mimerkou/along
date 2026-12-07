@@ -1,4 +1,4 @@
-# along. · Media register (Stage 05.2)
+# along. · Media register (Stage 05.2, ενημέρωση 06.1)
 
 Πού χρησιμοποιείται κάθε asset, από πού προέρχεται και ποιες λήψεις κρατάμε για τις single σελίδες.
 Originals: `along/original-material/` στον φάκελο του έργου (OneDrive). Selects και contact sheets: `along/media-library/`.
@@ -26,12 +26,25 @@ Originals: `along/original-material/` στον φάκελο του έργου (O
 | morocco/souk-lanterns | IMG_1603 | A | Along Stories (Μαρόκο) · /trips/ αρχείο και preview |
 | slovenia/bled-island | SI IMG_6006 | A | /trips/ · κάρτα χάρτη (Σλοβενία) |
 | morocco/riders-sunset | MA IMG_0972 | A | /trips/ · κάρτα χάρτη (Μαρόκο) |
+| dolomites-venice/dolomites-trail | dolomites-venice-09 | D | Αρχική · «Το επόμενο ταξίδι» (Δολομίτες) |
+| dolomites-venice/venice-palazzo | dolomites-venice-07 | D | Αρχική · «Το επόμενο ταξίδι» (Βενετία) |
+| dolomites-venice/cadini-path | dolomites-venice-11 | D | /trips/ · Upcoming και κάρτα χάρτη (featured image) |
+
+**D** = demo φωτογραφίες προορισμού που έδωσε το along. (φάκελος `along/dolomites-venice`). Δεν είναι υλικό από ταξίδι του along. και δεν παρουσιάζονται ποτέ ως τέτοιο. Η άδεια χρήσης τους πρέπει να επιβεβαιωθεί πριν το launch.
+
+### Single trip pages (Stage 06.1) · κάθε λήψη χρησιμοποιείται μόνο εδώ
+| Σελίδα | Hero | Η εμπειρία | Highlights | Moments (gallery) | Κλείσιμο |
+|---|---|---|---|---|---|
+| δολομίτες – βενετία (D) | tre-cime (08) | snow-ridge-dusk (06), venice-reflection (05) | χωρίς media (στοιχεία προορισμού) | venice-rio (12), alpine-meadow (02), venice-campo (10), dolomites-peaks (04), venice-gondola (01) | grand-canal (03) |
+| Σλοβενία (A) | hero-pletna (SI 6382) | vintgar-gorge (6203), alpine-barn (6336) | vintgar-waterfall (6249), v-pletna (video 6385), meadow-yoga (6131), ljubljana-evening (6595) | 12 φωτογραφίες g-* (6074, 6309, 6315, 6264, 5794, 6112, 6070, 5825, 5957, 5966, 6117, 6027) + video v-vintgar-river (6161), v-group-walk (6081) | lake-boats (6426) |
+| Μαρόκο (A) | hero-beach-riders (MA 0968) | riad-pool (1494), medina-gate (0667) | surf-crew (0870), beach-horses (1220), v-quads-dusk (video 0959), yoga-studio (0744), argan-cooperative (0655), koutoubia-night (1707) | 15 φωτογραφίες g-* (0793, 0796, 0707, 0962, 1235, 1236, 1254, 1264, 1276, 1405, 1491, 1505, 1635, 1590, 0894, 0995) + video v-surf (0840), v-horses (1106), v-dinner (1541) | quad-dusk (1041) |
+
+Scroll sequence Σλοβενίας: `slovenia/seq-bled/00–63.webp` από SI IMG_6007 (16″ στα 12fps, κάθε 3ο καρέ, 720×1280, ≈1.3MB συνολικά). Τα videos των highlights και του gallery είναι loops 4–5″ 720×1280 χωρίς ήχο (≈0.4–1.1MB) με poster WebP. Το IMG_6007 και τα 6161/6081/6385/0840/0959/1106/1541 εμφανίζονται και στο hero film της αρχικής, αλλά ως διαφορετικά αποσπάσματα και σε άλλη μορφή.
+Δεν χρησιμοποιήθηκαν ακόμη (διαθέσιμα για Stories/μελλοντικά): Σλοβενία 6127, 6165, 6471, 5803 · Μαρόκο 0981, 0750, 0648, 0697/0698, 0913–0915, 1187–1210, 1270, 1275, 1280, 1330, 1391, 1411, 1492, 1493, 1661, 1717.
 
 Hero film (25″, σειρά): 6007 Bled από ψηλά → 6161 Vintgar ποτάμι → 6204 μονοπάτι με κράνη → 6081 η ομάδα περπατά → 6385 pletna στη λίμνη → 0840 surf → 0882 wetsuits στην παραλία → 1106 άλογα → 0969 ιππείς στο ηλιοβασίλεμα → 0959 γουρούνες στους αμμόλοφους → 1541 γέλια στο τραπέζι (Μαρακές) → 6331 πίσω στον δρόμο με τα βουνά.
 
 ### Παραμένουν προσωρινά (P)
-- Αρχική · «Το επόμενο ταξίδι»: `peaks-group`, `alpine-lake`. Χρειάζονται πραγματικές, αδειοδοτημένες φωτογραφίες Δολομιτών και Βενετίας. Δεν υπάρχει αυθεντικό υλικό και η λήψη από stock βιβλιοθήκες δεν ήταν διαθέσιμη από εδώ.
-- /trips/ · Upcoming και κάρτα χάρτη Δολομίτες/Βενετία: `peaks-group` (ίδιος λόγος).
 - Αρχική · Δίπτυχο «δράσεις»: `surf-group`, `friends-meadow`. Οι δράσεις είναι ημερήσιες στην Ελλάδα και δεν υπάρχει υλικό τους ακόμη (βλ. AI prompts).
 - Along Stories · Φοινικούντα: `surf-run` (δεν υπάρχει υλικό Φοινικούντας).
 - Founder: monogram placeholder. Χρειάζεται ένδειξη ποια λήψη είναι ο Κωνσταντίνος ή νέα φωτογραφία.
@@ -53,7 +66,7 @@ Hero film (25″, σειρά): 6007 Bled από ψηλά → 6161 Vintgar ποτ
 
 **Για Δολομίτες/Βενετία ΔΕΝ χρησιμοποιούμε AI.** Shot list για licensed φωτογραφίες: (α) Tre Cime ή Seceda/Odle με μικρή ομάδα πεζοπόρων, 4:5, φως πρωινό, (β) Lago di Braies ή Sorapis με νερό και κορυφές, 4:5, (γ) Βενετία, κανάλι με γόνδολα από γέφυρα, ώρα ηλιοβασιλέματος, 16:10.
 
-## Scroll-driven image sequence · υποψήφιες λήψεις (δεν υλοποιήθηκε)
+## Scroll-driven image sequence · υποψήφιες λήψεις (η 6007 υλοποιήθηκε στο 06.1)
 | Source | Απόσπασμα | Interaction | Χρήση | Performance |
 |---|---|---|---|---|
 | SI IMG_6007.MOV (4K60, 27.5″) | 6–22″ | αργή αποκάλυψη: η Bled και το νησί αναδύονται από την ομίχλη με το scroll | hero της single σελίδας Σλοβενίας | ≈120 καρέ WebP 1280w ≈ 3.5MB, lazy, preload στο viewport |
