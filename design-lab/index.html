@@ -15,7 +15,7 @@
 <link rel="preload" href="../shared/media/film-poster.webp" as="image" fetchpriority="high">
 <script>document.documentElement.className='js'+(matchMedia('(prefers-reduced-motion: reduce)').matches?' rm':'');
 (function(){var q=new URLSearchParams(location.search),d=document.documentElement,
-ok={hero:['h0','h1','h2','h3','h4','h5','h6'],te:['existing','a','b','c'],s:['one','mixed','many','none']},def={hero:'h0',te:'b',s:'one'};
+ok={hero:['h0','h1','h2','h3','h4','h5','h6','h7'],te:['existing','a','b','c'],s:['one','mixed','many','none']},def={hero:'h7',te:'b',s:'one'};
 for(var k in ok){var v=q.get(k);d.dataset[k]=ok[k].indexOf(v)>-1?v:def[k];}})();</script>
 <link rel="stylesheet" href="../shared/base.css">
 <link rel="stylesheet" href="../b.css">
@@ -304,6 +304,8 @@ for(var k in ok){var v=q.get(k);d.dataset[k]=ok[k].indexOf(v)>-1?v:def[k];}})();
       <button type="button" data-set="hero" data-val="h4">Πέρασμα</button>
       <button type="button" data-set="hero" data-val="h5">Μονοπάτι</button>
       <button type="button" data-set="hero" data-val="h6">Βουτιά</button>
+      <span class="lab-panel__sep">Τελική εκδοχή · 03.4</span>
+      <button type="button" data-set="hero" data-val="h7">Βουτιά / Refined</button>
     </fieldset>
     <fieldset><legend>Ταξίδια &amp; Δράσεις</legend>
       <button type="button" data-set="te" data-val="existing">Existing</button>

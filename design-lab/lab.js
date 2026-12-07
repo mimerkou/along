@@ -276,7 +276,7 @@
         cir.setAttribute("cx", cx.toFixed(1)); cir.setAttribute("cy", cy.toFixed(1)); cir.setAttribute("r", R.toFixed(1));
         g.pth = pth; g.cir = cir;
       }
-      if (LV === "h6") {
+      if (LV === "h6" || LV === "h7") {
         var dt = rel(lx.querySelector(".lx-title .b-dot"));
         g.cx = dt.x + dt.w / 2; g.cy = dt.y + dt.h / 2; g.r0 = dt.w / 2;
         g.far = Math.max(Math.hypot(g.cx, g.cy), Math.hypot(W - g.cx, g.cy), Math.hypot(g.cx, H - g.cy), Math.hypot(W - g.cx, H - g.cy)) + 4;
@@ -289,7 +289,27 @@
     var zoomEl = lx.querySelector(".lx-zoom");
     A.onScene(lx, function (p, el, isStatic) {
       if (!lgeo) measureLx();
-      if (isStatic) { if (LV === "h6") lfilm.style.setProperty("--r", lgeo.r0 + "px"); return; }
+      if (isStatic) { if (LV === "h6" || LV === "h7") lfilm.style.setProperty("--r", lgeo.r0 + "px"); return; }
+      if (LV === "h7") {
+        /* one gesture: the camera dives through the Dot while the words leave through their own masks,
+           nearest to the Dot first (μαζί down, then εμπειρίες and περισσότερες up), all solid until they are gone */
+        var z7 = A.range(p, 0.02, 0.66), e7 = z7 * z7 * (3 - 2 * z7), dive7 = Math.pow(e7, 1.9);
+        var s7 = 1 + (lgeo.far / lgeo.r0 - 1) * dive7;
+        lfilm.style.setProperty("--r", (lgeo.r0 * s7).toFixed(1) + "px");
+        var t7 = A.range(p, 0.02, 0.36);
+        lst.style.setProperty("--q3", A.ease(A.range(t7, 0, 0.62)).toFixed(4));
+        lst.style.setProperty("--q2", A.ease(A.range(t7, 0.14, 0.8)).toFixed(4));
+        lst.style.setProperty("--q1", A.ease(A.range(t7, 0.28, 1)).toFixed(4));
+        lst.style.setProperty("--qf", A.ease(A.range(t7, 0, 0.55)).toFixed(4));
+        lst.style.setProperty("--dive", dive7.toFixed(4));
+        lst.style.setProperty("--k", e7.toFixed(4));
+        lst.style.setProperty("--sub", A.ease(A.range(p, 0.7, 0.82)).toFixed(4));
+        setFilmHud(dive7 > 0.5);
+        /* the Dot is a live window from the first frame: keep the film running unless the visitor paused it */
+        var fv = lfilm.querySelector("video");
+        if (fv && fv.paused && !fv.dataset.userPaused && !A.rm) fv.play().catch(function () {});
+        return;
+      }
       if (LV === "h6") {
         var z = A.range(p, 0.03, 0.74), e6 = z * z * (3 - 2 * z), dive = Math.pow(e6, 2.2);
         var s = 1 + (lgeo.far / lgeo.r0 - 1) * dive;
@@ -314,6 +334,9 @@
 
   if (window.LabTEBind) window.LabTEBind();
   A.start();
+  if (document.documentElement.dataset.hero === "h7" && !A.rm) {
+    setTimeout(function () { var v = document.getElementById("b-film"); if (v && v.paused && !v.dataset.userPaused) v.play().catch(function () {}); }, 700);
+  }
   /* ---------- Stage 02.2 ---------- */
   /* Film control mirrors the real playback state (scroll pauses, manual pauses, autoplay) */
   var vid = document.getElementById("b-film"), vbtn = document.querySelector('[data-video-toggle="b-film"]');
@@ -362,7 +385,7 @@
   var lab = document.querySelector("[data-lab]");
   if (lab) {
     var d = document.documentElement, tgl = lab.querySelector("[data-lab-toggle]"), body = lab.querySelector(".lab-panel__body");
-    var names = { h0: "Existing", h1: "Living Dot", h2: "Συνάντηση", h3: "Ορίζοντας", h4: "Πέρασμα", h5: "Μονοπάτι", h6: "Βουτιά", existing: "Existing", a: "Η Διαδρομή", b: "Κοντά / Μακριά", c: "Εποχές" };
+    var names = { h0: "Existing", h1: "Living Dot", h2: "Συνάντηση", h3: "Ορίζοντας", h4: "Πέρασμα", h5: "Μονοπάτι", h6: "Βουτιά", h7: "Βουτιά / Refined", existing: "Existing", a: "Η Διαδρομή", b: "Κοντά / Μακριά", c: "Εποχές" };
     lab.querySelector("[data-lab-now]").textContent = names[d.dataset.hero] + " · " + names[d.dataset.te];
     lab.querySelectorAll("[data-set]").forEach(function (b) {
       b.setAttribute("aria-pressed", d.dataset[b.dataset.set] === b.dataset.val ? "true" : "false");
