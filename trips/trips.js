@@ -106,7 +106,7 @@
       html = '<div class="tu-empty"><span class="tu-empty__line" aria-hidden="true"><i></i></span>' +
         '<p class="tu-empty__title">Τα επόμενα ταξίδια ανακοινώνονται σύντομα.</p>' +
         '<p class="tu-empty__copy">Θέλεις να μάθεις πρώτος πού θα ταξιδέψουμε; Επικοινώνησε μαζί μας.</p>' +
-        '<a class="btn" href="#upcoming" data-future="/contact/" data-future-note="' + NOTE_CONTACT + '"><span>Επικοινώνησε μαζί μας</span><span class="btn__dot" aria-hidden="true"></span></a></div>';
+        '<a class="btn" href="#contact"><span>Επικοινώνησε μαζί μας</span><span class="btn__dot" aria-hidden="true"></span></a></div>';
     } else if (n === 2) {
       html = piece(UP[0], 0, "card") + piece(UP[1], 1, "card");
     } else {

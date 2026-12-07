@@ -247,3 +247,43 @@
   /* the provenance line leaves the top edge to the viewfinder's place name */
   .tp-hero .tp-src { top: auto; bottom: .8rem; left: auto; right: var(--gutter); }
 }
+
+/* ---------- 02 · event «The Tide» (Stage 07.2): title first, sea line with the Τελεία, panorama from the horizon ---------- */
+.tp-j--ev { padding-top: calc(var(--s-5) + .5rem); padding-bottom: var(--s-5); overflow-x: clip; }
+.tp-j--ev .tp-j__grid { row-gap: 0; align-items: end; }
+.tp-jx__head { grid-column: 1 / span 8; }
+.tp-jx__title { margin-top: 1.1rem; font-weight: 800; letter-spacing: -.055em; line-height: .88; font-size: clamp(3rem, .6rem + 6.4vw, 8.4rem); text-wrap: balance; max-width: 11ch; }
+.tp-jx__with { grid-column: 9 / span 4; padding: 0 0 .6rem 1.4rem; border-left: 1px solid var(--cocoa-14); }
+.tp-jx__k { color: var(--olive); }
+.tp-jx__who { margin-top: .55rem; display: flex; flex-direction: column; gap: .2rem; }
+.tp-jx__who b { font-size: 1.25rem; font-weight: 700; letter-spacing: -.02em; }
+.tp-jx__who span { color: var(--cocoa-72); }
+.tp-jx__meta { margin-top: 1.3rem; color: var(--cocoa-56); line-height: 1.7; }
+.tp-jx__tide { grid-column: 1 / -1; position: relative; height: clamp(56px, 6vw, 96px); margin: clamp(1.6rem, 3vw, 2.8rem) 0 clamp(1.4rem, 2.6vw, 2.4rem); }
+.tp-jx__tide svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.tp-jx__wave { fill: none; stroke: var(--sienna); stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.tp-jx__dot { position: absolute; left: 0; top: 0; width: 1rem; height: 1rem; border-radius: 50%; background: var(--sienna); opacity: 0; transform: translate(-50%, -50%); will-change: transform; }
+.tp-jx__lead { grid-column: 1 / span 6; align-self: start; font-size: clamp(1.3rem, .95rem + .85vw, 1.875rem); line-height: 1.4; letter-spacing: -.015em; font-weight: 500; }
+.tp-jx__body { grid-column: 8 / span 5; align-self: start; color: var(--cocoa-72); }
+.tp-jx__body p + p { margin-top: 1rem; }
+.tp-jx__pano { grid-column: 1 / -1; position: relative; margin: clamp(3rem, 6vw, 6rem) calc(var(--gutter) * -1) 0; }
+.tp-jx__win { aspect-ratio: 21 / 9; overflow: hidden; background: var(--cocoa); clip-path: inset(var(--cl, 0%) 0 var(--cl, 0%) 0); }
+.tp-jx__win img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(var(--s, 1)); will-change: transform; }
+.tp-jx__pano .tp-tag { left: var(--gutter); bottom: 1rem; }
+.tp-jx__port { grid-column: 9 / span 3; position: relative; z-index: 2; margin: calc(clamp(12rem, 24vw, 22rem) * -1) 0 0; padding: .55rem; background: var(--parchment); box-shadow: 0 30px 60px -30px rgb(58 48 44 / .55); will-change: transform; }
+.tp-jx__ph { aspect-ratio: 4 / 5; overflow: hidden; }
+.tp-jx__ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tp-jx__port .tp-tag { left: 1.1rem; bottom: 1.1rem; }
+@media (max-width: 899px) {
+  .tp-jx__head, .tp-jx__lead, .tp-jx__body { grid-column: 1 / -1; }
+  .tp-jx__with { grid-column: 1 / -1; margin-top: 1.6rem; padding: 0 0 0 1rem; }
+  .tp-jx__body { margin-top: 1.2rem; }
+  .tp-jx__win { aspect-ratio: 4 / 3; }
+  .tp-jx__port { grid-column: 6 / -1; margin-top: -34vw; }
+}
+@media (max-width: 699px) and (orientation: portrait) {
+  .tp-jx__title { font-size: clamp(2.8rem, 13vw, 4.4rem); }
+  .tp-jx__port { grid-column: 5 / -1; padding: .4rem; }
+}
+.rm .tp-jx__dot { opacity: 1; left: 62%; top: 50%; }
+@media (max-width: 899px) { .tp-jx__pano .tp-tag { top: 1rem; bottom: auto; } }

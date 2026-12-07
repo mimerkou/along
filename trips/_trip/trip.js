@@ -58,6 +58,15 @@
     return Math.abs(l.lat).toFixed(2) + "° " + (l.lat >= 0 ? "Β" : "Ν") + " · " + Math.abs(l.lon).toFixed(2) + "° " + (l.lon >= 0 ? "Α" : "Δ");
   }
 
+  /* the sea line of the event «Η εμπειρία»: a soft swell, phase in radians, amp 0–1 (viewBox 1200×80) */
+  function wave(ph, amp) {
+    var d = "";
+    for (var i = 0; i <= 60; i++) {
+      var X = i * 20, Y = 40 + amp * (Math.sin(X / 1200 * Math.PI * 4 + ph) * 16 + Math.sin(X / 1200 * Math.PI * 9 - ph * 1.6) * 5);
+      d += (i ? "L" : "M") + X + " " + Y.toFixed(1);
+    }
+    return d;
+  }
   /* ---------- Not found / unpublished ---------- */
   if (!x) {
     root.innerHTML = '<section class="tp-none" data-tone="light"><p class="meta b-eyebrow"><span class="b-eyebrow__dot" aria-hidden="true"></span>' + K.archive + '</p>' +
@@ -119,6 +128,25 @@
       return '<figure class="tp-j__' + cls + '"><div class="tp-j__ph" style="aspect-ratio:' + r.toFixed(3) + '">' + img(m.src, m.alt, sizes) + "</div>" +
         (srcText(m) ? '<figcaption class="tp-cap meta">' + esc(srcText(m)) + "</figcaption>" : "") + "</figure>";
     };
+    /* events: «The Tide» — the title opens the section (no empty band above it), a sea line with the Τελεία riding it,
+       then a panorama that opens from the horizon. Trips keep their approved composition below. */
+    if (EV) {
+      var who = (x.partners || []).filter(function (q) { return q && q.name; });
+      var pm = jm[0], pt = jm[1];
+      html += '<section class="tp-j tp-j--ev" id="journey" data-scene="pass" data-tone="light" aria-labelledby="tp-j-title"><div class="tp-j__grid">' +
+        '<header class="tp-jx__head" data-reveal><p class="meta b-eyebrow"><span class="b-eyebrow__dot" aria-hidden="true"></span>' + esc(sec("journey", "eyebrow", "Η εμπειρία")) + "</p>" +
+        '<h2 class="tp-jx__title" id="tp-j-title">' + titleHtml(title) + "</h2></header>" +
+        '<aside class="tp-jx__with" data-reveal style="--d:120ms">' +
+        (who.length ? '<p class="meta tp-jx__k">Σε συνεργασία με</p>' + who.map(function (q) { return '<p class="tp-jx__who"><b>' + esc(q.name) + "</b>" + (q.role ? "<span>" + esc(q.role) + "</span>" : "") + "</p>"; }).join("") : "") +
+        '<p class="meta tp-jx__meta">' + (done ? "Ολοκληρώθηκε · " : "") + esc(D.range(x)) + "<br>" + esc(x.locationLabel || x.region || "") + "</p></aside>" +
+        '<div class="tp-jx__tide" aria-hidden="true"><svg viewBox="0 0 1200 80" preserveAspectRatio="none" focusable="false"><path class="tp-jx__wave" d="' + wave(0, 1) + '"/></svg><span class="tp-jx__dot"></span></div>' +
+        (text[0] ? '<p class="tp-jx__lead" data-reveal>' + esc(text[0]) + "</p>" : "") +
+        (text.length > 1 ? '<div class="tp-jx__body" data-reveal style="--d:120ms">' + text.slice(1).map(function (q) { return "<p>" + esc(q) + "</p>"; }).join("") + "</div>" : "") +
+        (pm ? '<figure class="tp-jx__pano"><div class="tp-jx__win">' + img(pm.src, pm.alt, "100vw") + "</div>" + srcTag(pm) + "</figure>" : "") +
+        (pt ? '<figure class="tp-jx__port"><div class="tp-jx__ph">' + img(pt.src, pt.alt, "(min-width: 900px) 24vw, 50vw") + "</div>" + srcTag(pt) + "</figure>" : "") +
+        "</div></section>";
+      return;
+    }
     html += '<section class="tp-j" id="journey" data-scene="pass" data-tone="light" aria-labelledby="tp-j-title"><div class="tp-j__grid">' +
       '<header class="tp-j__head" data-reveal><p class="meta b-eyebrow"><span class="b-eyebrow__dot" aria-hidden="true"></span>' + esc(sec("journey", "eyebrow", "Η εμπειρία")) + '</p><h2 class="tp-h2" id="tp-j-title">' + titleHtml(title) + "</h2></header>" +
       '<div class="tp-j__text" data-reveal>' + text.map(function (p, i) { return "<p" + (i ? "" : ' class="tp-lead"') + ">" + esc(p) + "</p>"; }).join("") +
@@ -420,6 +448,32 @@
         if (ja) ja.style.transform = "translate3d(0," + ((p - .5) * -6).toFixed(2) + "%,0) scale(1.08)";
         if (jb) jb.style.transform = "translate3d(0," + ((.5 - p) * (mqD.matches ? 120 : 50)).toFixed(1) + "px,0)";
       });
+    }
+
+    /* 02 · event «The Tide»: the line swells with the scroll, the Τελεία rides it, the panorama opens from the horizon */
+    var tide = root.querySelector(".tp-jx__tide");
+    if (tide && !RM) {
+      var wv = tide.querySelector("path"), wd = tide.querySelector(".tp-jx__dot"), wsec = tide.closest("section");
+      var pano = wsec.querySelector(".tp-jx__win"), port = wsec.querySelector(".tp-jx__port");
+      wsec.classList.add("is-live");
+      var tick = function (p) {
+        var vh = window.innerHeight, tr = tide.getBoundingClientRect();
+        var q = A.clamp((vh - tr.top) / (vh * .85), 0, 1.6);   /* 0 → the line enters, 1 → it sits at ~15% from the top */
+        var ph = q * Math.PI * 1.4, amp = .35 + .65 * eo(Math.min(q, 1));
+        wv.setAttribute("d", wave(ph, amp));
+        var L = wv.getTotalLength(); wv.style.strokeDasharray = L; wv.style.strokeDashoffset = (L * (1 - eo(rng(q, 0, .8)))).toFixed(1);
+        var k = rng(q, .1, 1.3), X = k * 1200, Y = 40 + amp * (Math.sin(X / 1200 * Math.PI * 4 + ph) * 16 + Math.sin(X / 1200 * Math.PI * 9 - ph * 1.6) * 5);
+        wd.style.transform = "translate(" + (k * tr.width).toFixed(1) + "px," + (Y / 80 * tr.height).toFixed(1) + "px) translate(-50%,-50%)";
+        wd.style.opacity = rng(q, .05, .2).toFixed(3);
+        if (pano) {
+          var pr = pano.getBoundingClientRect(), o = eo(A.clamp((vh - pr.top) / (vh * .7), 0, 1));
+          pano.style.setProperty("--cl", ((1 - o) * 46).toFixed(2) + "%");
+          pano.style.setProperty("--s", (1.04 + (1 - o) * .14 - A.clamp((vh - pr.top) / (vh + pr.height), 0, 1) * .04).toFixed(4));
+        }
+        if (port) { var r2 = port.getBoundingClientRect(); port.style.transform = "translate3d(0," + (((r2.top + r2.height / 2) / vh - .5) * (mqD.matches ? 90 : 40)).toFixed(1) + "px,0)"; }
+      };
+      A.onScene(wsec, tick); tick(0);
+      window.addEventListener("resize", function () { tick(wsec._p || 0); });
     }
 
     /* interlude · image sequence: frames load near the viewport, the canvas paints the nearest loaded frame */

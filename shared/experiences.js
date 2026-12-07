@@ -187,7 +187,7 @@ window.ALONG_EXPERIENCES = [
     availability: null, statusOverride: null, interest: true,
     url: "/events/foinikounta/",
     summary: "Δύο μέρες με θάλασσα, κίνηση και σύνδεση κάτω από την Πανσέληνο. SUP yoga πάνω στο νερό, beach yoga στην άμμο το ηλιοβασίλεμα, floating relaxation και διαλογισμός με το φως του φεγγαριού.",
-    /* partner(s) shown with the event; confirm name/role with along. */
+    /* partner(s): shown on /events/ and, since Stage 07.2, in «Η εμπειρία» of the event page (confirmed by along.) */
     partners: [{ name: "Δέσποινα Χρονοπούλου", role: "Yoga & Pilates instructor" }],
     /* kept for the single event page (Stage 08): destination facts, never presented as a record of the event */
     destinationText: ["Παραθαλάσσιο χωριό της νότιας Μεσσηνίας, ανάμεσα στη Μεθώνη και την Κορώνη."],
