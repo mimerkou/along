@@ -168,6 +168,18 @@
       var nio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); nio.unobserve(e.target); } }); }, { threshold: 0.3 });
       halvesN.forEach(function (el) { nio.observe(el); });
     }
+    /* smooth first hover: fetch and decode both scenes of each half before the pointer gets there
+       (the hover scene is lazy and clipped to 0, so the browser would otherwise decode it on the first hover frame) */
+    var warm = function () {
+      nc.querySelectorAll(".nc1__media img").forEach(function (im) {
+        im.loading = "eager";
+        if (im.decode) im.decode().catch(function () {});
+      });
+    };
+    if ("IntersectionObserver" in window) {
+      var wio = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { wio.disconnect(); warm(); } }, { rootMargin: "800px 0px" });
+      wio.observe(nc);
+    } else warm();
   }
 
   /* ---------- Along Stories: up to three stories; the spread adapts to 1, 2 or 3 and hides itself at 0 ---------- */

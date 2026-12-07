@@ -859,6 +859,8 @@ a:hover .te-media img, a:focus-visible .te-media img { transform: scale(1.045); 
 .nc1__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .nc1__a { transform: scale(1.06); transition: transform 1.4s var(--ease-out); }
 .nc1__b { clip-path: inset(100% 0 0 0); transform: scale(1.12); transition: clip-path 1.05s var(--ease-io), transform 1.6s var(--ease-out); }
+.nc1__a, .nc1__b { will-change: transform; backface-visibility: hidden; } .nc1__b { will-change: transform, clip-path; } /* own compositor layers: no repaint of the photos while the halves resize */
+.nc1__half { contain: layout paint; }
 .nc1__half:hover .nc1__a, .nc1__half:focus-visible .nc1__a { transform: scale(1); }
 .nc1__half:hover .nc1__b, .nc1__half:focus-visible .nc1__b { clip-path: inset(0 0 0 0); transform: scale(1.02); }
 .nc1__media::after { content: ""; position: absolute; inset: 0; background:
@@ -1138,3 +1140,7 @@ a:hover .te-media img, a:focus-visible .te-media img { transform: scale(1.045); 
   /* one size for all three words, so «ανακάλυψε» stays inside its card and never touches «ζήσε» */
   .b-reel--wide .b-reel__word, .b-reel--pair .b-reel__word--end { font-size: 16.4vw; }
 }
+
+/* Stage 05.2d — Δίπτυχο hover performance: the overlay gradients are vertical only, so a fixed, viewport-wide
+   overlay looks identical but no longer re-rasterises on every frame while the halves change width. */
+@media (min-width: 900px) { .nc1__media::after { right: auto; width: 100vw; will-change: transform; } }
