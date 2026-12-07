@@ -783,3 +783,25 @@ a:hover .te-media img, a:focus-visible .te-media img { transform: scale(1.045); 
 .te-b__note { flex-basis: 100%; min-height: 1.2em; color: var(--parchment); text-transform: none; letter-spacing: 0; font-size: .8125rem; }
 @media (max-width: 1199px) and (min-width: 900px) { .te-b__lead { grid-template-columns: 1fr; } .te-b__lead .te-media { aspect-ratio: 16 / 10; } }
 @media (max-width: 899px) { .te-b__lead { grid-template-columns: 1fr; } }
+
+/* Stage 03.5c · overlay, title position, Dolomites copy, single events CTA, no lane filter */
+/* an even veil on the opening photo; the film's Dot window starts with the same veil and loses it as the dive lands */
+.lx-photo::after { background:
+  linear-gradient(rgb(23 18 15 / .24), rgb(23 18 15 / .24)),
+  linear-gradient(180deg, rgb(23 18 15 / .38) 0%, rgb(23 18 15 / 0) 22%),
+  linear-gradient(0deg, rgb(23 18 15 / .5) 0%, rgb(23 18 15 / .14) 34%, rgb(23 18 15 / 0) 52%); }
+.lx-hero--h7 .lx-film::after { background:
+  linear-gradient(rgb(23 18 15 / calc(.24 * (1 - var(--k, 0)))), rgb(23 18 15 / calc(.24 * (1 - var(--k, 0))))),
+  linear-gradient(180deg, rgb(23 18 15 / .25), rgb(23 18 15 / 0) 26%, rgb(23 18 15 / 0) 55%, rgb(23 18 15 / .55)); }
+@media (min-width: 900px) { .lx-hero--h7 .lx-zoom { margin-bottom: -7vh; } }
+.b-next__lede { max-width: 38rem; font-size: var(--fs-lead); line-height: 1.55; color: var(--cocoa-72); }
+.te-b__leadline { max-width: 34rem; }
+.proto-b [data-tone="dark"] .te-b__lane--event .tline::after { background: var(--sienna); }
+@media (max-width: 899px) {
+  .lx-hero--h7 .lx-content { grid-template-rows: auto minmax(0, 1.25fr) auto auto minmax(0, .75fr); }
+  .lx-hero--h7 .lx-photo::after { background:
+    linear-gradient(rgb(23 18 15 / .16), rgb(23 18 15 / .16)),
+    linear-gradient(180deg, rgb(23 18 15 / .42) 0%, rgb(23 18 15 / .3) 40%, rgb(23 18 15 / .08) 62%, rgb(23 18 15 / .35) 100%); }
+  .te-b__lane, .te-b[data-active] .te-b__lane { display: flex; }
+  .lx-hero--h7 .lx-film::after { background: linear-gradient(rgb(23 18 15 / calc(.16 * (1 - var(--k, 0)))), rgb(23 18 15 / calc(.16 * (1 - var(--k, 0))))), linear-gradient(180deg, rgb(23 18 15 / .25), rgb(23 18 15 / 0) 26%, rgb(23 18 15 / 0) 55%, rgb(23 18 15 / .55)); }
+}
