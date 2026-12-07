@@ -87,3 +87,12 @@ Builder: `tools/media/build-events.py`. Καμία από αυτές δεν πα
 Builder: `tools/media/build-foinikounta.py`. Όλες οι `foinikounta/ai-*` είναι **AI-generated illustrations**, προσωρινές, με `source: "ai"` και ορατή ένδειξη. Δεν παρουσιάζονται ως καταγραφή της δράσης.
 - Hero: `ai-moon-salute` (+ `-p` για κινητό). Εμπειρία: `ai-sunset-board`, `ai-beach-circle`. Κάρτες: `ai-sunset-paddler`, `ai-moon-sup`, `ai-moon-meditation`, `ai-moon-sea`, `full-moon-sup` (Nikos Tsiak, credit), `ai-morning-paddle`. Gallery (ενδεικτική): 4 AI + `bay` («Εικόνα προορισμού»). Κλείσιμο: `ai-moon-sea`.
 - Δεν χρησιμοποιήθηκαν: `mavrovouni-beach-peloponnesos.jpg` (άγνωστη άδεια), `sup-01.png` (η ανακοίνωση, με τηλέφωνο κρατήσεων).
+
+## Stage 08 · /together/ (`shared/media/together/`, builder `tools/media/build-together.py`)
+Καμία λήψη δεν επαναλαμβάνεται από άλλη σελίδα.
+- Hero (A): `p-rider-smile` (1187), `p-helmet` (SI 6165), `p-grass` (SI 5803), `v-circle` (video 0647, συνεταιρισμός αργκάν), `p-rider-scarf` (1203), `p-rider-pink` (1210), `p-rider-young` (1191).
+- How It All Began (A): `movement` (SI 6127), `v-arrival` (video 0668, άφιξη στην Εσαουίρα), `v-park-yoga` (video SI 5806), `group-dusk` (MA 0981).
+- Manifesto: `m-people` (1197, A), `m-ocean` (MA 0698, A), `m-cultures` (1493, A), `m-shore` / `m-shore-w` (MA 0697, A, πλήρης οθόνη). Brand editorial (C, φάκελος `together`): `m-peaks` (together-02, κομμένη στις κορυφές) και `m-volcanic` (together-16). Μόνο ως εικόνες τόπων, ποτέ ως συμμετέχοντες.
+- Room for You (A): `c-savasana` (MA 0750), `c-rider` (1201), `c-meadow` (SI 6471), `v-dance` (video 1537, χειροκρότημα στο δείπνο).
+- Konstantinos: placeholder (monogram). Δεν χρησιμοποιήθηκε κανένα πορτραίτο ή AI πρόσωπο.
+- Διαθέσιμα από το `together` για μελλοντική χρήση (C): 01, 03–15, 17.

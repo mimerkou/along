@@ -1,0 +1,292 @@
+/* along. — /together/ · The People Along the Way (Stage 08)
+   Page voice: connection. The Shared Path is a thread between people. It links the faces in the hero, runs as two lines
+   (movement, travel) that meet in the story, lights the manifesto word by word, draws Konstantinos' frame from two
+   corners, leaves one place free in the community wall and forks towards the two ways to join at the end.
+   Rhythm: Cocoa hero (warmth) → Parchment story → Parchment manifesto with one cinematic dark opening → Olive portrait
+   (calm, intimate) → Parchment community wall → Cocoa close. */
+
+.page-together main { background: var(--parchment); }
+.page-together { --g-thread: rgb(181 106 77 / .9); }
+
+/* ================= 01 · Hero · The Thread ================= */
+.gh {
+  --fs: clamp(2.7rem, .9rem + 6.6vw, 8.4rem);
+  position: relative; height: 100svh; min-height: 660px; max-height: 1080px; overflow: hidden;
+  display: grid; grid-template-rows: auto 1fr auto; padding: calc(var(--header-h) + 1.4rem) var(--gutter) clamp(1.4rem, .6rem + 2.6vh, 2.6rem);
+  background: radial-gradient(120% 80% at 50% 46%, #4a3d37 0%, var(--cocoa) 62%); color: var(--parchment);
+}
+.gh__eyebrow { position: relative; z-index: 3; }
+.gh__field { position: absolute; inset: 0; z-index: 1; }
+.gh__thread { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; color: var(--g-thread); }
+.gh__trail { opacity: .85; }
+.gh__hop { fill: var(--sienna); opacity: 0; }
+/* the people: dots of different sizes, placed around the words (centre = --x/--y, size = --w) */
+.gh__n {
+  --w: 8vw; position: absolute; left: var(--x); top: var(--y); width: var(--w); aspect-ratio: 1; margin: 0;
+  transform: translate3d(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, 0px)), 0) scale(var(--sc, 1));
+  border-radius: 50%; overflow: hidden; background: #4a3d37; box-shadow: 0 0 0 clamp(3px, .3vw, 5px) var(--cocoa), 0 18px 40px -18px rgb(0 0 0 / .55);
+  transition: box-shadow var(--t-mid) var(--ease-out);
+}
+.gh__n img, .gh__n video { width: 100%; height: 100%; object-fit: cover; }
+.gh__n--1 { --x: 9%;  --y: 30%; --w: clamp(92px, 10.5vw, 190px); }
+.gh__n--1 img { object-position: 50% 18%; }
+.gh__n--2 { --x: 20%; --y: 75%; --w: clamp(70px, 7vw, 128px); }
+.gh__n--3 { --x: 33%; --y: 15%; --w: clamp(54px, 5.2vw, 96px); }
+.gh__n--4 { --x: 61%; --y: 81%; --w: clamp(96px, 11vw, 200px); }
+.gh__n--5 { --x: 76%; --y: 19%; --w: clamp(84px, 9vw, 168px); }
+.gh__n--6 { --x: 93%; --y: 48%; --w: clamp(62px, 6.4vw, 118px); }
+.gh__n--7 { --x: 84%; --y: 70%; --w: clamp(50px, 4.6vw, 86px); }
+.gh__n.is-near { box-shadow: 0 0 0 clamp(3px, .3vw, 5px) var(--sienna), 0 18px 40px -18px rgb(0 0 0 / .55); }
+.gh__title {
+  position: relative; z-index: 2; align-self: center; justify-self: center; max-width: 11.5em; text-align: center;
+  font-size: var(--fs); font-weight: 800; letter-spacing: -.05em; line-height: .9; text-transform: lowercase; text-wrap: balance;
+}
+.gh__w { display: inline-block; overflow: hidden; vertical-align: top; padding: .04em .02em .12em; margin: -.04em -.02em -.12em; }
+.gh__wi { display: inline-block; }
+.gh__dot { position: relative; }
+.gh__foot { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0, 27rem) auto; justify-content: space-between; align-items: end; gap: 1.25rem 3rem; }
+.gh__lead { font-size: var(--fs-lead); line-height: 1.5; font-weight: 500; color: var(--parch-80); }
+.gh__src { position: absolute; z-index: 3; right: var(--gutter); top: calc(var(--header-h) + 1.4rem); color: var(--parch-64); }
+
+/* load: the faces arrive one by one, the words rise, the thread draws through the people and the Dot lands (together.js) */
+.js:not(.rm) .gh__n { opacity: 0; --sc: .6; transition: opacity .9s var(--ease-out), box-shadow var(--t-mid) var(--ease-out); }
+.js:not(.rm) .gh__n.is-on { opacity: 1; }
+.js:not(.rm) .gh__wi { transform: translateY(110%); transition: transform 1.1s var(--ease-out); transition-delay: calc(.3s + var(--i, 0) * 55ms); }
+.js:not(.rm) .gh.is-ready .gh__wi { transform: none; }
+.js:not(.rm) .gh__eyebrow, .js:not(.rm) .gh__foot > *, .js:not(.rm) .gh__src { opacity: 0; transform: translateY(12px); transition: opacity .8s var(--ease-out) 1.1s, transform .9s var(--ease-out) 1.1s; }
+.js:not(.rm) .gh__foot > :nth-child(2) { transition-delay: 1.25s; }
+.js:not(.rm) .gh.is-ready .gh__eyebrow, .js:not(.rm) .gh.is-ready .gh__foot > *, .js:not(.rm) .gh.is-ready .gh__src { opacity: 1; transform: none; }
+.js:not(.rm) .gh.is-travel .gh__dot { opacity: 0; }
+.gh__dot.is-land { animation: gh-land .7s var(--ease-out); }
+@keyframes gh-land { 0% { transform: scale(1.7); } 50% { transform: scale(.85); } 100% { transform: none; } }
+
+/* ================= 02 · How it all began · Two Loves ================= */
+.gs { position: relative; padding: var(--s-6) var(--gutter) clamp(4rem, 2rem + 5vw, 7rem); overflow: hidden; outline: none; }
+.gs__lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: visible; }
+.gs__line--move { stroke: var(--olive); }
+.gs__line--travel { stroke: var(--sienna); }
+.gs__line--one { stroke: var(--cocoa); stroke-opacity: .5; }
+.gs__meet { fill: var(--sienna); opacity: 0; transform-box: fill-box; transform-origin: center; }
+.gs > :not(.gs__lines) { position: relative; z-index: 1; }
+.gs__head { padding-bottom: 0; }
+.gs__q { max-width: 16ch; margin: clamp(3rem, 1.5rem + 4vw, 6rem) auto 0; text-align: center; font-weight: 300; font-size: clamp(2rem, 1rem + 3.4vw, 4.4rem); line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; }
+.gs__loves { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-3); margin-top: clamp(2.5rem, 1rem + 4vw, 5rem); }
+.gs__love { margin: 0; }
+.gs__loves { align-items: start; }
+.gs__love--move { grid-column: 1 / span 3; }
+.gs__love--travel { grid-column: 10 / span 3; margin-top: clamp(4rem, 2rem + 7vw, 10rem); }
+.gs__img { display: block; overflow: hidden; background: var(--cocoa-08); }
+.gs__img img, .gs__img video { width: 100%; height: 100%; object-fit: cover; }
+.gs__love .gs__img { aspect-ratio: 4 / 5; }
+.gs__love figcaption { display: grid; gap: .35rem; margin-top: .9rem; }
+.gs__love figcaption .meta { color: var(--cocoa-56); }
+.gs__word { font-weight: 800; font-size: clamp(1.5rem, 1rem + 1.4vw, 2.4rem); letter-spacing: -.04em; line-height: 1; }
+.gs__love--move .gs__word { color: var(--olive); }
+.gs__love--travel .gs__word { color: var(--sienna); }
+.gs__text { font-size: var(--fs-lead); line-height: 1.6; color: var(--cocoa-72); }
+.gs__text p + p { margin-top: 1.1em; }
+.gs__text--a { grid-column: 5 / span 4; align-self: center; margin-top: clamp(2rem, 4vw, 5rem); }
+.gs__turn { max-width: 18ch; margin: clamp(5rem, 3rem + 6vw, 9rem) auto 0; padding-top: 2.2rem; text-align: center; font-weight: 800; font-size: clamp(2rem, 1rem + 3vw, 4rem); line-height: .98; letter-spacing: -.045em; text-transform: lowercase; text-wrap: balance; }
+.gs__after { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-3); align-items: center; margin-top: clamp(3.5rem, 2rem + 4vw, 6rem); }
+.gs__both { grid-column: 3 / span 3; margin: 0; }
+.gs__both .gs__img { aspect-ratio: 4 / 5; }
+.gs__both figcaption { margin-top: .8rem; color: var(--cocoa-56); }
+.gs__text--b { grid-column: 7 / span 5; }
+.gs__wide { position: relative; margin: clamp(4rem, 2rem + 5vw, 8rem) auto 0; width: min(100%, 78rem); }
+.gs__wide .gs__img { aspect-ratio: 2 / 1; }
+.gs__today { display: grid; grid-template-columns: 8rem minmax(0, 34rem); justify-content: start; gap: 1rem 2rem; align-items: baseline; margin-top: 1.4rem; }
+.gs__today > :last-child { font-size: var(--fs-lead); line-height: 1.5; font-weight: 600; color: var(--cocoa); }
+.gs__today .meta { color: var(--sienna); }
+.js:not(.rm) .gs__wide .gs__img { clip-path: inset(0 0 0 0 round 0); }
+.js:not(.rm) .gs__wide .gs__img img { transform: scale(calc(1.12 - var(--wk, 0) * .12)); }
+
+/* ================= 03 · Manifesto · Read Together ================= */
+.gm { position: relative; padding: var(--s-5) 0 0; }
+.gm__head { padding-inline: var(--gutter); }
+.gm__scene { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-3); padding: clamp(3rem, 2rem + 4vw, 6rem) var(--gutter) 0; }
+.gm__no { grid-column: 1 / span 1; padding-top: .9em; color: var(--sienna); }
+.gm__text { grid-column: 2 / span 10; font-size: clamp(1.6rem, .9rem + 2.35vw, 3.35rem); font-weight: 700; line-height: 1.16; letter-spacing: -.03em; color: var(--cocoa); }
+.gm__scene--wide .gm__text { grid-column: 2 / -1; }
+.gm__wd { transition: color .45s var(--ease-out); }
+.js:not(.rm) [data-gm-read] .gm__wd { color: rgb(58 48 44 / .16); }
+.js:not(.rm) [data-gm-read] .gm__wd.is-lit { color: var(--cocoa); }
+/* inline windows: the Dot sits in the sentence and opens into a moment */
+.gm__pic { display: inline-block; position: relative; width: 2.1em; height: .86em; margin: 0 .08em; vertical-align: -.06em; border-radius: 999px; overflow: hidden; }
+.gm__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 999px; }
+.js:not(.rm) .gm__pic img { clip-path: circle(.13em at 50% 50%); transform: scale(1.25); transition: clip-path 1s var(--ease-io), transform 1.4s var(--ease-out); }
+.js:not(.rm) .gm__pic::before { content: ""; position: absolute; left: 50%; top: 50%; width: .26em; height: .26em; margin: -.13em; border-radius: 50%; background: var(--sienna); transition: opacity .3s .5s; }
+.js:not(.rm) .gm__pic.is-open img { clip-path: circle(75% at 50% 50%); transform: none; }
+.js:not(.rm) .gm__pic.is-open::before { opacity: 0; }
+@media (hover: hover) { .gm__pic img { transition: transform .8s var(--ease-out), clip-path 1s var(--ease-io); } .gm__pic:hover img { transform: scale(1.08); } }
+
+/* the cinematic opening: a pill opens into the whole screen, the third belief is read on the light of the shore */
+.gm__open { position: relative; height: 230svh; margin-top: clamp(1rem, 2vw, 3rem); }
+.gm__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; align-items: center; }
+.gm__window { position: absolute; inset: 0; background: var(--cocoa); clip-path: inset(var(--wy, 0px) var(--wx, 0px) round var(--wr, 0px)); }
+.gm__window img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(var(--ws, 1)); }
+.gm__w-port { display: none; }
+.gm__veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(58 48 44 / .5), rgb(58 48 44 / .25) 40%, rgb(58 48 44 / .62)); opacity: var(--wv, 1); }
+.gm__scene--light { padding-top: 0; z-index: 1; }
+.gm__scene--light .gm__text { color: var(--parchment); }
+.gm__scene--light .gm__no { color: var(--parchment); }
+.js:not(.rm) .gm__scene--light .gm__wd { color: rgb(247 240 229 / .2); }
+.js:not(.rm) .gm__scene--light .gm__wd.is-lit { color: var(--parchment); }
+.gm__cap { position: absolute; left: var(--gutter); bottom: 1.6rem; z-index: 1; color: var(--parch-64); opacity: var(--wv, 1); }
+.gm__scene--last { padding-block: clamp(4rem, 2rem + 5vw, 8rem) var(--s-6); }
+
+/* ================= 04 · Meet Konstantinos · The Portrait Letter ================= */
+.gk { position: relative; padding: var(--s-6) var(--gutter); background: var(--olive); color: var(--parchment); overflow: hidden; }
+.gk__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-3); align-items: start; }
+.gk__portrait { grid-column: 1 / span 5; position: relative; margin: 0; position: sticky; top: calc(var(--header-h) + 2rem); }
+.gk__frame { display: block; padding: clamp(10px, 1vw, 16px); }
+.gk__ph { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 5; overflow: hidden;
+  background: radial-gradient(90% 70% at 30% 22%, rgb(247 240 229 / .1), transparent 60%), radial-gradient(80% 60% at 80% 100%, rgb(181 106 77 / .22), transparent 70%), var(--b-immersive-deep); }
+.gk__ph::before { content: ""; position: absolute; inset: 7%; border: 1px solid rgb(247 240 229 / .18); }
+.gk__ph img.gk__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.gk__mono { width: 30%; height: auto; opacity: .92; }
+.gk__phnote { position: absolute; left: 0; right: 0; bottom: 11%; text-align: center; color: var(--parch-64); }
+.gk__lines { position: absolute; inset: 0; width: 100%; height: calc(100% - 2.4rem); overflow: visible; pointer-events: none; }
+.gk__l--a { stroke: var(--parchment); }
+.gk__l--b { stroke: var(--sienna); }
+.js:not(.rm) .gk__l { stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.4s var(--ease-io) .2s; }
+.js:not(.rm) .gk.is-in .gk__l { stroke-dashoffset: 0; }
+.gk__tags { display: flex; justify-content: space-between; gap: 1rem; margin-top: .9rem; padding-inline: clamp(10px, 1vw, 16px); }
+.gk__tag--a { color: var(--parch-80); }
+.gk__tag--b { color: #e4a487; }
+.gk__text { grid-column: 7 / span 6; padding-top: clamp(0rem, 2vw, 2rem); }
+.gk__title { margin-top: 1.3rem; }
+.gk__quote { margin-top: clamp(2.2rem, 1.4rem + 2vw, 3.4rem); }
+.gk__quote p { font-size: clamp(1.6rem, 1rem + 1.9vw, 2.9rem); font-weight: 300; line-height: 1.14; letter-spacing: -.03em; text-indent: -.42em; }
+.gk__who { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: 1.8rem; padding-top: 1.2rem; border-top: 1px solid var(--parch-24); }
+.gk__name { font-weight: 800; font-size: 1.25rem; letter-spacing: -.02em; }
+.gk__role { color: var(--parch-64); }
+.gk__bio { margin-top: clamp(2rem, 1.4rem + 1.6vw, 3rem); columns: 2 15rem; column-gap: var(--s-4); font-size: 1.0625rem; line-height: 1.65; color: var(--parch-80); }
+.gk__bio p { break-inside: avoid; margin-bottom: 1.1em; }
+.gk__bio p:first-child::first-letter { float: left; font-size: 3.35em; line-height: .82; font-weight: 800; margin: .06em .1em 0 0; color: var(--parchment); }
+.gk__joy { color: var(--parchment); font-weight: 600; }
+.gk__more { margin-top: var(--s-5); padding-top: var(--s-3); border-top: 1px solid var(--parch-24); }
+.gk__people { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin-top: 1.2rem; }
+.gk__people li { display: grid; gap: .2rem; }
+.gk__people b { font-size: 1.125rem; }
+.gk__people span { color: var(--parch-64); }
+
+/* ================= 05 · There is room for you · The Open Place ================= */
+.gr { position: relative; padding: var(--s-6) var(--gutter); overflow: hidden; }
+.gr__head { max-width: 62rem; }
+.gr__title { margin-top: 1.3rem; font-weight: 800; letter-spacing: -.045em; line-height: .92; text-transform: lowercase; font-size: clamp(2.5rem, 1rem + 4.2vw, 5.5rem); text-wrap: balance; }
+.gr__second { margin-top: .9rem; font-weight: 300; font-size: clamp(1.9rem, 1rem + 2.7vw, 3.9rem); letter-spacing: -.035em; line-height: 1.02; color: var(--olive); text-transform: lowercase; }
+.gr__wall { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); margin-top: clamp(3rem, 2rem + 4vw, 6rem); align-items: start; }
+.gr__col { display: grid; gap: var(--s-3); transform: translate3d(0, var(--cy, 0px), 0); }
+.gr__col--2 { margin-top: clamp(4rem, 2rem + 6vw, 9rem); }
+.gr__col--3 { margin-top: clamp(1rem, 1vw, 2rem); }
+.gr__m { position: relative; margin: 0; overflow: hidden; aspect-ratio: 4 / 5; background: var(--cocoa-08); }
+.gr__m img, .gr__m video { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+.gr__m figcaption { position: absolute; left: .9rem; bottom: .8rem; color: var(--parchment); text-shadow: 0 1px 10px rgb(0 0 0 / .45); }
+@media (hover: hover) { .gr__m:hover img, .gr__m:hover video { transform: scale(1.04); } }
+.gr__note { font-size: var(--fs-lead); line-height: 1.55; color: var(--cocoa-72); padding: .4rem 0; max-width: 26rem; }
+.gr__note--lead { font-weight: 600; color: var(--cocoa); font-size: clamp(1.2rem, 1rem + .6vw, 1.55rem); line-height: 1.35; letter-spacing: -.01em; }
+/* the free place: a ring drawn as a dotted Shared Path, the Dot waits in it */
+.gr__seat { position: relative; display: grid; place-items: center; aspect-ratio: 1; padding: 12%; text-align: center; }
+.gr__ring { position: absolute; inset: 0; border-radius: 50%; border: 2px dotted rgb(181 106 77 / .75); }
+.gr__seatdot { position: absolute; left: 50%; top: 0; width: 14px; height: 14px; margin: -7px; border-radius: 50%; background: var(--sienna); }
+.js:not(.rm) .gr__ring { animation: gr-turn 26s linear infinite; }
+@keyframes gr-turn { to { transform: rotate(360deg); } }
+.gr__seat::before { content: ""; position: absolute; inset: 14%; border-radius: 50%; background: var(--sienna); transform: scale(0); transition: transform .9s var(--ease-out); }
+.gr__seatword { position: relative; max-width: 7.5em; text-wrap: balance; font-weight: 800; font-size: clamp(1.4rem, .9rem + 1.5vw, 2.4rem); letter-spacing: -.04em; line-height: 1; text-transform: lowercase; transition: color .5s var(--ease-out); }
+@media (hover: hover) {
+  .gr__seat:hover::before { transform: scale(1); }
+  .gr__seat:hover .gr__seatword { color: var(--parchment); }
+  .gr__seat:hover .gr__seatword .b-dot { background: var(--parchment); }
+}
+
+/* ================= 06 · Final invitation · The Path Continues ================= */
+.gi { position: relative; overflow: hidden; padding: clamp(7rem, 4rem + 8vw, 12rem) var(--gutter) clamp(6rem, 4rem + 6vw, 10rem);
+  background: radial-gradient(70% 70% at 88% 100%, rgb(181 106 77 / .2), transparent 70%), var(--cocoa); color: var(--parchment); }
+.gi__path { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; color: var(--g-thread); }
+.gi__br { transition: stroke-width .4s var(--ease-out), color .4s; }
+.gi__br.is-hot { stroke-width: 2.6; }
+.gi__people circle { fill: var(--parchment); transition: opacity .5s var(--ease-out), transform .6s var(--ease-out); transform-box: fill-box; transform-origin: center; }
+.gi__inner { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-3); }
+.gi__inner > .b-eyebrow { grid-column: 1 / -1; }
+.gi__title { grid-column: 1 / span 9; margin-top: 1.3rem; font-weight: 800; letter-spacing: -.05em; line-height: .9; text-transform: lowercase; font-size: clamp(2.8rem, 1rem + 6vw, 8rem); text-wrap: balance; }
+.gi__dot { position: relative; }
+.gi__copy { grid-column: 1 / span 5; margin-top: 1.8rem; font-size: var(--fs-lead); line-height: 1.55; color: var(--parch-80); max-width: 30rem; }
+.gi__ways { grid-column: 8 / -1; display: grid; gap: 1rem; margin-top: clamp(4rem, 2rem + 5vw, 8rem); }
+.gi__way { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: .35rem 1rem; padding: 1.15rem 1.3rem 1.2rem 2.2rem; border-radius: 4px;
+  background: rgb(247 240 229 / .06); box-shadow: inset 0 0 0 1px var(--parch-24); transition: background-color var(--t-mid) var(--ease-out), box-shadow var(--t-mid) var(--ease-out); }
+.gi__way::before { content: ""; position: absolute; left: 1rem; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: var(--sienna); transition: transform var(--t-mid) var(--ease-out); }
+.gi__k { grid-column: 1 / -1; color: var(--parch-64); }
+.gi__l { font-weight: 800; font-size: clamp(1.25rem, 1rem + .8vw, 1.75rem); letter-spacing: -.03em; line-height: 1.1; }
+.gi__arrow { width: 18px; height: 18px; transition: transform var(--t-mid) var(--ease-out); }
+.gi__way:hover, .gi__way:focus-visible { background: var(--parchment); color: var(--cocoa); box-shadow: inset 0 0 0 1px var(--parchment); }
+.gi__way:hover .gi__k, .gi__way:focus-visible .gi__k { color: var(--cocoa-56); }
+.gi__way:hover::before, .gi__way:focus-visible::before { transform: scale(1.6); }
+.gi__way:hover .gi__arrow, .gi__way:focus-visible .gi__arrow { transform: translateX(4px); }
+
+/* ================= Tablet ================= */
+@media (max-width: 1099px) {
+  .gs__love--move { grid-column: 1 / span 4; }
+  .gs__love--travel { grid-column: 10 / span 3; }
+  .gs__text--a { grid-column: 5 / span 5; }
+  .gk__portrait { grid-column: 1 / span 5; }
+  .gk__text { grid-column: 6 / span 7; }
+  .gk__bio { columns: 1; }
+  .gi__ways { grid-column: 1 / span 8; }
+}
+@media (max-width: 899px) {
+  .gh { min-height: 620px; }
+  .gh__n--1 { --x: 14%; --y: 25%; --w: 23vw; }
+  .gh__n--2 { --x: 13%; --y: 69%; --w: 15vw; }
+  .gh__n--3 { --x: 44%; --y: 18%; --w: 13vw; }
+  .gh__n--4 { --x: 70%; --y: 72%; --w: 24vw; }
+  .gh__n--5 { --x: 80%; --y: 23%; --w: 19vw; }
+  .gh__n--6 { display: none; }
+  .gh__n--7 { --x: 90%; --y: 47%; --w: 11vw; }
+  .gh__title { max-width: 9.5em; margin-top: -6vh; }
+  .gh__foot { grid-template-columns: 1fr; justify-items: start; }
+  .gh__src { display: none; }
+  .gs__q { margin-top: 2.6rem; }
+  .gs__loves { grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .gs__love--move { grid-column: 1; grid-row: 1; }
+  .gs__love--travel { grid-column: 2; grid-row: 1; }
+  .gs__love--travel { margin-top: 3.5rem; }
+  .gs__love figcaption { flex-direction: column; gap: .3rem; }
+  .gs__text--a { grid-column: 1 / -1; grid-row: 2; margin: 2.4rem 0 0; }
+  .gs__after { grid-template-columns: 1fr; gap: 2rem; }
+  .gs__both { grid-column: 1; width: 62%; }
+  .gs__text--b { grid-column: 1; }
+  .gs__today { grid-template-columns: 1fr; gap: .4rem; }
+  .gs__wide .gs__img { aspect-ratio: 4 / 3; }
+  .gm__scene { grid-template-columns: 1fr; }
+  .gm__no { grid-column: 1; padding: 0 0 .8rem; }
+  .gm__text, .gm__scene--wide .gm__text { grid-column: 1; }
+  .gm__open { height: 210svh; }
+  .gm__w-land { display: none; }
+  .gm__w-port { display: block; }
+  .gk__grid { grid-template-columns: 1fr; }
+  .gk__portrait { position: relative; top: 0; grid-column: 1; width: min(100%, 26rem); }
+  .gk__text { grid-column: 1; padding-top: 2.6rem; }
+  .gr__wall { grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .gr__col { gap: 1rem; }
+  .gr__col--1 { grid-column: 1; grid-row: 1 / span 2; }
+  .gr__col--2 { grid-column: 2; grid-row: 1; margin-top: 3rem; }
+  .gr__col--3 { grid-column: 2; grid-row: 2; margin-top: 0; }
+  .gr__note { font-size: 1rem; }
+  .gr__note--lead { font-size: 1.1rem; }
+  .gi__title, .gi__copy, .gi__ways { grid-column: 1 / -1; }
+  .gi__ways { margin-top: 2.6rem; }
+}
+@media (max-width: 599px) {
+  .gr__wall { grid-template-columns: 1fr; }
+  .gr__col--1, .gr__col--2, .gr__col--3 { grid-column: 1; grid-row: auto; margin-top: 0; transform: none; }
+  .gr__col--1 .gr__m, .gr__col--3 .gr__m { width: 82%; }
+  .gr__col--3 .gr__m { justify-self: end; }
+  .gr__seat { width: 74%; justify-self: center; }
+  .gs__both { width: 78%; }
+}
+
+/* ================= Reduced motion / no JS: everything legible, nothing moves ================= */
+.rm .gh__n, .no-js .gh__n { opacity: 1; }
+.rm .gr__col { transform: none; }
+.rm .gm__open, .no-js .gm__open { height: auto; }
+.rm .gm__stage, .no-js .gm__stage { position: relative; height: auto; min-height: 90svh; padding-block: 6rem; }
