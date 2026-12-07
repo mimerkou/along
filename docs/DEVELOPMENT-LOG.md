@@ -518,3 +518,16 @@
 - Το «travel & beyond» κάτω από το logo στο footer ήταν μέρος του SVG. Στα 168px (και 120px στο κινητό) γινόταν πολύ λεπτό και σχεδόν δεν φαινόταν. Τώρα το footer χρησιμοποιεί `shared/brand/along-wordmark-olive-trace.svg`, δηλαδή το ίδιο trace κομμένο πάνω από το tagline. Το tagline είναι πλέον πραγματικό κείμενο σε Olive, Manrope 600, με αραιό letter-spacing και κεντραρισμένο κάτω από το σήμα.
 - Ισχύει και στις 6 σελίδες (αρχική, trips, trip, events, event, together). Το αρχικό SVG του logo δεν άλλαξε.
 - Checks: 1440 και 390, χωρίς overflow ή errors.
+
+## Stage 09 — Along Stories «A Collection of Memories» (/stories/)
+
+- Νέα σελίδα `stories/` (index, stories.css, stories.js) και `shared/stories-page.js` (προαιρετικά overrides, demo pool, preview samples). Φωνή της σελίδας: μνήμη, με τη φωτογραφία ως μονάδα.
+- Hero «The Memory Wall»: εννέα αυθεντικές εκτυπώσεις (Σλοβενία, Μαρόκο, 2 σύντομα videos) εμφανίζονται σαν φωτογραφίες που εμφανίζονται στο χαρτί, αναπνέουν με τον δείκτη και με σύντομο pin (172svh) τακτοποιούνται σε μία χρονολογική σειρά. Κινητό: κολάζ 5 εκτυπώσεων χωρίς pin.
+- The Stories Collection: featured «εξώφυλλο» με τον προορισμό ως κάθετη ράχη, μετά ρυθμός wide → pair → tall. Τυπογραφικά φίλτρα με την Τελεία, έτος μόνο με >1 έτη, Load More, empty state. Hover: ξεφυλλίζει 2–3 ακόμη αυθεντικές φωτογραφίες της ίδιας εμπειρίας.
+- The Moments In Between «The Light Table»: contact sheet από τις galleries, ένας μεγεθυντικός φακός περνά με το scroll (pin 250svh) από έξι στιγμές, παίζει ένα clip τη φορά και τις σημειώνει με «μολύβι» Terracotta.
+- The Next Story: μια εκτύπωση που εμφανίζεται μόνο μέχρι τη μέση (το επόμενο ταξίδι, με ένδειξη «Φωτογραφία προορισμού»), δίπλα σε δύο άδεια κάδρα. CTAs: `btn btn--light` / `btn btn--ghost-light`.
+- Δεδομένα: `AlongData.completed()` (κοινός resolver). Φοινικούντα: `storyImageSource: "demo"`, οπότε εδώ φαίνεται η αυθεντική αεροφωτογραφία (Nikos Tsiak). Οι AI εικόνες δεν μπαίνουν πουθενά στη σελίδα. Demo εικόνες (`shared/media/stories/`) μόνο ως επισημασμένο fallback και στο `?preview=many`.
+- Nav: «Ιστορίες» → /stories/ σε header, mobile menu και footer όλων των σελίδων. Αρχική: «Όλες οι ιστορίες» → /stories/.
+- Checks: 1440/768/390, φίλτρα και συνδυασμοί, `?preview=0|1|2|3|many` (0, 1, 2, 3, 14 εμπειρίες, Load More, έτη), reduced motion, χωρίς JS, ένα video τη φορά στο Moments, κανένα console error ή οριζόντιο overflow.
+- Pending: αυθεντικό υλικό Φοινικούντας, αγγλική έκδοση, WordPress.
+

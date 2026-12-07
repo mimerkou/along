@@ -107,7 +107,9 @@ window.ALONG_EXPERIENCES = [
     storyCategory: "Ταξιδιωτικό ημερολόγιο",
     storyTitle: "Εκεί που η φύση ορίζει τον ρυθμό.",
     storyExcerpt: "Ένα ταξίδι ανάμεσα σε βουνά, λίμνες και νέους ορίζοντες.",
-    storyImage: "slovenia/bled-lake-church"
+    storyImage: "slovenia/bled-lake-church",
+    /* optional (Stage 09): editorial pick for «The Moments In Between» on /stories/; empty = automatic from the gallery */
+    storyMoments: ["slovenia/g-through-glasses", "slovenia/g-handstand", "slovenia/v-group-walk"]
   },
   {
     id: "maroko", type: "trip", status: "publish", page: true,
@@ -167,7 +169,8 @@ window.ALONG_EXPERIENCES = [
     storyCategory: "Φωτογραφικό ημερολόγιο",
     storyTitle: "Ένας κόσμος γεμάτος χρώματα.",
     storyExcerpt: "",
-    storyImage: "morocco/souk-lanterns"
+    storyImage: "morocco/souk-lanterns",
+    storyMoments: ["morocco/v-dinner", "morocco/g-beach-selfie", "morocco/g-helmet-sunset"]
   },
   {
     /* ---- Event entry (Stage 07.1). Same lifecycle, publication and availability rules as the trips.
@@ -250,6 +253,9 @@ window.ALONG_EXPERIENCES = [
     storyCategory: "Άνθρωποι & στιγμές",
     storyTitle: "Η χαρά του να είμαστε μαζί.",
     storyExcerpt: "",
-    storyImage: "surf-run"
+    storyImage: "surf-run",
+    /* surf-run is a demo image, not of this event: /stories/ (Stage 09) prefers the authentic, credited «image» instead.
+       Drop this line when an authentic storyImage arrives. The homepage keeps its approved choice. */
+    storyImageSource: "demo"
   }
 ];
