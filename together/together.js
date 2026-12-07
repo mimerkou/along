@@ -225,8 +225,9 @@
     if (!RM) {
       A.onScene(disc, function (p) {
         if (!mqD.matches) return;
-        var q = Math.min(1, Math.max(0, (p - 0.04) / 0.9));
-        scrollI = Math.min(items.length - 1, Math.floor(q * items.length));
+        var q = Math.min(1, Math.max(0, (p - 0.03) / 0.94)), nextI = Math.min(items.length - 1, Math.floor(q * items.length));
+        if (nextI !== scrollI) hovering = false;   // scrolling always wins over a resting pointer
+        scrollI = nextI;
         if (rail) rail.style.setProperty("--rp", q.toFixed(4));
         sync();
       });
@@ -300,36 +301,19 @@
     else new IntersectionObserver(function (es, io) { if (es[0].isIntersecting) { gk.classList.add("is-in"); io.disconnect(); } }, { threshold: 0.25 }).observe($("[data-gk-portrait]", gk));
   }
 
-  /* ================= 05 · Room for you · the moments close into a circle and leave one place open ================= */
-  var gr = $("[data-gr]"), circ = $("[data-gr-circle]");
-  if (gr && circ) {
-    var stage = $(".gr__stage", circ), seats = $$("[data-gr-m]", circ), centreEl = $("[data-gr-centre]", circ), mqC = window.matchMedia("(min-width: 900px)");
-    var TILT = [-3, 2.5, -2, 3, -2.5, 1.5];
-    var ring = function (p, isStatic) {
-      if (!mqC.matches || isStatic) {
-        seats.forEach(function (el) { ["--x", "--y", "--r", "--o"].forEach(function (k) { el.style.removeProperty(k); }); });
-        return;
-      }
-      var W = stage.clientWidth, H = stage.clientHeight, rx = Math.min(W * 0.34, 560), ry = (H - 72) * 0.3;
-      var k = A.easeOut(A.range(p, 0.02, 0.5));              // gathering
-      var spin = (1 - k) * -38 + A.range(p, 0.5, 1) * 14;    // they spiral in, then the circle keeps turning slowly
-      seats.forEach(function (el, i) {
-        var a = (parseFloat(el.dataset.grM) + spin) * Math.PI / 180, far = 1 + (1 - k) * (0.9 + (i % 3) * 0.25);
-        var x = Math.cos(a) * rx * far, y = Math.sin(a) * ry * far, slot = el.classList.contains("gr__slot");
-        el.style.setProperty("--x", f1(x) + "px");
-        el.style.setProperty("--y", f1(y) + "px");
-        el.style.setProperty("--r", f1(TILT[i] + (1 - k) * (i % 2 ? 16 : -16)) + "deg");
-        if (!slot) el.style.setProperty("--o", (0.35 + 0.65 * A.range(p, 0, 0.18)).toFixed(3));
-      });
-      stage.style.setProperty("--rx", f1(rx) + "px"); stage.style.setProperty("--ry", f1(ry) + "px");
-      stage.style.setProperty("--ok", A.range(p, 0.3, 0.5).toFixed(3));
-      stage.style.setProperty("--so", A.range(p, 0.42, 0.56).toFixed(3));
-      stage.style.setProperty("--ds", A.easeOut(A.range(p, 0.56, 0.66)).toFixed(3));
-      centreEl.style.setProperty("--t", A.easeOut(A.range(p, 0.5, 0.64)).toFixed(3));
-      centreEl.style.setProperty("--n", A.easeOut(A.range(p, 0.64, 0.78)).toFixed(3));
-    };
-    A.onScene(circ, function (p, el, isStatic) { ring(p, isStatic); });
-    mqC.addEventListener && mqC.addEventListener("change", function () { A.refresh(); if (!mqC.matches) ring(0, true); });
+  /* ================= 05 · Room for you · «σένα» is made of people: the letters dissolve into the moments ================= */
+  var gw = $("[data-gr-word]");
+  if (gw) {
+    var gstage = $(".gr__stage", gw);
+    A.onScene(gw, function (p, el, isStatic) {
+      if (isStatic) return;
+      var a = A.easeOut(A.range(p, 0.08, 0.46));
+      gstage.style.setProperty("--ks", (1 + a * 1.5).toFixed(3));
+      gstage.style.setProperty("--ko", (1 - A.range(p, 0.18, 0.38)).toFixed(3));
+      gstage.style.setProperty("--a", a.toFixed(3));
+      gstage.style.setProperty("--t", A.easeOut(A.range(p, 0.46, 0.62)).toFixed(3));
+      gstage.style.setProperty("--n", A.easeOut(A.range(p, 0.6, 0.74)).toFixed(3));
+    });
   }
 
   /* ================= 06 · Final invitation · one open invitation, the photo drifts as you pass ================= */

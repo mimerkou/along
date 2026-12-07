@@ -159,7 +159,7 @@
 .gm__bars i::after { content: ""; position: absolute; inset: 0; background: var(--parchment); transform: scaleX(var(--f, 0)); transform-origin: left; }
 
 @media (min-width: 900px) {
-  .js:not(.rm) .gm__disc { height: 420svh; padding: 0 var(--gutter); }
+  .js:not(.rm) .gm__disc { height: 270svh; padding: 0 var(--gutter); }
   .js:not(.rm) .gm__dstage { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto; column-gap: var(--s-3); align-content: center; padding-top: var(--header-h); }
   .js:not(.rm) .gm__dgrid { display: contents; }
   .js:not(.rm) .gm__dhead { grid-column: 1 / span 7; grid-row: 1; grid-template-columns: repeat(7, minmax(0, 1fr)); }
@@ -238,40 +238,28 @@
 .gr__note { font-size: var(--fs-lead); line-height: 1.55; color: var(--cocoa-72); max-width: 26rem; }
 .gr__note--lead { font-weight: 600; color: var(--cocoa); font-size: clamp(1.15rem, 1rem + .45vw, 1.4rem); line-height: 1.35; letter-spacing: -.01em; }
 
-/* the circle (base = small screens, reduced motion, no JS): a quiet grid of moments, the open place last */
-.gr__circle { margin-top: clamp(2.5rem, 2rem + 3vw, 5rem); padding-bottom: var(--s-6); }
-.gr__stage { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.gr__m { position: relative; margin: 0; overflow: hidden; aspect-ratio: 4 / 5; background: var(--cocoa-08); }
-.gr__m img, .gr__m video { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
-.gr__m figcaption { position: absolute; left: .9rem; bottom: .8rem; color: var(--parchment); text-shadow: 0 1px 10px rgb(0 0 0 / .45); }
-@media (hover: hover) { .gr__m:hover img, .gr__m:hover video { transform: scale(1.05); } }
-.gr__slot { position: relative; aspect-ratio: 4 / 5; }
-.gr__orbit { display: none; }
-.gr__slotring { position: absolute; inset: 0; border: 2px dashed rgb(181 106 77 / .7); }
-.gr__slotdot { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px; border-radius: 50%; background: var(--sienna); box-shadow: 0 0 0 0 rgb(181 106 77 / .35); }
-.js:not(.rm) .gr__slotdot { animation: gr-breathe 2.6s var(--ease-out) infinite; }
-@keyframes gr-breathe { 0% { box-shadow: 0 0 0 0 rgb(181 106 77 / .4); } 100% { box-shadow: 0 0 0 22px rgb(181 106 77 / 0); } }
-.gr__centre { grid-column: 1 / -1; padding-top: 2rem; }
-.gr__seatword { max-width: 9em; text-wrap: balance; font-weight: 800; font-size: clamp(2.1rem, 1rem + 3vw, 4.4rem); letter-spacing: -.045em; line-height: .95; text-transform: lowercase; }
-.gr__note--end { margin-top: 1.2rem; }
+/* «σένα»: the word is made of people. Each letter is a window onto one moment; on scroll the letters dissolve and the four moments open. */
+.gr__word { position: relative; margin-top: clamp(1.5rem, 1rem + 2vw, 3rem); }
+.gr__stage { display: flex; flex-direction: column; justify-content: center; gap: clamp(1.6rem, 1rem + 2vw, 3rem); padding-block: var(--s-4) var(--s-6); }
+.gr__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.4rem, .2rem + .6vw, 1rem); height: min(60svh, 40vw); }
+.gr__p { position: relative; margin: 0; overflow: hidden; container-type: size; background: var(--cocoa-08); transform: translate3d(0, calc(var(--a, 1) * var(--sy, 0px)), 0); }
+.gr__p:nth-child(1) { --sy: -1.6rem; } .gr__p:nth-child(2) { --sy: 1.8rem; } .gr__p:nth-child(3) { --sy: -.6rem; } .gr__p:nth-child(4) { --sy: 2.4rem; }
+.gr__p img, .gr__p video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.18 - var(--a, 1) * .18)); }
+.gr__p figcaption { position: absolute; left: .8rem; bottom: .7rem; color: var(--parchment); text-shadow: 0 1px 10px rgb(0 0 0 / .45); opacity: var(--a, 1); }
+.gr__k { display: none; }
+.gr__end { margin-top: 1.6rem; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-3); align-items: end; }
+.gr__seatword { grid-column: 1 / span 7; font-weight: 800; font-size: clamp(2.2rem, 1rem + 3.4vw, 5rem); letter-spacing: -.045em; line-height: .95; text-transform: lowercase; text-wrap: balance; }
+.gr__note--end { grid-column: 9 / -1; }
 
-/* desktop: the moments arrive from wide around the page and close into a circle, one place stays open for you */
-@media (min-width: 900px) {
-  .gr__stage { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); }
-  .js:not(.rm) .gr__circle { height: 300svh; padding-bottom: 0; margin-top: clamp(1rem, 2vw, 3rem); }
-  .js:not(.rm) .gr__stage { position: sticky; top: 0; height: 100svh; display: block; overflow: hidden;
-    --cw: min(13.5vw, calc((100svh - var(--header-h)) * .25)); }
-  .js:not(.rm) .gr__m, .js:not(.rm) .gr__slot { position: absolute; left: 50%; top: calc(50% + var(--header-h) / 2); width: var(--cw); margin: calc(var(--cw) * -.625) 0 0 calc(var(--cw) * -.5);
-    transform: translate3d(var(--x, 0px), var(--y, 0px), 0) rotate(var(--r, 0deg)); opacity: var(--o, 1); will-change: transform; }
-  .js:not(.rm) .gr__orbit { display: block; position: absolute; left: 50%; top: calc(50% + var(--header-h) / 2); width: calc(var(--rx, 400px) * 2); height: calc(var(--ry, 260px) * 2); border: 1.5px dashed rgb(181 106 77 / .45); border-radius: 50%;
-    transform: translate(-50%, -50%) scale(calc(.6 + var(--ok, 0) * .4)); opacity: var(--ok, 0); }
-  .js:not(.rm) .gr__m { box-shadow: 0 24px 50px -28px rgb(58 48 44 / .55); }
-  .js:not(.rm) .gr__slot { opacity: var(--so, 0); }
-  .js:not(.rm) .gr__slotdot { transform: scale(var(--ds, 0)); }
-  .js:not(.rm) .gr__centre { position: absolute; left: 50%; top: calc(50% + var(--header-h) / 2); width: min(34rem, 38vw); padding: 0; text-align: center; transform: translate(-50%, -50%); }
-  .js:not(.rm) .gr__seatword { margin-inline: auto; font-size: clamp(2.2rem, 1rem + 2.6vw, 4rem); opacity: var(--t, 0); transform: translateY(calc((1 - var(--t, 0)) * 26px)); }
-  .js:not(.rm) .gr__note--end { margin: 1.4rem auto 0; max-width: 24rem; font-size: 1rem; opacity: var(--n, 0); transform: translateY(calc((1 - var(--n, 0)) * 16px)); }
-}
+.js:not(.rm) .gr__word { height: 320svh; }
+.js:not(.rm) .gr__stage { position: sticky; top: 0; height: 100svh; padding: var(--header-h) 0 0; }
+.js:not(.rm) .gr__p { background: transparent; }
+.js:not(.rm) .gr__p img, .js:not(.rm) .gr__p video { clip-path: inset(calc((1 - var(--a, 0)) * 4px)); }
+.js:not(.rm) .gr__k { display: block; position: absolute; left: -4px; top: -4px; width: calc(100cqw + 8px); height: calc(100cqh + 8px); max-width: none; max-height: none; pointer-events: none; }
+.gr__k text { font-family: var(--font); font-weight: 800; font-size: min(124cqw, 92cqh); letter-spacing: -.04em; transform-box: fill-box; transform-origin: center; transform: scale(var(--ks, 1)); }
+.gr__kfill { fill: var(--parchment); opacity: var(--ko, 1); }
+.js:not(.rm) .gr__seatword { opacity: var(--t, 0); transform: translateY(calc((1 - var(--t, 0)) * 28px)); }
+.js:not(.rm) .gr__note--end { opacity: var(--n, 0); transform: translateY(calc((1 - var(--n, 0)) * 16px)); }
 
 /* ================= 06 · Final invitation · The Path Continues ================= */
 .gi { position: relative; overflow: hidden; padding: clamp(6rem, 4rem + 6vw, 10rem) var(--gutter);
@@ -338,6 +326,10 @@
   .gr__top { grid-template-columns: 1fr; }
   .gr__head, .gr__notes { grid-column: 1; }
   .gr__notes { margin-top: 2rem; max-width: 34rem; }
+  .gr__row { height: min(52svh, 62vw); }
+  .gr__end { grid-template-columns: 1fr; row-gap: 1rem; }
+  .gr__seatword, .gr__note--end { grid-column: 1; }
+  .gr__p:nth-child(n) { --sy: 0px; }
   .gi__text, .gi__photo { grid-column: 1 / -1; }
   .gi__photo { grid-row: 1; width: min(62%, 20rem); justify-self: end; margin-bottom: 2rem; }
   .gm__spread { grid-template-columns: 1fr; }
