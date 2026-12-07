@@ -15,7 +15,7 @@
   var actions = '<div class="lx-actions"><a class="btn btn--light" href="#next"><span>Το επόμενο ταξίδι</span><span class="btn__dot" aria-hidden="true"></span></a>' +
     '<a class="tline" href="#reels">Πώς ταξιδεύουμε<svg class="tline__arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a></div>';
   var film = '<div class="lx-film"><video id="b-film" data-autoplay autoplay muted loop playsinline preload="metadata" poster="' + M + 'film-poster.webp" aria-label="Placeholder film: στιγμές ταξιδιού, θάλασσα, βουνό, παρέα"><source src="' + M + 'film-1280.mp4" type="video/mp4"></video></div>';
-  var cues = { h3: "Κύλισε για να ανοίξει ο ορίζοντας", h4: "Κύλισε για να περάσεις απέναντι", h5: "Κύλισε για να ανοίξει η τελεία", h6: "Κύλισε για να βουτήξεις στην τελεία", h7: "Κύλισε για να βουτήξεις στην τελεία" };
+  var cues = { h3: "Κύλισε για να ανοίξει ο ορίζοντας", h4: "Κύλισε για να περάσεις απέναντι", h5: "Κύλισε για να ανοίξει η τελεία", h6: "Κύλισε για να βουτήξεις στην τελεία", h7: "Κύλισε για περισσότερα" };
   var hud = '<div class="lx-hud" data-hero-hud><span class="b-hero__cue lx-cue meta" aria-hidden="true"><span class="b-cue-d">' + cues[v] + '</span><span class="b-cue-m">Κύλισε για περισσότερα</span></span>' +
     '<span class="lx-phnote meta">Placeholder film</span>' +
     '<button class="film-toggle" type="button" data-video-toggle="b-film" aria-pressed="false">' +
@@ -34,7 +34,7 @@
     /* Βουτιά / Refined: H0's asymmetric rhythm; each line sits in its own mask for the directional exit.
        The Dot stays outside the moving words: it is the fixed point the camera dives through. */
     title = '<div class="lx-zoom"><h1 class="lx-title" id="b-hero-title"><span class="lx-l1"><span class="lx-in">περισσότερες</span></span> <span class="lx-l2"><span class="lx-in">εμπειρίες</span></span> <span class="lx-l3"><span class="lx-in"><span class="lx-w3">μαζί</span></span>' + dot + "</span></h1></div>";
-    extra = '<div class="lx-duo lx-photo" aria-hidden="true"><img src="' + M + 'coast-1600.webp" srcset="' + M + "coast-800.webp 800w, " + M + 'coast-1600.webp 1600w" sizes="100vw" alt="" fetchpriority="high" decoding="async"></div>';
+    extra = '<div class="lx-duo lx-photo" aria-hidden="true"><img src="' + M + 'teide-1600.webp" srcset="' + M + "teide-800.webp 800w, " + M + 'teide-1600.webp 1600w" sizes="100vw" alt="" fetchpriority="high" decoding="async"></div>';
   } else {
     title = '<h1 class="lx-title" id="b-hero-title"><span class="lx-l1">περισσότερες</span> <span class="lx-l2">εμπειρίες</span> <span class="lx-l3"><span class="lx-w3">μαζί</span>' + dot + "</span></h1>";
   }
