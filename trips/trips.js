@@ -211,6 +211,7 @@
     var yr = UP.length ? UP[0].start.slice(0, 4) : years[0];
     var inYear = function (x) { return !yr || x.start.slice(0, 4) === yr; };
     var ctxOf = function (pl) { return { trips: pl.trips.filter(inYear) }; };
+    var everyPt = function () { return order.map(function (k) { return places[k].p; }); };
     var allPts = function () { return order.filter(function (k) { return places[k].trips.some(inYear); }).map(function (k) { return places[k].p; }); };
     var draw = function () {
       var tx = size.w / 2 - cam.cx * cam.z, ty = size.h / 2 - cam.cy * cam.z;
@@ -258,14 +259,16 @@
       if (yList) yList.innerHTML = group("Επερχόμενα", UP.filter(inYear)) + group("Ολοκληρωμένα", DONE.filter(inYear));
       dests = [].slice.call(list.querySelectorAll(".tw-dest"));
       pins.forEach(function (b) {
-        var t = places[b.dataset.place].trips.filter(inYear), up = t.some(function (x) { return kindOf(x) === "up"; });
-        b.hidden = !t.length;
+        var all = places[b.dataset.place].trips, t = all.filter(inYear), dim = !t.length;
+        if (dim) t = all;
+        var up = t.some(function (x) { return kindOf(x) === "up"; });
+        b.classList.toggle("is-dim", dim);
         b.classList.toggle("tw-pin--up", up); b.classList.toggle("tw-pin--done", !up);
-        b.querySelector(".tw-pin__n").textContent = t.length > 1 ? t.length : "";
+        b.querySelector(".tw-pin__n").textContent = !dim && t.length > 1 ? t.length : "";
         b.setAttribute("aria-label", places[b.dataset.place].name + ": " + t.map(function (x) { return x.title + " (" + D.stateLabel(x) + ", " + D.month(x) + ")"; }).join(" · "));
       });
       var anyLink = false;
-      Object.keys(links).forEach(function (s) { var x = trips.filter(function (t) { return t.slug === s; })[0], on = !!(x && inYear(x)); anyLink = anyLink || on; links[s].style.display = on ? "" : "none"; });
+      Object.keys(links).forEach(function (s) { var x = trips.filter(function (t) { return t.slug === s; })[0], on = !!(x && inYear(x)); anyLink = anyLink || on; links[s].classList.toggle("is-dim", !on); });
       var lgp = mapRoot.querySelector("[data-legend-path]"); if (lgp) lgp.hidden = !anyLink;
     };
 
@@ -323,11 +326,19 @@
       }
     };
     pins.forEach(function (b) {
-      b.addEventListener("click", function () { lastTrigger = b; var c = ctxOf(places[b.dataset.place]); if (c.trips[0]) select(c.trips[0], { place: c }); });
+      b.addEventListener("click", function () {
+        lastTrigger = b; var pl = places[b.dataset.place], c = ctxOf(pl);
+        /* a faint dot from another year: switch to that year first */
+        if (!c.trips.length) { var last = pl.trips.slice().sort(function (a, z) { return a.start < z.start ? 1 : -1; })[0]; yr = last.start.slice(0, 4); renderYear(); c = ctxOf(pl); }
+        if (c.trips[0]) select(c.trips[0], { place: c });
+      });
     });
     list.addEventListener("click", function (e) {
       var y = e.target.closest("[data-yr]");
-      if (y) { if (y.dataset.yr === yr) return; yr = y.dataset.yr; closeCard(false); renderYear(); flyTo(fitTo(allPts(), 90), 1100); return; }
+      if (y) { if (y.dataset.yr === yr) return; yr = y.dataset.yr; closeCard(false); renderYear();
+        /* move only if some of the year's dots are outside the view */
+        if (pins.some(function (b) { return !b.classList.contains("is-dim") && b.classList.contains("is-off"); })) flyTo(fitTo(allPts(), 90), 1100);
+        return; }
       var b = e.target.closest(".tw-dest"); if (!b) return;
       lastTrigger = b; var x = trips.filter(function (t) { return t.slug === b.dataset.slug; })[0]; if (x) select(x);
     });
@@ -337,7 +348,7 @@
         if (m === "in") flyTo({ cx: cam.cx, cy: cam.cy, z: cam.z * 1.8 }, 600);
         else if (m === "out") flyTo({ cx: cam.cx, cy: cam.cy, z: cam.z / 1.8 }, 600);
         else if (m === "world") flyTo({ cx: 500, cy: 225, z: zWorld() }, 1100);
-        else flyTo(fitTo(allPts(), 90), 1100);
+        else flyTo(fitTo(everyPt(), 90), 1100);
       });
     });
     /* drag to pan (vertical page scroll stays native on touch: touch-action: pan-y) */
@@ -357,11 +368,11 @@
     map.addEventListener("pointerup", end); map.addEventListener("pointercancel", end);
 
     var boot = function () {
-      renderYear(); measure(); cam = fitTo(allPts(), 90); draw();
+      renderYear(); measure(); cam = fitTo(everyPt(), 90); draw();
     };
     boot();
     var rt = 0;
-    window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { var c = { cx: cam.cx, cy: cam.cy }; measure(); cam = fitTo(allPts(), 90); if (cur) cam.cx = cam.cx; draw(); }, 150); });
+    window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { var c = { cx: cam.cx, cy: cam.cy }; measure(); cam = fitTo(everyPt(), 90); draw(); }, 150); });
     onceIn([mapRoot], 0.15);
     if (!trips.length) mapRoot.classList.add("is-empty");
   };
