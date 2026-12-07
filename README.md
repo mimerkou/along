@@ -2,7 +2,7 @@
 
 Static visual prototypes for the along. — travel & beyond rebrand.
 
-- `/b/` Prototype B · Beyond the Ordinary (Olive Grove edition) — the locked creative direction. `/` redirects here.
+- `/` Prototype B · Beyond the Ordinary (Olive Grove edition) — the locked creative direction, served from the site root (`index.html`, `b.css`, `b.js`). Old `/b/` URLs redirect to `/`.
 - `/shared/` brand assets (official logo kit), Manrope, placeholder media, base CSS and the scroll engine
 
 No build step. Run locally with `python3 -m http.server` in this folder and open `http://localhost:8000/`.

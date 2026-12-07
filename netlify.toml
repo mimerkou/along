@@ -2,9 +2,15 @@
   publish = "."
 
 [[redirects]]
-  from = "/"
-  to = "/b/"
-  status = 302
+  from = "/b/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/b"
+  to = "/"
+  status = 301
   force = true
 
 [[headers]]

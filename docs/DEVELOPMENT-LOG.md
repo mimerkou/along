@@ -30,4 +30,5 @@
 - **Trips:** Φοινικούντα → `data-kind="event"` («Μεσσηνία · Δράση»), filters verified. Gap trips → come along reduced locally (trips bottom padding, close min-height/padding); close's sign bar removed since the footer now carries the brand.
 - **Footer:** Parchment editorial footer (primary logo, «More experiences together.», Instagram/FAQ/terms/privacy/email/phone as disabled placeholders until confirmed, real anchors for Ανακάλυψε, dynamic ©year, credit «Branding & Digital Experience by Michalis Merkouris» → michalismerkouris.com with underline-draw hover). Separate tablet and mobile compositions.
 - **Selection:** `::selection` Sienna #B56A4D / #17120F, B only.
+- **Root:** B now lives at the site root (index.html, b.css, b.js; asset paths updated); `/b/` removed with a 301 to `/`.
 - **Checks:** 1440/768/390 scripted: toggle hidden at start, visible + «Παύση» at film, «Αναπαραγωγή» after pause, hidden again on reverse; CTA lands at reels top with focus; facts equal height; Δράσεις = δράσεις στην ελλάδα + φοινικούντα; no console errors.
