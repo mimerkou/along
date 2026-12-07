@@ -366,9 +366,16 @@
     /* spread the stops over the sheet: evenly spaced cells, rest filled with the other moments */
     var cells = new Array(sheetN), stopCell = [];
     stops.forEach(function (m, i) {
-      var c = Math.round((i + .5) * sheetN / stops.length - .5);
-      var cols = desk ? 8 : 4; /* zig-zag a little so the loupe does not run in a straight line */
-      c = Math.min(sheetN - 1, Math.max(0, c + (i % 2 ? Math.floor(cols / 3) : -Math.floor(cols / 4))));
+      var c, n = stops.length, rows = Math.ceil(sheetN / colsN);
+      if (desk && rows >= 2 && n > 1) {
+        /* desktop: the loupe crosses the sheet left → right in a slow wave (top, bottom, middle …) */
+        var col = Math.round(i * (colsN - 1) / (n - 1));
+        var row = i % 2 ? rows - 1 : (i % 4 === 0 ? 0 : Math.floor((rows - 1) / 2));
+        c = Math.min(sheetN - 1, row * colsN + col);
+      } else {
+        c = Math.round((i + .5) * sheetN / n - .5); /* mobile: down the sheet, zig-zagging */
+        c = Math.min(sheetN - 1, Math.max(0, c + (i % 2 ? Math.floor(colsN / 3) : -Math.floor(colsN / 4))));
+      }
       while (cells[c]) c = (c + 1) % sheetN;
       cells[c] = m; stopCell.push(c);
     });
