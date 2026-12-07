@@ -1069,7 +1069,7 @@ a:hover .te-media img, a:focus-visible .te-media img { transform: scale(1.045); 
 .fq::before { content: ""; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); height: 1px; background: var(--cocoa-14); }
 .fq-head { grid-column: 1 / span 5; grid-row: 1; align-self: start; }
 .fq-head .b-eyebrow { margin-bottom: 1.4rem; }
-.fq-title { font-weight: 800; letter-spacing: -.045em; line-height: .92; text-transform: lowercase; font-size: clamp(2.5rem, 1rem + 3.7vw, 4.85rem); max-width: 9ch; }
+.fq-title { font-weight: 800; letter-spacing: -.045em; line-height: .92; text-transform: lowercase; font-size: clamp(2.5rem, 1rem + 3.7vw, 4.85rem); max-width: 12ch; }
 .fq-copy { margin-top: var(--s-3); max-width: 34ch; font-size: var(--fs-lead); line-height: 1.55; color: var(--cocoa-72); }
 .fq-foot { grid-column: 1 / span 5; grid-row: 2; align-self: start; margin-top: var(--s-4); }
 .fq-note:empty { display: none; }
