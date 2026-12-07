@@ -243,12 +243,12 @@
           (noPt ? " · χωρίς σημείο στον χάρτη" : "") + "</span></button></li>";
       }).join("") + "</ul>";
     };
-    list.innerHTML = trips.length ? '<div class="tw-list__in">' + group("Επερχόμενα", UP) + group("Ολοκληρωμένα", DONE) + "</div>" : "";
+    list.innerHTML = trips.length ? '<p class="tw-list__lead meta">Όλοι οι προορισμοί</p><div class="tw-list__in">' + group("Επερχόμενα", UP) + group("Ολοκληρωμένα", DONE) + "</div>" : "";
     var dests = [].slice.call(list.querySelectorAll(".tw-dest"));
 
     /* preview card: the photo opens from the horizon line, like the hero */
     var cur = null, placeCtx = null;
-    card.innerHTML = '<div class="tw-card__media ph"><div class="tw-card__layer"><img alt="" decoding="async"></div><div class="tw-card__layer"><img alt="" decoding="async"></div></div><div class="tw-card__body" data-card-body></div>';
+    card.innerHTML = '<button type="button" class="tw-card__x" data-card-x aria-label="Κλείσιμο προεπισκόπησης"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="tw-card__media ph"><div class="tw-card__layer"><img alt="" decoding="async"></div><div class="tw-card__layer"><img alt="" decoding="async"></div></div><div class="tw-card__body" data-card-body></div>';
     var layers = card.querySelectorAll(".tw-card__layer"), li = 0, body = card.querySelector("[data-card-body]");
     var showCard = function (x) {
       var L = layers[li = 1 - li], O = layers[1 - li], im = L.querySelector("img");
@@ -263,7 +263,19 @@
         '<div class="tw-card__foot"><a class="tline" ' + fut(x, "world") + ">Δες το ταξίδι" + ARROW + "</a>" +
         (at ? '<span class="tw-card__nav"><button type="button" data-step="-1" aria-label="Προηγούμενο ταξίδι σε αυτό το σημείο">‹</button><span class="meta">' + (idx + 1) + " / " + at.trips.length + '</span><button type="button" data-step="1" aria-label="Επόμενο ταξίδι σε αυτό το σημείο">›</button></span>' : "") + "</div>";
     };
+    var closeCard = function (focusBack) {
+      if (card.hidden) return;
+      card.classList.remove("is-open"); cur = null; placeCtx = null;
+      pins.forEach(function (b) { b.classList.remove("is-sel", "lab-up", "lab-dn"); b.setAttribute("aria-pressed", "false"); });
+      dests.forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+      Object.keys(links).forEach(function (s) { links[s].classList.remove("is-sel"); });
+      setTimeout(function () { if (!card.classList.contains("is-open")) card.hidden = true; }, RM ? 0 : 380);
+      if (focusBack && lastTrigger) lastTrigger.focus();
+    };
+    var lastTrigger = null;
+    mapRoot.addEventListener("keydown", function (e) { if (e.key === "Escape") closeCard(true); });
     card.addEventListener("click", function (e) {
+      if (e.target.closest("[data-card-x]")) { closeCard(true); return; }
       var b = e.target.closest("[data-step]"); if (!b || !placeCtx) return;
       var t = placeCtx.trips, i = (t.indexOf(cur) + +b.dataset.step + t.length) % t.length;
       select(t[i], { keepPlace: true, pan: false });
@@ -272,7 +284,7 @@
     var select = function (x, o) {
       o = o || {};
       if (!o.keepPlace) placeCtx = o.place || null;
-      cur = x; showCard(x);
+      cur = x; card.hidden = false; showCard(x); requestAnimationFrame(function () { card.classList.add("is-open"); });
       var pts = pointsOf(x);
       var top = pts.slice().sort(function (a, b) { return a.p[1] - b.p[1]; })[0];
       pins.forEach(function (b) {
@@ -288,10 +300,10 @@
       }
     };
     pins.forEach(function (b) {
-      b.addEventListener("click", function () { var pl = places[b.dataset.place]; select(pl.trips[0], { place: pl }); });
+      b.addEventListener("click", function () { lastTrigger = b; var pl = places[b.dataset.place]; select(pl.trips[0], { place: pl }); });
     });
     dests.forEach(function (b) {
-      b.addEventListener("click", function () { var x = trips.filter(function (t) { return t.slug === b.dataset.slug; })[0]; if (x) select(x); });
+      b.addEventListener("click", function () { lastTrigger = b; var x = trips.filter(function (t) { return t.slug === b.dataset.slug; })[0]; if (x) select(x); });
     });
     mapRoot.querySelectorAll("[data-zoom]").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -320,7 +332,6 @@
 
     var boot = function () {
       measure(); cam = fitTo(allPts(), 90); draw();
-      var first = UP[0] || DONE[0]; if (first) select(first, { pan: false });
     };
     boot();
     var rt = 0;
