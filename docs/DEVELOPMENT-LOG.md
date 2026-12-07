@@ -512,3 +512,9 @@
 - What We Believe In 02: το pin μίκρυνε (420→270svh) και οι γραμμές μοιράζονται σχεδόν όλη τη διαδρομή. Όταν ο δείκτης ακουμπά τη λίστα, το scroll κερδίζει πάντα, οπότε η εικόνα δεν «κολλάει» πια σε μια γραμμή.
 - Fix: το base `svg { max-width: 100% }` έκοβε το mask και άφηνε λεπτές γραμμές video στις άκρες. Λύθηκε με `max-width: none`.
 - Checks: 1440/768/390 στη νέα σκηνή και στο 02, reduced motion, κανένα console error ή overflow.
+
+## Stage 08.4 — Footer tagline
+
+- Το «travel & beyond» κάτω από το logo στο footer ήταν μέρος του SVG. Στα 168px (και 120px στο κινητό) γινόταν πολύ λεπτό και σχεδόν δεν φαινόταν. Τώρα το footer χρησιμοποιεί `shared/brand/along-wordmark-olive-trace.svg`, δηλαδή το ίδιο trace κομμένο πάνω από το tagline. Το tagline είναι πλέον πραγματικό κείμενο σε Olive, Manrope 600, με αραιό letter-spacing και κεντραρισμένο κάτω από το σήμα.
+- Ισχύει και στις 6 σελίδες (αρχική, trips, trip, events, event, together). Το αρχικό SVG του logo δεν άλλαξε.
+- Checks: 1440 και 390, χωρίς overflow ή errors.
