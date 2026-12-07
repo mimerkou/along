@@ -411,9 +411,12 @@
       });
       var years = DONE.map(function (x) { return D.endOf(x).slice(0, 4); }).filter(function (v, i, a) { return a.indexOf(v) === i; });
       var yBox = sec.querySelector("[data-years]");
-      if (years.length > 1 && yBox) {
+      /* an editorial year index, only once the archive spans three years or more */
+      if (years.length > 2 && yBox) {
         yBox.hidden = false;
-        yBox.innerHTML = ["all"].concat(years).map(function (y) { return '<button type="button" class="tc-year" data-y="' + y + '" aria-pressed="' + (y === "all") + '">' + (y === "all" ? "Όλα" : y) + "</button>"; }).join("");
+        var cnt = function (y) { return DONE.filter(function (x) { return y === "all" || D.endOf(x).slice(0, 4) === y; }).length; };
+        yBox.innerHTML = '<span class="tc-years__k meta">Αρχείο</span>' + ["all"].concat(years).map(function (y) {
+          return '<button type="button" class="tc-year" data-y="' + y + '" aria-pressed="' + (y === "all") + '">' + (y === "all" ? "Όλα" : y) + '<sup class="tc-year__n">' + cnt(y) + "</sup></button>"; }).join("");
         yBox.addEventListener("click", function (e) {
           var b = e.target.closest("[data-y]"); if (!b) return;
           year = b.dataset.y; shownD = PAGE_D;
