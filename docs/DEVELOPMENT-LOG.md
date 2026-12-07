@@ -32,4 +32,5 @@
 - **Selection:** `::selection` Sienna #B56A4D / #17120F, B only.
 - **Root:** B now lives at the site root (index.html, b.css, b.js; asset paths updated); `/b/` removed with a 301 to `/`.
 - **Follow-up:** come along keeps only «Δήλωσε ενδιαφέρον» (future target `/epikoinonia/`, prototype note on click); footer Instagram → instagram.com/soma.retreatlab, phone +30 697 462 2417 (tel link), «Επικοινώνησε μαζί μας.», copyright «© year along. / travel & beyond». Email still pending.
+- **Follow-up:** mobile hero scroll cue «Κύλισε για περισσότερα» (same animated line + fade-out on scroll as the desktop cue; hidden under reduced motion like before). Footer invite → «…ταξιδέψουμε παρέα;».
 - **Checks:** 1440/768/390 scripted: toggle hidden at start, visible + «Παύση» at film, «Αναπαραγωγή» after pause, hidden again on reverse; CTA lands at reels top with focus; facts equal height; Δράσεις = δράσεις στην ελλάδα + φοινικούντα; no console errors.
