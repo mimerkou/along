@@ -1130,3 +1130,11 @@ a:hover .te-media img, a:focus-visible .te-media img { transform: scale(1.045); 
   .fq-a { padding: 0 0 1.6rem 2.5rem; }
 }
 @media (min-width: 600px) and (max-width: 899px) { .fq-head { max-width: 36rem; } }
+
+/* Stage 04.3b — mobile/tablet: «ζήσε» sits on the top edge of its image, like «ανακάλυψε» and «μοιράσου» */
+@media (max-width: 899px) {
+  .b-reel--tall .b-reel__vword { position: relative; inset: auto; height: auto; writing-mode: horizontal-tb; transform: none; text-align: left;
+    font-size: 16.4vw; margin-bottom: -.42em; z-index: 2; color: var(--parchment); }
+  /* one size for all three words, so «ανακάλυψε» stays inside its card and never touches «ζήσε» */
+  .b-reel--wide .b-reel__word, .b-reel--pair .b-reel__word--end { font-size: 16.4vw; }
+}
