@@ -279,6 +279,7 @@
     var showCard = function (x) {
       var L = layers[li = 1 - li], O = layers[1 - li], im = L.querySelector("img");
       im.src = M + x.image + "-800.webp"; im.srcset = M + x.image + "-800.webp 800w, " + M + x.image + "-1600.webp 1600w"; im.sizes = "(min-width: 900px) 30vw, 100vw";
+      L.parentNode.classList.toggle("ph", x.image.indexOf("/") < 0); // curated media lives in subfolders; root-level files are the old placeholders
       L.classList.remove("is-on"); void L.offsetWidth; L.classList.add("is-on"); L.style.zIndex = 2; O.style.zIndex = 1;
       setTimeout(function () { if (L.classList.contains("is-on")) O.classList.remove("is-on"); }, RM ? 0 : 750);
       var pts = pointsOf(x), at = placeCtx && placeCtx.trips.length > 1 ? placeCtx : null, idx = at ? at.trips.indexOf(x) : -1;

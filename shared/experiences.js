@@ -30,28 +30,28 @@ window.ALONG_EXPERIENCES = [
     title: "Σλοβενία", place: "Σλοβενία",
     start: "2026-09-14", end: "2026-09-20",
     slug: "slovenia",
-    summary: "", image: "group-rest",
+    summary: "", image: "slovenia/bled-island",
     locations: [{ name: "Σλοβενία", lat: 46.12, lon: 14.82, precision: "country" }],
     availability: null, statusOverride: null,
     url: "/trips/slovenia/",
     storyCategory: "Ταξιδιωτικό ημερολόγιο",
     storyTitle: "Εκεί που η φύση ορίζει τον ρυθμό.",
     storyExcerpt: "Ένα ταξίδι ανάμεσα σε βουνά, λίμνες και νέους ορίζοντες.",
-    storyImage: "group-rest"
+    storyImage: "slovenia/meadow-path"
   },
   {
     id: "maroko", type: "trip", status: "publish", placeholder: true,
     title: "Μαρόκο", place: "Μαρόκο",
     start: "2026-04-10", end: "2026-04-16",
     slug: "morocco",
-    summary: "", image: "table-portrait",
+    summary: "", image: "morocco/riders-sunset",
     locations: [{ name: "Μαρόκο", lat: 31.79, lon: -7.09, precision: "country" }],
     availability: null, statusOverride: null,
     url: "/trips/morocco/",
     storyCategory: "Φωτογραφικό ημερολόγιο",
     storyTitle: "Ένας κόσμος γεμάτος χρώματα.",
     storyExcerpt: "",
-    storyImage: "table-portrait"
+    storyImage: "morocco/medina-alley"
   },
   {
     id: "foinikounta", type: "event", status: "publish", placeholder: true,
