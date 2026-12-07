@@ -15,7 +15,7 @@
 <link rel="preload" href="../shared/media/film-poster.webp" as="image" fetchpriority="high">
 <script>document.documentElement.className='js'+(matchMedia('(prefers-reduced-motion: reduce)').matches?' rm':'');
 (function(){var q=new URLSearchParams(location.search),d=document.documentElement,
-ok={hero:['h0','h1','h2'],te:['existing','a','b','c'],s:['one','mixed','many','none']},def={hero:'h0',te:'existing',s:'one'};
+ok={hero:['h0','h1','h2','h3','h4','h5','h6'],te:['existing','a','b','c'],s:['one','mixed','many','none']},def={hero:'h0',te:'b',s:'one'};
 for(var k in ok){var v=q.get(k);d.dataset[k]=ok[k].indexOf(v)>-1?v:def[k];}})();</script>
 <link rel="stylesheet" href="../shared/base.css">
 <link rel="stylesheet" href="../b.css">
@@ -299,6 +299,11 @@ for(var k in ok){var v=q.get(k);d.dataset[k]=ok[k].indexOf(v)>-1?v:def[k];}})();
       <button type="button" data-set="hero" data-val="h0">Existing</button>
       <button type="button" data-set="hero" data-val="h1">Living Dot</button>
       <button type="button" data-set="hero" data-val="h2">Συνάντηση</button>
+      <span class="lab-panel__sep">Νέα · 03.3</span>
+      <button type="button" data-set="hero" data-val="h3">Ορίζοντας</button>
+      <button type="button" data-set="hero" data-val="h4">Πέρασμα</button>
+      <button type="button" data-set="hero" data-val="h5">Μονοπάτι</button>
+      <button type="button" data-set="hero" data-val="h6">Βουτιά</button>
     </fieldset>
     <fieldset><legend>Ταξίδια &amp; Δράσεις</legend>
       <button type="button" data-set="te" data-val="existing">Existing</button>
@@ -316,6 +321,7 @@ for(var k in ok){var v=q.get(k);d.dataset[k]=ok[k].indexOf(v)>-1?v:def[k];}})();
   </div>
 </div>
 
+<script src="heroes.js"></script>
 <script src="trips.js"></script>
 <script src="../shared/engine.js"></script>
 <script src="lab.js"></script>

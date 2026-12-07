@@ -132,9 +132,10 @@
     var inner = list.length ? '<ol class="te-b__agenda">' + list.map(function (it) {
       var a = dt(it.start);
       return "<li>" + link(it, "te-b__ev", '<span class="te-b__date"><span class="te-b__d">' + a.getDate() + (it.end ? "–" + dt(it.end).getDate() : "") + '</span><span class="meta">' + MON[a.getMonth()] + " " + a.getFullYear() + '</span></span><span class="te-b__evt"><span class="te-b__evtitle">' + esc(it.title) + "</span>" + '<span class="te-b__evplace">' + it.place + " · " + it.line + "</span>" + test(it) + "</span>" + thumb(it)) + "</li>";
-    }).join("") + "</ol>" : '<div class="te-b__empty"><p>Δεν υπάρχει προγραμματισμένη δράση αυτή τη στιγμή.</p><a class="tline" href="#come-along">Θέλω να ενημερωθώ</a></div>';
-    return '<section class="te-b__lane te-b__lane--event" data-lane="event" aria-labelledby="te-b-ev"><div class="te-b__top"><h3 class="te-b__word" id="te-b-ev">δράσεις</h3><p class="te-b__count meta">' + pad(events.length) + " " + (events.length === 1 ? "προγραμματισμένη" : "προγραμματισμένες") + '</p></div><p class="te-b__desc">Πεζοπορίες, outdoor δράσεις και retreats, για να βρισκόμαστε μαζί όλο τον χρόνο.</p>' + inner +
-      (list.length ? '<a class="tline te-b__all" href="#trips" data-future="/draseis/" data-future-note="θα οδηγεί στο αρχείο δράσεων (/draseis/).">' + (rest > 0 ? "Όλες οι δράσεις · +" + rest : "Όλες οι δράσεις") + "</a>" : "") + "</section>";
+    }).join("") + "</ol>"
+      : '<div class="te-b__soon"><img class="te-b__path" src="../shared/brand/shared-path-olive-trace.svg" alt="" width="286" height="34"><p class="te-b__soont">κάτι νέο <span class="b-nowrap">ετοιμάζεται<span class="b-dot" aria-hidden="true"></span></span><span class="sr-only">.</span></p><p class="te-b__soonp">Οι επόμενες δράσεις μας θα ανακοινωθούν σύντομα.</p><a class="tline" href="#come-along">Θέλω να ενημερωθώ<svg class="tline__arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a></div>';
+    return '<section class="te-b__lane te-b__lane--event' + (list.length ? "" : " is-empty") + '" data-lane="event" aria-labelledby="te-b-ev"><div class="te-b__top"><h3 class="te-b__word" id="te-b-ev">δράσεις<span class="b-dot" aria-hidden="true"></span><span class="sr-only">.</span></h3><p class="te-b__count meta">' + (events.length ? pad(events.length) + " " + (events.length === 1 ? "προγραμματισμένη" : "προγραμματισμένες") : "Σύντομα") + '</p></div><p class="te-b__desc">Πεζοπορίες, outdoor δράσεις και retreats, για να βρισκόμαστε μαζί όλο τον χρόνο.</p>' + inner +
+      '<a class="tline te-b__all" href="#trips" data-future="/draseis/" data-future-note="θα οδηγεί στη σελίδα των δράσεων (/draseis/).">' + (rest > 0 ? "Όλες οι δράσεις · +" + rest : "Όλες οι δράσεις") + "</a></section>";
   }
   function laneTrips() {
     var lead = trips[0], others = trips.slice(1, 3), rest = more(trips, 1 + others.length);
@@ -142,20 +143,19 @@
       (others.length ? '<ul class="te-b__more">' + others.map(function (it) {
         return "<li>" + link(it, "te-b__row", thumb(it) + '<span class="te-b__rowt"><span class="te-b__rowtitle">' + esc(it.title) + '</span><span class="meta">' + when(it) + " · " + it.place + "</span>" + test(it) + "</span>") + "</li>";
       }).join("") + "</ul>" : "")
-      : '<div class="te-b__empty"><p>Το επόμενο ταξίδι ανακοινώνεται σύντομα.</p><a class="tline" href="#come-along">Θέλω να ενημερωθώ</a></div>';
-    return '<section class="te-b__lane te-b__lane--trip" data-lane="trip" aria-labelledby="te-b-tr"><div class="te-b__top"><h3 class="te-b__word" id="te-b-tr">ταξίδια</h3><p class="te-b__count meta">' + pad(trips.length) + " " + (trips.length === 1 ? "επερχόμενο" : "επερχόμενα") + '</p></div><p class="te-b__desc">Ομαδικά ταξίδια στην Ελλάδα και στο εξωτερικό, το καθένα με τον δικό του χαρακτήρα.</p>' + inner +
-      (lead ? '<a class="tline te-b__all" href="#trips" data-future="/taxidia/" data-future-note="θα οδηγεί στο αρχείο ταξιδιών (/taxidia/).">' + (rest > 0 ? "Όλα τα ταξίδια · +" + rest : "Όλα τα ταξίδια") + "</a>" : "") + "</section>";
+      : '<div class="te-b__soon"><img class="te-b__path" src="../shared/brand/shared-path-parchment-trace.svg" alt="" width="286" height="34"><p class="te-b__soont">ο επόμενος προορισμός <span class="b-nowrap">χαράζεται<span class="b-dot" aria-hidden="true"></span></span><span class="sr-only">.</span></p><p class="te-b__soonp">Τα επόμενα ταξίδια μας θα ανακοινωθούν σύντομα.</p><a class="tline" href="#come-along">Θέλω να ενημερωθώ<svg class="tline__arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a></div>';
+    return '<section class="te-b__lane te-b__lane--trip' + (lead ? "" : " is-empty") + '" data-lane="trip" aria-labelledby="te-b-tr"><div class="te-b__top"><h3 class="te-b__word" id="te-b-tr">ταξίδια<span class="b-dot" aria-hidden="true"></span><span class="sr-only">.</span></h3><p class="te-b__count meta">' + (trips.length ? pad(trips.length) + " " + (trips.length === 1 ? "επερχόμενο" : "επερχόμενα") : "Σύντομα") + '</p></div><p class="te-b__desc">Ομαδικά ταξίδια στην Ελλάδα και στο εξωτερικό, το καθένα με τον δικό του χαρακτήρα.</p>' + inner +
+      '<a class="tline te-b__all" href="#trips" data-future="/taxidia/" data-future-note="θα οδηγεί στη σελίδα των ταξιδιών (/taxidia/).">' + (rest > 0 ? "Όλα τα ταξίδια · +" + rest : "Όλα τα ταξίδια") + "</a></section>";
   }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function conceptB() {
-    var first = items[0] ? items[0].type : "trip";
-    if (!items.length) {
-      return head("Ταξίδια και δράσεις, δίπλα δίπλα") + scnNote() + '<div class="te-b te-b--empty"><p class="te-b__emptyt">ετοιμάζουμε τα επόμενα.</p><p>Δεν υπάρχει ανακοινωμένο ταξίδι ή δράση αυτή τη στιγμή. Δήλωσε ενδιαφέρον και θα σε ενημερώσουμε πρώτο.</p>' + interest() + "</div>";
-    }
-    return head("Ταξίδια και δράσεις, δίπλα δίπλα") + scnNote() +
+    /* Trips lead (left on desktop, first choice on mobile); events follow */
+    var first = trips.length || !events.length ? "trip" : "event";
+    var bhead = '<div class="te-head te-head--b"><div><p class="meta b-eyebrow on-dark"><span class="b-eyebrow__dot" aria-hidden="true"></span>Το επόμενο κεφάλαιο</p><h2 class="b-trips__title" id="b-trips-title">ο κόσμος μας μεγαλώνει<span class="b-dot" aria-hidden="true"></span><span class="sr-only">.</span></h2></div><p class="te-head__copy">Από μικρές αποδράσεις μέχρι μεγάλες περιπέτειες, πάντα υπάρχει κάτι νέο να ανακαλύψουμε μαζί.</p></div>';
+    return bhead + scnNote() +
       '<div class="te-b" data-te-b data-active="' + first + '">' +
-      '<div class="te-b__switch" role="group" aria-label="Εμφάνιση"><button type="button" data-lane-btn="event" aria-pressed="' + (first === "event") + '">Δράσεις <span>' + pad(events.length) + '</span></button><button type="button" data-lane-btn="trip" aria-pressed="' + (first === "trip") + '">Ταξίδια <span>' + pad(trips.length) + "</span></button></div>" +
-      '<div class="te-b__lanes">' + laneEvents() + '<div class="te-b__axis" aria-hidden="true"><span class="te-b__dot"></span></div>' + laneTrips() + "</div></div>";
+      '<div class="te-b__switch" role="group" aria-label="Εμφάνιση"><button type="button" data-lane-btn="trip" aria-pressed="' + (first === "trip") + '">Ταξίδια <span>' + pad(trips.length) + '</span></button><button type="button" data-lane-btn="event" aria-pressed="' + (first === "event") + '">Δράσεις <span>' + pad(events.length) + "</span></button></div>" +
+      '<div class="te-b__lanes">' + laneTrips() + '<div class="te-b__axis" aria-hidden="true"><span class="te-b__dot"></span></div>' + laneEvents() + "</div></div>";
   }
 
   /* ---------- C · Εποχές — the year read as seasons ---------- */
@@ -229,7 +229,7 @@
     bw.addEventListener("touchend", function (e) {
       if (x0 === null || window.innerWidth >= 900) return;
       var dx = e.changedTouches[0].clientX - x0; x0 = null;
-      if (Math.abs(dx) > 60) setLane(dx < 0 ? "trip" : "event");
+      if (Math.abs(dx) > 60) setLane(dx < 0 ? "event" : "trip");
     }, { passive: true });
   }
 

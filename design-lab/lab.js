@@ -227,6 +227,91 @@
     });
   }
 
+  /* ---------- Stage 03.3 heroes (H3–H6): one pin scene, one progress k ---------- */
+  var lx = document.querySelector(".lx-hero");
+  if (lx) {
+    var LV = document.documentElement.dataset.hero;
+    var lst = lx.querySelector(".lx-stage"), lfilm = lx.querySelector(".lx-film"), lhud = lx.querySelector("[data-hero-hud]");
+    var lgeo = null;
+    var rel = function (el) { var r = el.getBoundingClientRect(), b = lst.getBoundingClientRect(); return { x: r.left - b.left, y: r.top - b.top, w: r.width, h: r.height }; };
+    var setFilmHud = function (on) {
+      if (!lhud || on === lhud.classList.contains("is-film")) return;
+      lhud.classList.toggle("is-film", on);
+      if (!on && lhud.contains(document.activeElement)) document.activeElement.blur();
+    };
+    var measureLx = function () {
+      var prev = lst.style.getPropertyValue("--k"); lst.style.setProperty("--k", "0");
+      var W = lst.clientWidth, H = lst.clientHeight, g = { W: W, H: H };
+      if (LV === "h3") {
+        var b = rel(lx.querySelector(".lx-band"));
+        lst.style.setProperty("--bt", b.y.toFixed(1) + "px");
+        lst.style.setProperty("--bb", (H - b.y - b.h).toFixed(1) + "px");
+      }
+      if (LV === "h5") {
+        var w3 = rel(lx.querySelector(".lx-w3")), mob = W < 900;
+        var R = mob ? W * 0.27 : Math.min(H * 0.21, W * 0.135);
+        var cx = mob ? W * 0.6 : W * 0.775, cy = mob ? H * 0.655 : H * 0.47;
+        var sx = w3.x + w3.w + w3.h * 0.12, sy = w3.y + w3.h * 0.6;
+        var P = mob
+          ? [[sx, sy], [W * 0.98, sy + H * 0.02], [W * 0.99, cy - R * 2.4], [cx + R * 0.42, cy - R * 1.32]]
+          : [[sx, sy], [sx + (cx - sx) * 0.4, sy + H * 0.3], [cx - R * 2.3, cy + R * 1.75], [cx - R * 1.3, cy + R * 0.62]];
+        var T = R * (mob ? 0.62 : 0.56), L = [], Rt = [], N = 56;
+        for (var i = 0; i <= N; i++) {
+          var t = i / N, u = 1 - t;
+          var x = u * u * u * P[0][0] + 3 * u * u * t * P[1][0] + 3 * u * t * t * P[2][0] + t * t * t * P[3][0];
+          var y = u * u * u * P[0][1] + 3 * u * u * t * P[1][1] + 3 * u * t * t * P[2][1] + t * t * t * P[3][1];
+          var dx = 3 * u * u * (P[1][0] - P[0][0]) + 6 * u * t * (P[2][0] - P[1][0]) + 3 * t * t * (P[3][0] - P[2][0]);
+          var dy = 3 * u * u * (P[1][1] - P[0][1]) + 6 * u * t * (P[2][1] - P[1][1]) + 3 * t * t * (P[3][1] - P[2][1]);
+          var len = Math.hypot(dx, dy) || 1, nx = -dy / len, ny = dx / len;
+          /* the brand stroke: hairline start, full body, soft taper before the Dot */
+          var w = T * (0.06 + 0.94 * Math.pow(Math.sin(Math.PI * Math.min(1, t * 0.92 + 0.04)), 0.62)) / 2;
+          L.push((x + nx * w).toFixed(1) + " " + (y + ny * w).toFixed(1));
+          Rt.unshift((x - nx * w).toFixed(1) + " " + (y - ny * w).toFixed(1));
+        }
+        g.d = "M" + L.join(" L") + " L" + Rt.join(" L") + " Z";
+        g.cx = cx; g.cy = cy; g.R = R;
+        g.far = Math.max(Math.hypot(cx, cy), Math.hypot(W - cx, cy), Math.hypot(cx, H - cy), Math.hypot(W - cx, H - cy)) + 4;
+        var pth = lx.querySelector("[data-lx-path]"), cir = lx.querySelector("[data-lx-dot]");
+        pth.setAttribute("d", g.d);
+        cir.setAttribute("cx", cx.toFixed(1)); cir.setAttribute("cy", cy.toFixed(1)); cir.setAttribute("r", R.toFixed(1));
+        g.pth = pth; g.cir = cir;
+      }
+      if (LV === "h6") {
+        var dt = rel(lx.querySelector(".lx-title .b-dot"));
+        g.cx = dt.x + dt.w / 2; g.cy = dt.y + dt.h / 2; g.r0 = dt.w / 2;
+        g.far = Math.max(Math.hypot(g.cx, g.cy), Math.hypot(W - g.cx, g.cy), Math.hypot(g.cx, H - g.cy), Math.hypot(W - g.cx, H - g.cy)) + 4;
+        lx.querySelector(".lx-zoom").style.transformOrigin = g.cx.toFixed(1) + "px " + g.cy.toFixed(1) + "px";
+        lfilm.style.setProperty("--cx", g.cx.toFixed(1) + "px"); lfilm.style.setProperty("--cy", g.cy.toFixed(1) + "px");
+      }
+      lst.style.setProperty("--k", prev || "0");
+      lgeo = g;
+    };
+    var zoomEl = lx.querySelector(".lx-zoom");
+    A.onScene(lx, function (p, el, isStatic) {
+      if (!lgeo) measureLx();
+      if (isStatic) { if (LV === "h6") lfilm.style.setProperty("--r", lgeo.r0 + "px"); return; }
+      if (LV === "h6") {
+        var z = A.range(p, 0.03, 0.74), e6 = z * z * (3 - 2 * z), dive = Math.pow(e6, 2.2);
+        var s = 1 + (lgeo.far / lgeo.r0 - 1) * dive;
+        zoomEl.style.transform = "scale(" + s.toFixed(3) + ")";
+        zoomEl.style.opacity = (1 - A.range(s, 3.5, 11)).toFixed(3);
+        lfilm.style.setProperty("--r", (lgeo.r0 * s).toFixed(1) + "px");
+        lst.style.setProperty("--k", e6.toFixed(4));
+        setFilmHud(dive > 0.5);
+        return;
+      }
+      var k = A.ease(A.range(p, 0.04, 0.72));
+      lst.style.setProperty("--k", k.toFixed(4));
+      if (LV === "h5") {
+        var s5 = 1 + (lgeo.far / lgeo.R - 1) * Math.pow(k, 1.6);
+        var tf = "translate(" + lgeo.cx.toFixed(1) + " " + lgeo.cy.toFixed(1) + ") scale(" + s5.toFixed(4) + ") translate(" + (-lgeo.cx).toFixed(1) + " " + (-lgeo.cy).toFixed(1) + ")";
+        lgeo.pth.setAttribute("transform", tf); lgeo.cir.setAttribute("transform", tf);
+      }
+    });
+    window.addEventListener("resize", function () { lgeo = null; });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { lgeo = null; A.refresh(); });
+  }
+
   if (window.LabTEBind) window.LabTEBind();
   A.start();
   /* ---------- Stage 02.2 ---------- */
@@ -245,7 +330,7 @@
   }
 
   /* «Πώς ταξιδεύουμε»: smooth scroll to the start of the reels, focus moves with it */
-  var how = document.querySelector('.b-hero__actions a[href="#reels"]'), reels = document.getElementById("reels");
+  var how = document.querySelector('.b-hero__actions a[href="#reels"], .lx-actions a[href="#reels"]'), reels = document.getElementById("reels");
   if (how && reels) {
     how.addEventListener("click", function (ev) {
       ev.preventDefault();
@@ -277,7 +362,7 @@
   var lab = document.querySelector("[data-lab]");
   if (lab) {
     var d = document.documentElement, tgl = lab.querySelector("[data-lab-toggle]"), body = lab.querySelector(".lab-panel__body");
-    var names = { h0: "Existing", h1: "Living Dot", h2: "Συνάντηση", existing: "Existing", a: "Η Διαδρομή", b: "Κοντά / Μακριά", c: "Εποχές" };
+    var names = { h0: "Existing", h1: "Living Dot", h2: "Συνάντηση", h3: "Ορίζοντας", h4: "Πέρασμα", h5: "Μονοπάτι", h6: "Βουτιά", existing: "Existing", a: "Η Διαδρομή", b: "Κοντά / Μακριά", c: "Εποχές" };
     lab.querySelector("[data-lab-now]").textContent = names[d.dataset.hero] + " · " + names[d.dataset.te];
     lab.querySelectorAll("[data-set]").forEach(function (b) {
       b.setAttribute("aria-pressed", d.dataset[b.dataset.set] === b.dataset.val ? "true" : "false");

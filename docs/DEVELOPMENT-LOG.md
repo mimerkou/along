@@ -45,3 +45,15 @@
 - **Checks:** 1440×900, 768×1024, 390×844 for the hero first frame and mid-reveal for all three, plus the concepts in mixed/many/none. Reduced motion (1440) for each variant; no page errors; root page has no lab elements. Fixed: panel overlapping hero CTAs, H2 circles over the mobile title, C season length, B lead title overflow, mobile A grid placement.
 - **Pending:** creative decision; then port the chosen hero/concept into the root and remove /design-lab/.
 - **Commit:** `Stage 03.2: isolated Design Lab for hero and Trips & Events concepts`.
+
+## Stage 03.3 · Premium Design Lab refinement (2026-12-07)
+- **Scope:** Design Lab only (`/design-lab/`: new heroes.js, lab.js, lab.css, trips.js, index.html). Root page untouched; noindex kept.
+- **Four new heroes (H3–H6)** share one copy set (new lead «Ομαδικά ταξίδια και ξεχωριστές δραστηριότητες…») and are injected by heroes.js before the engine starts, so each is a normal pin scene with one progress value `--k`. The existing H0–H2 are still available for comparison.
+  - **H3 Ορίζοντας:** a full-bleed cinematic horizon band of film splits the headline; on scroll the two lines part and the band opens to full frame.
+  - **H4 Πέρασμα:** a tall arched doorway of film stands on the floor of the frame, the headline steps into it, and scrolling opens the doorway until you have walked through.
+  - **H5 Μονοπάτι:** the Shared Path leaves «μαζί» as a tapered brand stroke and leads to a monumental Dot. Both are an SVG clip computed from the real type position. On scroll the mark scales from the Dot until the film fills the frame.
+  - **H6 Βουτιά:** the whole frame is a duotone Olive photograph, and the camera dives through the period of «μαζί.» (type scale and colour circle in sync) into the full-colour film.
+- **Common to all four:** the film/photo is visible in the first frame, film control in the HUD (H6 after the dive), dedicated mobile compositions, and reduced motion shows the first frame without a pin. The lab selector became a slim left-edge tab so it never covers hero copy.
+- **Trips & Events B (selected):** trips lane first (left on desktop, first option on mobile; swipe direction updated). New hierarchy: eyebrow «Το επόμενο κεφάλαιο», title «ο κόσμος μας μεγαλώνει.», supporting copy, category titles «ταξίδια.» «δράσεις.». CTAs to /taxidia/ and /draseis/ kept. Composed empty state for events («κάτι νέο ετοιμάζεται.» + «Οι επόμενες δράσεις μας θα ανακοινωθούν σύντομα.», Shared Path mark, «Θέλω να ενημερωθώ») and the matching empty state for trips. Defaults: te=b, s=one.
+- **Checks:** 1440/768/390 first frame plus mid-reveal for H3–H6; B in one/many (1440), one (390), none (768); reduced motion; no page errors; root has no lab elements. Fixed: lab tab overlapping CTAs, H3 lead clipping, H4 title/lead spacing, dots invisible on the Parchment lane (dark-tone remap) and wrapping.
+- **Pending:** hero decision; then port the chosen hero + B into the root and remove /design-lab/.

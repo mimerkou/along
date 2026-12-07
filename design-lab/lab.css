@@ -268,3 +268,155 @@ a:hover .te-media img, a:focus-visible .te-media img { transform: scale(1.045); 
   .te-c__ev .te-thumb { width: 4rem; }
   .te-c__evdate > span:first-child { font-size: 1.9rem; }
 }
+
+.lab-panel__sep { display: block; margin: .35rem 0 .4rem; font-size: .625rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .6; }
+
+/* =====================================================================
+   Stage 03.3 · four new hero concepts (H3–H6). Shared frame first.
+   ===================================================================== */
+.lx-hero { position: relative; height: 240vh; background: var(--b-immersive); color: var(--parchment); }
+.lx-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; --k: 0; }
+.lx-film { position: absolute; inset: 0; z-index: 1; will-change: clip-path; }
+.lx-film video { width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.12 - var(--k) * .12)); }
+.lx-film::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgb(58 48 44 / .22), rgb(58 48 44 / 0) 35%, rgb(58 48 44 / 0) 62%, rgb(58 48 44 / .5)); }
+.lx-content {
+  position: relative; z-index: 2; height: 100%; pointer-events: none;
+  padding: calc(var(--header-h) + clamp(.75rem, 2.4vh, 2rem)) var(--gutter) clamp(4.25rem, 9vh, 5.5rem);
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto;
+}
+.lx-content a, .lx-content button { pointer-events: auto; }
+.lx-kicker { display: flex; justify-content: space-between; gap: 1rem; transition: opacity .2s linear; opacity: calc(1 - var(--k) * 3); }
+.lx-title { font-weight: 800; letter-spacing: -.045em; text-transform: lowercase; line-height: .86; font-size: min(var(--fs-cine), 15vh); }
+.lx-title > span { display: block; }
+.lx-foot { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.25rem var(--s-4); opacity: calc(1 - var(--k) * 2.6); transform: translateY(calc(var(--k) * 4vh)); }
+.lx-lead { max-width: 27rem; font-size: var(--fs-lead); line-height: 1.5; }
+.lx-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; }
+.lx-hud { position: absolute; z-index: 3; left: var(--gutter); right: var(--gutter); bottom: clamp(1rem, 3vh, 1.75rem); display: flex; align-items: center; justify-content: flex-end; gap: 1rem; pointer-events: none; }
+.lx-hud > * { pointer-events: auto; }
+.lx-hud .b-hero__cue { margin-right: auto; }
+.lx-phnote { opacity: .85; }
+.lx-hero .b-dot { background: var(--sienna); }
+@media (max-width: 899px) {
+  .lx-hero { height: 200vh; }
+  .lx-title { font-size: clamp(2.9rem, 13.4vw, 6.5rem); }
+  .lx-kicker span:last-child { display: none; }
+  .lx-lead { font-size: 1rem; }
+  .lx-phnote { display: none; }
+  .lx-content { padding-bottom: 4rem; }
+}
+/* Reduced motion / static: the first frame is the composition (no pin) */
+.rm .lx-hero { height: auto; }
+.rm .lx-stage { position: relative; }
+.rm .lx-film video { transform: none; }
+
+/* ---------- H3 · Ορίζοντας ---------- */
+/* The headline is split by a cinematic horizon band; scrolling parts the lines and opens the band to full frame. */
+.lx-hero--h3 .lx-content { grid-template-rows: auto 1fr auto 1fr auto; }
+.lx-hero--h3 .lx-title { grid-row: 3; display: grid; grid-template-rows: auto var(--bh, 29svh) auto; font-size: min(var(--fs-cine), 13vh); }
+.lx-hero--h3 .lx-band { display: block; }
+.lx-hero--h3 .lx-l1 { margin-bottom: -.12em; transform: translateY(calc(var(--k) * -42vh)); opacity: calc(1 - var(--k) * 1.5); }
+.lx-hero--h3 .lx-l2 { justify-self: end; margin-top: .02em; transform: translateY(calc(var(--k) * 42vh)); opacity: calc(1 - var(--k) * 1.5); text-align: right; }
+.lx-hero--h3 .lx-foot { grid-row: 5; }
+.lx-hero--h3 .lx-film { clip-path: inset(calc(var(--bt, 33vh) * (1 - var(--k))) 0 calc(var(--bb, 33vh) * (1 - var(--k))) 0); }
+.lx-hero--h3 .lx-film::before { /* a fine horizon hairline that fades as the frame opens */
+  content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: calc(var(--bt, 33vh) + (100% - var(--bt, 33vh) - var(--bb, 33vh)) * .5); height: 1px;
+  background: rgb(247 240 229 / .35); opacity: calc(1 - var(--k) * 4);
+}
+@media (max-width: 899px) {
+  .lx-hero--h3 .lx-title { --bh: 27svh; }
+  .lx-hero--h3 .lx-l2 { justify-self: start; text-align: left; }
+}
+
+/* ---------- H4 · Πέρασμα ---------- */
+/* A tall doorway of film stands on the ground of the frame; the headline steps into it, and scrolling walks you through. */
+.lx-hero--h4 .lx-stage { --at: calc(var(--header-h) + 5vh); --ar: var(--gutter); --ab: 0px; --aw: 33vw; --al: calc(100% - var(--gutter) - var(--aw)); --rad: calc(var(--aw) / 2); }
+.lx-hero--h4 .lx-film {
+  clip-path: inset(calc(var(--at) * (1 - var(--k))) calc(var(--ar) * (1 - var(--k))) calc(var(--ab) * (1 - var(--k))) calc(var(--al) * (1 - var(--k)))
+    round calc(var(--rad) * (1 - var(--k))) calc(var(--rad) * (1 - var(--k))) 0 0);
+}
+.lx-hero--h4 .lx-film video { object-position: 60% 50%; }
+.lx-hero--h4 .lx-content { grid-template-rows: auto 1fr auto auto; }
+.lx-hero--h4 .lx-title { grid-row: 3; font-size: min(var(--fs-cine), 13.5vh); transform: translateX(calc(var(--k) * -18vw)); opacity: calc(1 - var(--k) * 1.7); }
+.lx-hero--h4 .lx-l2 { padding-left: .55em; }
+.lx-hero--h4 .lx-foot { grid-row: 4; margin-top: clamp(1.5rem, 4vh, 2.5rem); max-width: calc(100% - var(--aw) - 3rem); justify-content: flex-start; }
+.lx-hero--h4 .lx-threshold { display: none; }
+@media (max-width: 899px) {
+  .lx-hero--h4 .lx-stage { --at: 55svh; --ar: 13vw; --al: 13vw; --rad: 37vw; }
+  .lx-hero--h4 .lx-content { grid-template-rows: auto auto auto 1fr; row-gap: 1rem; padding-top: calc(var(--header-h) + 1rem); }
+  .lx-hero--h4 .lx-title { grid-row: 2; font-size: clamp(2.9rem, 13.4vw, 6rem); }
+  .lx-hero--h4 .lx-l2 { padding-left: 0; }
+  .lx-hero--h4 .lx-foot { grid-row: 3; max-width: none; margin-top: 0; gap: 1rem; }
+  .lx-hero--h4 .lx-lead { max-width: 30rem; }
+  .lx-hero--h4 .lx-actions .btn { min-height: 44px; }
+}
+@media (min-width: 600px) and (max-width: 899px) { .lx-hero--h4 .lx-stage { --at: 57svh; --ar: 24vw; --al: 24vw; --rad: 26vw; } }
+
+/* ---------- H5 · Μονοπάτι ---------- */
+/* The Shared Path leaves «μαζί» and leads to a monumental Dot: the brand mark itself is the window to the film. */
+.lx-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.lx-hero--h5 .lx-film { clip-path: url(#lx-clip); }
+.lx-hero--h5 .lx-content { grid-template-rows: auto auto 1fr auto; row-gap: clamp(.5rem, 2vh, 1.5rem); }
+.lx-hero--h5 .lx-title { grid-row: 2; font-size: min(var(--fs-cine), 14.5vh); opacity: calc(1 - var(--k) * 1.8); transform: translateY(calc(var(--k) * -6vh)); }
+.lx-hero--h5 .lx-l2 { padding-left: .5em; }
+.lx-hero--h5 .lx-title .b-dot { display: none; } /* the period is the monumental Dot of the path */
+.lx-hero--h5 .lx-foot { grid-row: 4; justify-content: flex-start; flex-direction: column; align-items: flex-start; max-width: 30rem; }
+@media (max-width: 899px) {
+  .lx-hero--h5 .lx-title { font-size: clamp(2.9rem, 13.4vw, 6rem); }
+  .lx-hero--h5 .lx-l2 { padding-left: 0; }
+  .lx-hero--h5 .lx-lead { max-width: 14.5rem; font-size: .9375rem; }
+  .lx-hero--h5 .lx-content { grid-template-rows: auto auto auto 1fr auto; }
+  .lx-hero--h5 .lx-foot { display: contents; }
+  .lx-hero--h5 .lx-lead { grid-row: 3; }
+  .lx-hero--h5 .lx-actions { grid-row: 5; opacity: calc(1 - var(--k) * 2.6); }
+}
+@media (min-width: 600px) and (max-width: 899px) { .lx-hero--h5 .lx-lead { max-width: 20rem; } }
+
+/* ---------- H6 · Βουτιά ---------- */
+/* The whole frame is a duotone Olive photograph; the camera dives through the period of «μαζί.» into full colour. */
+.lx-duo { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: var(--b-immersive); }
+.lx-duo img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: luminosity; opacity: .58; filter: contrast(1.12) brightness(.92); animation: lx-drift 22s var(--ease-io) infinite alternate; transform-origin: 60% 45%; }
+.lx-duo::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 55%, rgb(102 114 78 / 0) 30%, rgb(83 93 63 / .55)); }
+@keyframes lx-drift { from { transform: scale(1.08); } to { transform: scale(1); } }
+.lx-hero--h6 .lx-film { clip-path: circle(var(--r, 0px) at var(--cx, 50%) var(--cy, 50%)); }
+.lx-hero--h6 .lx-content { grid-template-rows: auto 1fr auto; }
+.lx-zoom { grid-row: 2; align-self: center; justify-self: center; will-change: transform; }
+.lx-hero--h6 .lx-title { text-align: center; font-size: min(var(--fs-cine), 16vh); }
+.lx-hero--h6 .lx-title .b-dot { width: .24em; height: .24em; background: transparent; box-shadow: inset 0 0 0 .02em rgb(247 240 229 / .7); }
+.lx-hero--h6 .lx-foot { grid-row: 3; }
+.js:not(.rm) .lx-hero--h6 .lx-hud .film-toggle { opacity: 0; visibility: hidden; transition: opacity var(--t-mid), visibility 0s linear var(--t-mid); }
+.js:not(.rm) .lx-hero--h6 .lx-hud.is-film .film-toggle { opacity: 1; visibility: visible; transition: opacity var(--t-mid), visibility 0s; }
+.lx-hero--h6 .lx-phnote { opacity: calc(var(--k) * .85); }
+@media (max-width: 899px) { .lx-hero--h6 .lx-title { font-size: clamp(3rem, 14.2vw, 6.5rem); } }
+.rm .lx-duo img { animation: none; }
+
+/* Lab selector v2: a slim vertical tab on the left edge, so it never covers hero copy or CTAs */
+.lab-panel { left: 0; bottom: auto; top: 50%; transform: translateY(-50%); }
+.lab-panel__toggle {
+  writing-mode: vertical-rl; transform: rotate(180deg); min-height: 0; padding: .9rem .45rem; gap: .5rem;
+  border-radius: 0 10px 10px 0; border-radius: 10px 0 0 10px; font-size: .75rem;
+}
+.lab-panel__now { display: none; }
+.lab-panel__body { left: calc(100% + 8px); bottom: auto; top: 50%; transform: translateY(-50%); max-height: calc(100svh - 2 * var(--header-h)); overflow: auto; }
+@media (max-width: 899px) { .lab-panel { bottom: auto; } .lab-panel__toggle { padding: .75rem .3rem; font-size: .6875rem; } }
+
+/* ---------- Stage 03.3 · B refinement: trips first, new hierarchy, composed empty state ---------- */
+.te-head--b { align-items: end; }
+.te-head--b .b-trips__title { font-size: clamp(2.8rem, 1.2rem + 4.6vw, 6.25rem); }
+.te-head--b .b-trips__title .b-dot, .te-b__lane--trip .te-b__word .b-dot, .te-b__lane--trip .b-dot { background: var(--parchment); } /* Sienna on Olive fails contrast */
+.te-head__copy { max-width: 25rem; font-size: var(--fs-lead); line-height: 1.5; padding-bottom: .4rem; }
+.te-b__dot { box-shadow: 0 0 0 5px var(--b-immersive); }
+.te-b__lane--event .b-dot { background: var(--sienna); }
+.te-b__soon { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: .9rem; padding: var(--s-4) 0 var(--s-3); border-top: 1px solid var(--cocoa-14); }
+.te-b__lane--trip .te-b__soon { border-top-color: rgb(247 240 229 / .24); }
+.te-b__path { width: clamp(8rem, 12vw, 11rem); height: auto; margin-bottom: .6rem; }
+.te-b__soont { font-size: clamp(2rem, 1rem + 2.2vw, 3.4rem); font-weight: 800; letter-spacing: -.045em; line-height: .92; text-transform: lowercase; max-width: 12ch; }
+.te-b__soonp { max-width: 22rem; font-size: 1rem; line-height: 1.5; }
+.te-b__lane--event .te-b__soonp { color: var(--cocoa-72); }
+.te-b__lane--event .te-b__soon .tline { color: var(--cocoa); }
+.te-b__lane.is-empty .te-b__all { padding-top: var(--s-2); }
+@media (max-width: 899px) { .te-head__copy { font-size: 1rem; } .te-b__soon { padding: var(--s-3) 0; } }
+
+.te-b__word { white-space: nowrap; }
+.b-nowrap { white-space: nowrap; }
+@media (max-width: 899px) { .lab-panel__toggle { opacity: .82; } }
+.proto-b [data-tone="dark"] .te-b__lane--event .b-dot { background: var(--sienna); }
