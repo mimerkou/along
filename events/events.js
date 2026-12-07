@@ -210,30 +210,30 @@
     }
   }
 
-  /* ---------- 03 · The Along Spirit · Closer: the moments start far away (small, at the vanishing point) and arrive beside you ---------- */
+  /* ---------- 03 · The Along Spirit · The Path Nearby: the Dot walks the Shared Path, resting on the idea in view ---------- */
   var es = document.querySelector("[data-es]");
   if (es) {
-    var stage = es.querySelector(".es__stage"), tiles = [].slice.call(es.querySelectorAll("[data-es-t]")), copy = es.querySelector(".es__copy");
-    var geo = null;
-    var measure = function () {
-      var W = stage.clientWidth, H = stage.clientHeight;
-      geo = tiles.map(function (t) { return { dx: W / 2 - (t.offsetLeft + t.offsetWidth / 2), dy: H / 2 - (t.offsetTop + t.offsetHeight / 2) }; });
+    var figsE = [].slice.call(es.querySelectorAll("[data-es-f]")), items = [].slice.call(es.querySelectorAll("[data-es-i]"));
+    var idx = es.querySelector(".es__index"), lastOn = -1, qE = false;
+    onceIn(figsE, 0.18);
+    var paintE = function () {
+      qE = false;
+      var vh = window.innerHeight, mid = vh * 0.55, c = figsE.map(function (f) { var r = f.getBoundingClientRect(); return r.top + r.height / 2; });
+      if (!RM) figsE.forEach(function (f, i) { var off = (c[i] - vh / 2) / vh; if (Math.abs(off) < 1.2) f.querySelector(".es__img img").style.setProperty("--py", (off * -34).toFixed(1) + "px"); });
+      if (!idx || !idx.offsetParent) return;
+      /* continuous position: between the centres of the two photographs around the reading line */
+      var pos = 0;
+      if (mid <= c[0]) pos = 0; else if (mid >= c[c.length - 1]) pos = c.length - 1;
+      else for (var i = 0; i < c.length - 1; i++) if (mid >= c[i] && mid < c[i + 1]) { pos = i + (mid - c[i]) / (c[i + 1] - c[i]); break; }
+      var lo = Math.floor(pos), hi = Math.min(items.length - 1, lo + 1), t = pos - lo;
+      var y = function (li) { return li.offsetTop + li.offsetHeight / 2; };
+      idx.style.setProperty("--fy", (y(items[lo]) + (y(items[hi]) - y(items[lo])) * (RM ? Math.round(t) : t)).toFixed(1) + "px");
+      var on = Math.round(pos);
+      if (on !== lastOn) { items.forEach(function (li, k) { li.classList.toggle("is-on", k === on); }); lastOn = on; }
     };
-    window.addEventListener("resize", function () { geo = null; });
-    A.onScene(es, function (p, el, isStatic) {
-      if (isStatic) return;
-      if (!geo) measure();
-      tiles.forEach(function (t, i) {
-        if (!t.offsetWidth) return;
-        var a = 0.02 + i * 0.075, k = A.easeOut(A.range(p, a, a + 0.48)), g = geo[i];
-        var s = 0.14 + 0.86 * k;
-        t.style.transform = "translate3d(" + (g.dx * (1 - k)).toFixed(1) + "px," + (g.dy * (1 - k)).toFixed(1) + "px,0) scale(" + s.toFixed(3) + ")";
-        t.style.opacity = Math.min(1, k * 3.2).toFixed(3);
-        t.style.setProperty("--co", A.range(k, 0.86, 1).toFixed(3));
-      });
-      copy.style.setProperty("--to", A.range(p, 0.3, 0.55).toFixed(3));
-      copy.style.setProperty("--ts", (1.06 - 0.06 * A.easeOut(A.range(p, 0, 0.6))).toFixed(4));
-    });
+    window.addEventListener("scroll", function () { if (!qE) { qE = true; requestAnimationFrame(paintE); } }, { passive: true });
+    window.addEventListener("resize", paintE);
+    paintE();
   }
 
   /* ---------- 04 · Experiences we've shared · The Album: latest first, year filter (>1 year), load more ---------- */
