@@ -134,19 +134,27 @@
     });
     if (A.rm) { prints.forEach(function (p) { p.classList.add("is-dev"); }); return; }
     var geo = [], t = 0, mx = 0, my = 0, tx = 0, ty = 0, raf = 0;
+    var textEl = stage.querySelector(".sw-text");
+    function fit() { /* desktop: the wall ends above the words, and the prints scale to the room they have */
+      if (!mqDesk.matches) { wall.style.bottom = ""; wall.style.removeProperty("--k"); return; }
+      var free = textEl.offsetTop - 24;
+      wall.style.bottom = (stage.clientHeight - free).toFixed(0) + "px";
+      wall.style.setProperty("--k", Math.min(1, (free - wall.offsetTop) / 560).toFixed(3));
+    }
     function measure() {
+      fit();
       var W = stage.clientWidth, H = stage.clientHeight, n = prints.length;
       geo = prints.map(function (p) {
         return { cx: p.offsetLeft, cy: p.offsetTop + wall.offsetTop, w: p.offsetWidth, h: p.offsetHeight, r: parseFloat(getComputedStyle(p).getPropertyValue("--r")) || 0, d: parseFloat(getComputedStyle(p).getPropertyValue("--d")) || 1, row: +p.dataset.row };
       });
       if (!mqDesk.matches) return;
       /* the row: same height, natural widths, centred, in chronological order */
-      var gap = Math.max(10, W * .009), hh = Math.min(H * .22, 210), total;
+      var gap = Math.max(10, W * .009), wt = wall.offsetTop, wh = wall.offsetHeight, hh = Math.min(H * .22, 210, wh * .62), total;
       var widths = geo.map(function (g) { return hh * g.w / g.h; });
       total = widths.reduce(function (a, b) { return a + b; }, 0) + gap * (n - 1);
       var maxW = W * .9; if (total > maxW) { var k = maxW / total; hh *= k; widths = widths.map(function (w) { return w * k; }); total = maxW; }
       var order = geo.map(function (g, i) { return i; }).sort(function (a, b) { return geo[a].row - geo[b].row; });
-      var x = (W - total) / 2, y = Math.max(H * .36, 72 + hh / 2 + 40);
+      var x = (W - total) / 2, y = wt + wh / 2;
       order.forEach(function (i) { var g = geo[i]; g.tx = x + widths[i] / 2; g.ty = y; g.ts = widths[i] / g.w; x += widths[i] + gap; });
     }
     function paint() {
