@@ -245,14 +245,17 @@
       doneBox.setAttribute("data-dyn", "");
       var PAGE = 6, shown = PAGE + 1, year = "all";
       var memory = function (x, i, feat) {
-        var copyT = feat ? (x.summary || (x.recap && x.recap.text && x.recap.text[0]) || (x.destinationText || [])[0] || "") : "";
-        var src = x.mediaKind === "destination" ? '<span class="em__src meta">Εικόνα προορισμού</span>' : x.test ? '<span class="em__src meta">Test</span>' : "";
+        var copyT = feat ? (x.summary || (x.recap && x.recap.text && x.recap.text[0]) || "") : "";
+        var partners = (x.partners || []).filter(function (p) { return p && p.name; });
+        var src = x.mediaKind === "destination" ? '<span class="em__src meta">Εικόνα προορισμού</span>' : x.test ? '<span class="em__src meta">Test</span>' : x.imageCredit ? '<span class="em__src meta">' + esc(x.imageCredit) + "</span>" : "";
         return '<article class="em' + (feat ? " em--feat" : "") + '" data-ey="' + D.endOf(x).slice(0, 4) + '">' +
           '<a class="em__print" ' + fut(x, "shared") + ' tabindex="-1" aria-hidden="true"><span class="em__img"><img src="' + M + x.image + '-800.webp" srcset="' + M + x.image + "-800.webp 800w, " + M + x.image + '-1600.webp 1600w" sizes="' + (feat ? "(min-width: 900px) 46vw, 92vw" : "(min-width: 1100px) 30vw, (min-width: 900px) 46vw, 92vw") + '" alt="" loading="lazy" decoding="async"></span>' + src + "</a>" +
           '<div class="em__text"><p class="em__kicker meta"><span class="em__no">' + pad(i + 1) + "</span><span>" + esc(D.stateLabel(x, ASOF) || "Ολοκληρώθηκε") + "</span></p>" +
           '<h3 class="em__title"><a ' + fut(x, "shared") + ">" + esc(x.title) + "</a></h3>" +
+          (x.subtitle ? '<p class="em__sub">' + esc(x.subtitle) + "</p>" : "") +
           '<p class="em__meta">' + [x.region || x.place, D.range(x), D.duration(x)].filter(Boolean).map(esc).join(' <i aria-hidden="true">·</i> ') + "</p>" +
           (copyT ? '<p class="em__copy">' + esc(copyT) + "</p>" : "") +
+          (feat && partners.length ? '<p class="em__with"><span class="meta">Σε συνεργασία με</span>' + partners.map(function (p) { return '<span class="em__who"><b>' + esc(p.name) + "</b>" + (p.role ? " <span>· " + esc(p.role) + "</span>" : "") + "</span>"; }).join("") + "</p>" : "") +
           (feat ? '<a class="tline em__cta" ' + fut(x, "shared") + ">Δες περισσότερα" + ARROW + '<span class="sr-only"> · ' + esc(x.title) + "</span></a>" : "") +
           "</div></article>";
       };

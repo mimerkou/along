@@ -11,8 +11,8 @@
      never presented as trip records (mediaKind: "destination").
    - Σλοβενία, Μαρόκο: dates and places read from the EXIF/GPS of Konstantinos' original material (to be confirmed
      by along.). Copy is factual: destination facts plus what the photos/videos show; no invented narrative.
-   - Φοινικούντα: first event. Dates are placeholders (to be confirmed); no authentic photographs yet, so /events/
-     shows a destination view of the bay (mediaKind: "destination"). Events: /events/ (Stage 07.1). */
+   - Φοινικούντα: first event, Full Moon SUP Yoga (28–29 Aug 2026, Mavrovouni beach), dates/programme from the event's own
+     announcement; authentic aerial photograph by Nikos Tsiak (credited). Events: /events/ (Stage 07.1). */
 window.ALONG_EXPERIENCES = [
   {
     /* ---- A · Basics ---- */
@@ -173,21 +173,25 @@ window.ALONG_EXPERIENCES = [
     /* ---- Event entry (Stage 07.1). Same lifecycle, publication and availability rules as the trips.
        Fields for the future single event page (/events/{slug}/, Stage 08) are optional and stay null/empty until
        along. confirms them: docs/EVENT-PAGE-SCHEMA.md. No day-by-day programme for events. ---- */
-    id: "foinikounta", type: "event", status: "publish", placeholder: true, page: false,
+    id: "foinikounta", type: "event", status: "publish", page: false,
     slug: "foinikounta",
-    title: "Φοινικούντα", place: "Φοινικούντα", region: "Μεσσηνία",
+    title: "Φοινικούντα", subtitle: "Full Moon SUP Yoga", place: "Φοινικούντα", region: "Παραλία Μαυροβούνι · Μεσσηνία",
+    /* dates and times from the event's own announcement (soma-old/text/Mavrovouni Beach Foinikounta 28-29 August 2026) */
     start: "2026-08-28", end: "2026-08-29", timezone: "Europe/Athens",
-    startTime: null, endTime: null,            /* optional "HH:MM", local time */
-    locations: [{ name: "Φοινικούντα", lat: 36.806, lon: 21.808, precision: "village" }],
-    meetingPoint: null,                        /* { name, note, lat, lon } */
+    startTime: "19:30", endTime: null,         /* optional "HH:MM", local time; day 2 started 10:00 */
+    locations: [{ name: "Παραλία Μαυροβούνι, Φοινικούντα", lat: 36.806, lon: 21.808, precision: "place" }],
+    meetingPoint: { name: "Παραλία Μαυροβούνι", note: "", lat: null, lon: null },
     availability: null, statusOverride: null, interest: true,
     url: "/events/foinikounta/",
-    summary: "",
-    /* destination facts only (never presented as a record of the event) */
+    summary: "Δύο μέρες με θάλασσα, κίνηση και σύνδεση κάτω από την Πανσέληνο. SUP yoga πάνω στο νερό, beach yoga στην άμμο το ηλιοβασίλεμα, floating relaxation και διαλογισμός με το φως του φεγγαριού.",
+    /* partner(s) shown with the event; confirm name/role with along. */
+    partners: [{ name: "Δέσποινα Χρονοπούλου", role: "Yoga & Pilates instructor" }],
+    /* kept for the single event page (Stage 08): destination facts, never presented as a record of the event */
     destinationText: ["Παραθαλάσσιο χωριό της νότιας Μεσσηνίας, ανάμεσα στη Μεθώνη και την Κορώνη."],
-    mediaKind: "destination",                  /* "event" once authentic photographs of the day are supplied */
-    image: "foinikounta/bay",
-    imageAlt: "Ο κόλπος της Φοινικούντας",
+    mediaKind: "event",
+    image: "foinikounta/full-moon-sup",
+    imageAlt: "Σανίδες SUP σε σχήμα λουλουδιού πάνω στο νερό, από ψηλά",
+    imageCredit: "Φωτογραφία: Nikos Tsiak",
     hero: null, gallery: [], highlights: [],
     practical: { difficulty: null, requirements: [], equipment: [], price: null, included: [], excluded: [], notes: "" },
     recap: null,                               /* optional after completion: { text: [], media: [] } */
