@@ -261,7 +261,7 @@ html.menu-open { overflow: hidden; }
 /* reveal choreography: mask opens, lines rise, then quote, bio, signature */
 .js:not(.rm) .b-founder__mask { clip-path: inset(100% 0 0 0); transition: clip-path 1.1s var(--ease-io); }
 .js:not(.rm) .b-founder__ph img { transform: scale(1.18); transition: transform 1.6s var(--ease-out); }
-.js:not(.rm) .b-founder__eyebrow, .js:not(.rm) .b-founder__quote, .js:not(.rm) .b-founder__bio, .js:not(.rm) .b-founder__sign {
+.js:not(.rm) .b-founder__eyebrow, .js:not(.rm) .b-founder__quote, .js:not(.rm) .b-founder__bio, .js:not(.rm) .b-founder__sign, .js:not(.rm) .b-founder__act {
   opacity: 0; transform: translateY(14px); transition: opacity .8s var(--ease-out), transform .8s var(--ease-out);
 }
 .js:not(.rm) .b-founder__line > span { transform: translateY(105%); transition: transform 1s var(--ease-out); }
@@ -269,13 +269,15 @@ html.menu-open { overflow: hidden; }
 .js:not(.rm) .b-founder.is-in .b-founder__ph img { transform: none; }
 .js:not(.rm) .b-founder.is-in .b-founder__line > span,
 .js:not(.rm) .b-founder.is-in .b-founder__eyebrow, .js:not(.rm) .b-founder.is-in .b-founder__quote,
-.js:not(.rm) .b-founder.is-in .b-founder__bio, .js:not(.rm) .b-founder.is-in .b-founder__sign { opacity: 1; transform: none; }
+.js:not(.rm) .b-founder.is-in .b-founder__bio, .js:not(.rm) .b-founder.is-in .b-founder__sign, .js:not(.rm) .b-founder.is-in .b-founder__act { opacity: 1; transform: none; }
 .js:not(.rm) .b-founder__eyebrow { transition-delay: .35s; }
 .js:not(.rm) .b-founder__line:nth-child(1) > span { transition-delay: .45s; }
 .js:not(.rm) .b-founder__line:nth-child(2) > span { transition-delay: .58s; }
 .js:not(.rm) .b-founder__quote { transition-delay: .9s; }
 .js:not(.rm) .b-founder__bio { transition-delay: 1.05s; }
 .js:not(.rm) .b-founder__sign { transition-delay: 1.2s; }
+.js:not(.rm) .b-founder__act { transition-delay: 1.35s; }
+.b-founder__act { margin-top: var(--s-1); }
 .rm .b-founder__ph, .no-js .b-founder__ph { transform: none; inset: 0; }
 .b-who {
   margin-top: var(--s-6); padding-top: var(--s-4); border-top: 1px solid var(--cocoa-14);

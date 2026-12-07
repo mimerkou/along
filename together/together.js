@@ -188,34 +188,59 @@
   };
   onceIn($$("[data-gm-lines]").concat($$("[data-gm-face]")), 0.35);
 
-  /* belief 02: the discovery you are on opens its picture in the frame (scroll; hover on desktop) */
+  /* belief 02: the discovery you are on opens its picture in the big frame.
+     Desktop: the block is pinned and its progress walks the five lines; hover previews a line, leaving the list returns to the scroll.
+     Mobile: the frame sits on top and the line nearest the reading line wins. */
   var disc = $("[data-gm-disc]");
   if (disc) {
-    var items = $$(".gm__item", disc), phs = $$("[data-gm-ph]", disc), num = $("[data-gm-n]", disc);
-    var ROMAN = ["i", "ii", "iii", "iv", "v"], cur = -1, hovering = false;
+    var items = $$(".gm__item", disc), phs = $$("[data-gm-ph]", disc), num = $("[data-gm-n]", disc), list = $(".gm__list", disc);
+    var bars = $$(".gm__bars i", disc), rail = $(".gm__rail", disc), cur = -1, hovering = false, scrollI = 0;
+    var mqD = window.matchMedia("(min-width: 900px)");
+    var place = function (i) {
+      if (!rail) return;
+      var it = items[i], top = it.offsetTop + it.offsetHeight / 2;
+      rail.style.setProperty("--dy", top.toFixed(1) + "px");
+    };
+    var roll = function () {
+      if (RM || !num) return;
+      num.classList.toggle("is-roll", false); void num.offsetWidth; num.classList.toggle("is-roll", true);
+    };
     var show = function (i) {
       if (i === cur) return;
       phs.forEach(function (ph, k) { ph.classList.toggle("was-on", k === cur); ph.classList.toggle("is-on", k === i); });
       items.forEach(function (it, k) { it.classList.toggle("is-on", k === i); });
-      if (num) num.textContent = ROMAN[i];
+      bars.forEach(function (b, k) { b.style.setProperty("--f", k <= i ? 1 : 0); });
+      if (num) num.textContent = "0" + (i + 1);
+      if (cur > -1) roll();
+      place(i);
       cur = i;
     };
-    var mqD = window.matchMedia("(min-width: 900px)");
-    var pick = function () {
-      if (hovering) return;
-      var line = window.innerHeight * (mqD.matches ? 0.52 : 0.7), best = 0, bd = 1e9;
+    var pickMobile = function () {
+      var line = window.innerHeight * 0.7, best = 0, bd = 1e9;
       items.forEach(function (it, k) { var r = it.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - line); if (d < bd) { bd = d; best = k; } });
-      show(best);
+      return best;
     };
+    var sync = function () { if (!hovering) show(scrollI); };
     show(0);
     if (!RM) {
+      A.onScene(disc, function (p) {
+        if (!mqD.matches) return;
+        var q = Math.min(1, Math.max(0, (p - 0.04) / 0.9));
+        scrollI = Math.min(items.length - 1, Math.floor(q * items.length));
+        if (rail) rail.style.setProperty("--rp", q.toFixed(4));
+        sync();
+      });
       var qd = false;
-      window.addEventListener("scroll", function () { if (!qd) { qd = true; requestAnimationFrame(function () { qd = false; pick(); }); } }, { passive: true });
+      window.addEventListener("scroll", function () {
+        if (mqD.matches || qd) return;
+        qd = true; requestAnimationFrame(function () { qd = false; scrollI = pickMobile(); sync(); });
+      }, { passive: true });
+      window.addEventListener("resize", function () { if (cur > -1) place(cur); });
     }
-    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) items.forEach(function (it, k) {
-      it.addEventListener("pointerenter", function () { hovering = true; show(k); });
-      it.addEventListener("pointerleave", function () { hovering = false; pick(); });
-    });
+    if (list && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      items.forEach(function (it, k) { it.addEventListener("pointerenter", function () { hovering = true; show(k); }); });
+      list.addEventListener("pointerleave", function () { hovering = false; sync(); });
+    }
   }
 
   /* belief 03: a window opens into the whole screen; the words are read on the light of the shore */
@@ -275,52 +300,43 @@
     else new IntersectionObserver(function (es, io) { if (es[0].isIntersecting) { gk.classList.add("is-in"); io.disconnect(); } }, { threshold: 0.25 }).observe($("[data-gk-portrait]", gk));
   }
 
-  /* ================= 05 · Room for you · columns drift at their own pace ================= */
-  var gr = $("[data-gr]");
-  if (gr) {
-    var cols = $$("[data-gr-col]", gr), mqW = window.matchMedia("(min-width: 600px)");
-    A.onScene(gr, function (p, el, isStatic) {
-      cols.forEach(function (c) { c.style.setProperty("--cy", isStatic || !mqW.matches ? "0px" : f1((p - 0.5) * -110 * parseFloat(c.dataset.grCol)) + "px"); });
-    });
-    var seat = $(".gr__seat", gr);
-    if (seat && !RM && "IntersectionObserver" in window) new IntersectionObserver(function (es, io) { if (es[0].isIntersecting) { seat.classList.add("is-in"); io.disconnect(); } }, { threshold: 0.6 }).observe(seat);
+  /* ================= 05 · Room for you · the moments close into a circle and leave one place open ================= */
+  var gr = $("[data-gr]"), circ = $("[data-gr-circle]");
+  if (gr && circ) {
+    var stage = $(".gr__stage", circ), seats = $$("[data-gr-m]", circ), centreEl = $("[data-gr-centre]", circ), mqC = window.matchMedia("(min-width: 900px)");
+    var TILT = [-3, 2.5, -2, 3, -2.5, 1.5];
+    var ring = function (p, isStatic) {
+      if (!mqC.matches || isStatic) {
+        seats.forEach(function (el) { ["--x", "--y", "--r", "--o"].forEach(function (k) { el.style.removeProperty(k); }); });
+        return;
+      }
+      var W = stage.clientWidth, H = stage.clientHeight, rx = Math.min(W * 0.34, 560), ry = (H - 72) * 0.3;
+      var k = A.easeOut(A.range(p, 0.02, 0.5));              // gathering
+      var spin = (1 - k) * -38 + A.range(p, 0.5, 1) * 14;    // they spiral in, then the circle keeps turning slowly
+      seats.forEach(function (el, i) {
+        var a = (parseFloat(el.dataset.grM) + spin) * Math.PI / 180, far = 1 + (1 - k) * (0.9 + (i % 3) * 0.25);
+        var x = Math.cos(a) * rx * far, y = Math.sin(a) * ry * far, slot = el.classList.contains("gr__slot");
+        el.style.setProperty("--x", f1(x) + "px");
+        el.style.setProperty("--y", f1(y) + "px");
+        el.style.setProperty("--r", f1(TILT[i] + (1 - k) * (i % 2 ? 16 : -16)) + "deg");
+        if (!slot) el.style.setProperty("--o", (0.35 + 0.65 * A.range(p, 0, 0.18)).toFixed(3));
+      });
+      stage.style.setProperty("--rx", f1(rx) + "px"); stage.style.setProperty("--ry", f1(ry) + "px");
+      stage.style.setProperty("--ok", A.range(p, 0.3, 0.5).toFixed(3));
+      stage.style.setProperty("--so", A.range(p, 0.42, 0.56).toFixed(3));
+      stage.style.setProperty("--ds", A.easeOut(A.range(p, 0.56, 0.66)).toFixed(3));
+      centreEl.style.setProperty("--t", A.easeOut(A.range(p, 0.5, 0.64)).toFixed(3));
+      centreEl.style.setProperty("--n", A.easeOut(A.range(p, 0.64, 0.78)).toFixed(3));
+    };
+    A.onScene(circ, function (p, el, isStatic) { ring(p, isStatic); });
+    mqC.addEventListener && mqC.addEventListener("change", function () { A.refresh(); if (!mqC.matches) ring(0, true); });
   }
 
-  /* ================= 06 · Final invitation · the full stop becomes a path to one open invitation ================= */
+  /* ================= 06 · Final invitation · one open invitation, the photo drifts as you pass ================= */
   var gi = $("[data-gi]");
   if (gi) {
-    var giSvg = $("[data-gi-svg]", gi), stem = $("[data-gi-p]", gi), people = $("[data-gi-people]", gi), gdot = $("[data-gi-dot]", gi), gend = $("[data-gi-end]", gi);
-    var pimg = $(".gi__pimg img", gi), glen = null, marks = [], NS = "http://www.w3.org/2000/svg";
-    var gbuild = function () {
-      var W = gi.clientWidth, H = gi.clientHeight, mob = W < 900;
-      giSvg.setAttribute("viewBox", "0 0 " + W + " " + H);
-      var D = centre(gdot, gi), E = centre(gend, gi), d;
-      if (mob) {
-        var rx = W - 12;
-        d = "M" + f1(D.x) + " " + f1(D.y) + " C " + f1(rx) + " " + f1(D.y) + ", " + f1(rx) + " " + f1(D.y + 30) + ", " + f1(rx) + " " + f1(D.y + 70) +
-          " L " + f1(rx) + " " + f1(E.y - 90) + " C " + f1(rx) + " " + f1(E.y - 30) + ", " + f1(E.x - 40) + " " + f1(E.y - 70) + ", " + f1(E.x) + " " + f1(E.y);
-      } else {
-        var cta = centre($("[data-gi-cta]", gi), gi), Ein = { x: cta.l - 10, y: E.y };
-        var P1 = { x: (D.x + Ein.x) / 2 + 60, y: (D.y + E.y) / 2 + 24 };
-        d = "M" + f1(D.x) + " " + f1(D.y) + " C " + f1(D.x + 230) + " " + f1(D.y + 10) + ", " + f1(D.x + 170) + " " + f1(P1.y) + ", " + f1(P1.x) + " " + f1(P1.y) +
-          " C " + f1(P1.x - 220) + " " + f1(P1.y) + ", " + f1(Ein.x - 80) + " " + f1(Ein.y) + ", " + f1(Ein.x) + " " + f1(Ein.y);
-      }
-      stem.setAttribute("d", d);
-      glen = stem.getTotalLength(); stem.style.strokeDasharray = glen + " " + glen;
-      people.innerHTML = ""; marks = [];
-      [.2, .38, .56, .74].forEach(function (f) {
-        var pt = stem.getPointAtLength(glen * f), c = document.createElementNS(NS, "circle");
-        c.setAttribute("cx", f1(pt.x)); c.setAttribute("cy", f1(pt.y)); c.setAttribute("r", "3.5");
-        people.appendChild(c); marks.push({ c: c, f: f });
-      });
-    };
-    window.addEventListener("resize", function () { glen = null; });
-    onFonts(function () { glen = null; A.refresh(); });
+    var pimg = $(".gi__pimg img", gi);
     A.onScene(gi, function (p, el, isStatic) {
-      if (!glen) gbuild();
-      var k = isStatic ? 1 : A.easeOut(A.range(p, 0.25, 0.58));
-      stem.style.strokeDashoffset = f1(glen * (1 - k));
-      marks.forEach(function (m) { var on = k >= m.f; m.c.style.opacity = on ? 1 : 0; m.c.style.transform = on ? "scale(1)" : "scale(0)"; });
       if (!isStatic && pimg) pimg.style.setProperty("--gy", f1((p - 0.5) * -60) + "px");
     });
     onceIn([gi], 0.25);

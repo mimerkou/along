@@ -33,7 +33,6 @@ IMAGES = [
     ("m-shore-w",         "MA_IMG_0697.jpg",    16/10,  .78,  .5,   1600),
     # there is room for you (authentic only)
     ("c-savasana",        "MA_IMG_0750.jpg",    4/5,    .65,  .5,   1600),
-    ("c-meadow",          "SI_IMG_6471.jpg",    4/5,    .72,  .5,   1600),
     ("c-rider",           "XX_IMG_1201.jpg",    4/5,    .3,   .5,   1600),
 ]
 VIDEOS = [
@@ -42,6 +41,8 @@ VIDEOS = [
     ("v-arrival",       "IMG_0668.MOV",          1.0,  5.0,  "4:5",  720),   # arriving with suitcases, Essaouira
     ("v-park-yoga",     "IMG_5806.MOV",          2.4,  5.5,  "4:5",  720),   # movement on the road: yoga in the park (Slovenia)
     ("v-dance",         "IMG_1537.MOV",          20.7, 2.5,  "4:5",  720),   # clapping along at the dinner show (Marrakech)
+    ("v-wetsuits",      "IMG_0890.MOV",          2.0,  4.5,  "4:5",  720),   # in wetsuits on the truck to the beach (Morocco)
+    ("v-helmets",       "IMG_6156.MOV", 0.0, 2.2, "4:5", 720),   # helmets on, gorge walk (Slovenia)
 ]
 
 def crop(im, aspect, fy, fx):

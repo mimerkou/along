@@ -94,6 +94,6 @@ Builder: `tools/media/build-foinikounta.py`. Όλες οι `foinikounta/ai-*` ε
 - How It All Began (A): `movement` (SI 6127), `v-arrival` (video 0668, άφιξη στην Εσαουίρα), `v-park-yoga` (video SI 5806), `group-dusk` (MA 0981).
 - Manifesto (08.1): `b-people` (1197, A), discovery index `d-ocean` (MA 0698, A), `d-peaks` (together-14, C), `d-volcanic` (together-16, C), `d-cultures` (1493, A), `d-new` (together-15, C). Πλήρης οθόνη: `m-shore` / `m-shore-w` (MA 0697, A). Το brand editorial (C) χρησιμοποιείται μόνο για τόπους, ποτέ ως συμμετέχοντες.
 - Κλείσιμο (08.1): `i-together` (together-13, C, εικόνα διάθεσης).
-- Room for You (A): `c-savasana` (MA 0750), `c-rider` (1201), `c-meadow` (SI 6471), `v-dance` (video 1537, χειροκρότημα στο δείπνο).
+- Room for You (A): `c-savasana` (MA 0750), `c-rider` (1201), `v-dance` (video 1537, χειροκρότημα στο δείπνο). Stage 08.2: `c-meadow` αφαιρέθηκε· νέα `v-wetsuits` (video 0890, με στολές καθ' οδόν για την παραλία, Μαρόκο, 4.5s) και `v-helmets` (video 6156, με κράνη στο φαράγγι, Σλοβενία, 2.2s), 720px, χωρίς ήχο.
 - Konstantinos: placeholder (monogram). Δεν χρησιμοποιήθηκε κανένα πορτραίτο ή AI πρόσωπο.
 - Διαθέσιμα από το `together` για μελλοντική χρήση (C): 01–12, 17.
