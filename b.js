@@ -9,44 +9,48 @@
     return { x: r.left - b.left + r.width / 2, y: r.top - b.top + r.height / 2, r: r.width / 2 };
   }
 
-  /* ---------- Hero: the Dot opens into the film ---------- */
-  var hero = document.querySelector(".b-hero");
-  if (hero) {
-    var stage = hero.querySelector(".b-hero__stage");
-    var film = hero.querySelector(".b-hero__film");
-    var dot = hero.querySelector(".b-hero__title .b-dot");
-    var hud = hero.querySelector("[data-hero-hud]");
-    var geo = null;
-    function measure() {
-      // Measure with the content at rest so the dot position is stable.
-      var prevT = stage.style.getPropertyValue("--e"); stage.style.setProperty("--e", "0");
-      var c = centerIn(dot, stage);
-      stage.style.setProperty("--e", prevT || "0");
-      var w = stage.clientWidth, h = stage.clientHeight;
-      var far = Math.max(Math.hypot(c.x, c.y), Math.hypot(w - c.x, c.y), Math.hypot(c.x, h - c.y), Math.hypot(w - c.x, h - c.y));
-      geo = { x: c.x, y: c.y, r0: c.r, r1: far + 2 };
-      film.style.setProperty("--cx", c.x + "px");
-      film.style.setProperty("--cy", c.y + "px");
-    }
-    A.onScene(hero, function (p, el, isStatic) {
-      if (isStatic) return;
-      if (!geo) measure();
-      var e = A.ease(A.range(p, 0.04, 0.72));
-      film.style.setProperty("--r", (geo.r0 + (geo.r1 - geo.r0) * e).toFixed(1) + "px");
-      stage.style.setProperty("--e", e.toFixed(4));
-      stage.style.setProperty("--fade", A.range(e, 0.42, 0.78).toFixed(3));
-      stage.style.setProperty("--sub", A.range(p, 0.78, 0.9).toFixed(3));
-      /* the film control only exists once the film fills most of the frame */
-      if (hud) {
-        var on = e > 0.62;
-        if (on !== hud.classList.contains("is-film")) {
-          hud.classList.toggle("is-film", on);
-          if (!on && hud.contains(document.activeElement)) document.activeElement.blur();
-        }
-      }
+  /* ---------- Hero · H7 Βουτιά: the camera dives through the Dot of «μαζί.» ---------- */
+  var lx = document.querySelector(".lx-hero--h7");
+  if (lx) {
+    var lst = lx.querySelector(".lx-stage"), lfilm = lx.querySelector(".lx-film"), lhud = lx.querySelector("[data-hero-hud]");
+    var lvid = lfilm.querySelector("video"), lgeo = null;
+    var setFilmHud = function (on) {
+      if (!lhud || on === lhud.classList.contains("is-film")) return;
+      lhud.classList.toggle("is-film", on);
+      if (!on && lhud.contains(document.activeElement)) document.activeElement.blur();
+    };
+    var measureLx = function () {
+      var prev = lst.style.getPropertyValue("--k"); lst.style.setProperty("--k", "0");
+      var W = lst.clientWidth, H = lst.clientHeight;
+      var r = lx.querySelector(".lx-title .b-dot").getBoundingClientRect(), bx = lst.getBoundingClientRect();
+      var g = { cx: r.left - bx.left + r.width / 2, cy: r.top - bx.top + r.height / 2, r0: r.width / 2 };
+      g.far = Math.max(Math.hypot(g.cx, g.cy), Math.hypot(W - g.cx, g.cy), Math.hypot(g.cx, H - g.cy), Math.hypot(W - g.cx, H - g.cy)) + 4;
+      lx.querySelector(".lx-zoom").style.transformOrigin = g.cx.toFixed(1) + "px " + g.cy.toFixed(1) + "px";
+      lfilm.style.setProperty("--cx", g.cx.toFixed(1) + "px"); lfilm.style.setProperty("--cy", g.cy.toFixed(1) + "px");
+      lst.style.setProperty("--k", prev || "0");
+      lgeo = g;
+    };
+    A.onScene(lx, function (p, el, isStatic) {
+      if (!lgeo) measureLx();
+      if (isStatic) { lfilm.style.setProperty("--r", lgeo.r0 + "px"); return; }
+      /* one gesture: the film opens from the Dot while the words leave through their own masks,
+         nearest to the Dot first (μαζί down, then εμπειρίες and περισσότερες up), solid until gone */
+      var z = A.range(p, 0.02, 0.66), e = z * z * (3 - 2 * z), dive = Math.pow(e, 1.9);
+      lfilm.style.setProperty("--r", (lgeo.r0 * (1 + (lgeo.far / lgeo.r0 - 1) * dive)).toFixed(1) + "px");
+      var t = A.range(p, 0.02, 0.36);
+      lst.style.setProperty("--q3", A.ease(A.range(t, 0, 0.62)).toFixed(4));
+      lst.style.setProperty("--q2", A.ease(A.range(t, 0.14, 0.8)).toFixed(4));
+      lst.style.setProperty("--q1", A.ease(A.range(t, 0.28, 1)).toFixed(4));
+      lst.style.setProperty("--qf", A.ease(A.range(t, 0, 0.55)).toFixed(4));
+      lst.style.setProperty("--dive", dive.toFixed(4));
+      lst.style.setProperty("--k", e.toFixed(4));
+      lst.style.setProperty("--sub", A.ease(A.range(p, 0.7, 0.82)).toFixed(4));
+      setFilmHud(dive > 0.5);
+      /* the Dot is a live window from the first frame: keep the film running unless the visitor paused it */
+      if (lvid && lvid.paused && !lvid.dataset.userPaused && !A.rm) lvid.play().catch(function () {});
     });
-    window.addEventListener("resize", function () { geo = null; });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { geo = null; A.refresh(); });
+    window.addEventListener("resize", function () { lgeo = null; });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { lgeo = null; A.refresh(); });
   }
 
   /* ---------- Next journey: two apertures connect into one diptych ---------- */
@@ -132,58 +136,26 @@
     }
   }
 
-  /* ---------- Programme: filter + aperture lens preview ---------- */
-  var prog = document.querySelector("[data-programme]");
-  if (prog) {
-    var rows = prog.querySelectorAll(".b-row");
-    document.querySelectorAll(".b-filter button").forEach(function (btn, _, all) {
-      btn.addEventListener("click", function () {
-        all.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
-        var f = btn.dataset.filter;
-        rows.forEach(function (r) { r.classList.toggle("is-hidden", f !== "all" && r.dataset.kind !== f); });
-      });
+  /* ---------- Trips & Events · B: lane balance (hover, focus, the switch, swipe) ---------- */
+  var bw = document.querySelector("[data-te-b]");
+  if (bw) {
+    var setLane = function (k) {
+      bw.dataset.active = k;
+      bw.querySelectorAll("[data-lane-btn]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.laneBtn === k ? "true" : "false"); });
+    };
+    bw.querySelectorAll("[data-lane-btn]").forEach(function (b) { b.addEventListener("click", function () { setLane(b.dataset.laneBtn); }); });
+    var laneDesk = window.matchMedia("(min-width: 900px) and (hover: hover)");
+    bw.querySelectorAll("[data-lane]").forEach(function (l) {
+      l.addEventListener("mouseenter", function () { if (laneDesk.matches) setLane(l.dataset.lane); });
+      l.addEventListener("focusin", function () { if (window.innerWidth >= 900) setLane(l.dataset.lane); });
     });
-    /* Reserved preview column: two layers cross-open through a circular aperture */
-    var preview = prog.querySelector("[data-preview]");
-    if (preview) {
-      var layers = preview.querySelectorAll("[data-layer]"),
-          capDate = preview.querySelector("[data-cap-date]"), capTitle = preview.querySelector("[data-cap-title]"),
-          idle = { date: capDate.textContent, title: capTitle.textContent };
-      var top = -1, current = null, hideT = 0, underT = 0;
-      var show = function (row) {
-        clearTimeout(hideT);
-        if (current === row) return;
-        current = row;
-        var next = top === 0 ? 1 : 0, prev = top, L = layers[next];
-        L.querySelector("img").src = row.dataset.img;
-        L.style.zIndex = 2;
-        if (prev > -1) layers[prev].style.zIndex = 1;
-        L.classList.remove("is-on"); void L.offsetWidth; L.classList.add("is-on");
-        top = next;
-        clearTimeout(underT);
-        underT = setTimeout(function () { if (prev > -1 && prev !== top) layers[prev].classList.remove("is-on"); }, 750);
-        capDate.textContent = row.querySelector(".b-row__date").textContent;
-        capTitle.textContent = row.querySelector(".b-row__title").textContent;
-        preview.classList.add("is-active");
-      };
-      var hide = function () {
-        current = null;
-        layers.forEach(function (l) { l.classList.remove("is-on"); });
-        capDate.textContent = idle.date; capTitle.textContent = idle.title;
-        preview.classList.remove("is-active");
-      };
-      var soon = function () { clearTimeout(hideT); hideT = setTimeout(hide, 120); };
-      rows.forEach(function (row) {
-        row.addEventListener("mouseenter", function () { show(row); });
-        row.addEventListener("focusin", function () { show(row); });
-      });
-      var index = prog.querySelector(".b-programme__index");
-      index.addEventListener("mouseleave", soon);
-      index.addEventListener("focusout", function (e) { if (!index.contains(e.relatedTarget)) soon(); });
-      document.querySelectorAll(".b-filter button").forEach(function (btn) {
-        btn.addEventListener("click", function () { if (current && current.classList.contains("is-hidden")) hide(); });
-      });
-    }
+    var x0 = null;
+    bw.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    bw.addEventListener("touchend", function (e) {
+      if (x0 === null || window.innerWidth >= 900) return;
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 60) setLane(dx < 0 ? "event" : "trip");
+    }, { passive: true });
   }
 
   /* ---------- Closing: the final dot opens one last time ---------- */
@@ -203,6 +175,9 @@
   }
 
   A.start();
+  if (lx && !A.rm) {
+    setTimeout(function () { var v = document.getElementById("b-film"); if (v && v.paused && !v.dataset.userPaused) v.play().catch(function () {}); }, 700);
+  }
   /* ---------- Stage 02.2 ---------- */
   /* Film control mirrors the real playback state (scroll pauses, manual pauses, autoplay) */
   var vid = document.getElementById("b-film"), vbtn = document.querySelector('[data-video-toggle="b-film"]');
@@ -219,7 +194,7 @@
   }
 
   /* «Πώς ταξιδεύουμε»: smooth scroll to the start of the reels, focus moves with it */
-  var how = document.querySelector('.b-hero__actions a[href="#reels"]'), reels = document.getElementById("reels");
+  var how = document.querySelector('.lx-actions a[href="#reels"]'), reels = document.getElementById("reels");
   if (how && reels) {
     how.addEventListener("click", function (ev) {
       ev.preventDefault();
@@ -235,8 +210,9 @@
   document.querySelectorAll("[data-future]").forEach(function (a) {
     a.addEventListener("click", function (ev) {
       ev.preventDefault();
-      var out = a.parentElement.querySelector("[data-future-out]");
-      if (out) out.textContent = "Prototype · " + a.dataset.futureNote;
+      var sec = a.closest("section[id]");
+      var out = a.parentElement.querySelector("[data-future-out]") || (sec && sec.querySelector("[data-future-out]"));
+      if (out) out.textContent = "Prototype · " + (a.dataset.futureNote || ("θα οδηγεί στο " + a.dataset.future));
     });
   });
 

@@ -67,3 +67,18 @@
 - **Video:** the Dot is a live film window from the first frame (playback resumes unless the visitor paused it). The control appears only once the film covers the frame and hides again on reverse scroll. Labels mirror the real play/pause state.
 - **Checks:** 1440/768/390 for the first frame, the exit stages and the final state; scripted forward/reverse plus pause/play; reduced motion (static composition, poster in the Dot, no film line); no page errors.
 - **Pending:** final approval, then port H7 + B into the root and remove /design-lab/.
+
+## Stage 03.5 — H7 + Trips & Events B στην αρχική (root)
+- **Χτίστηκε:** η αρχική σελίδα (root) παίρνει πλέον το H7 «Βουτιά / Refined» και το Trips & Events B «Κοντά / Μακριά» (σενάριο: ένα πραγματικό ταξίδι, άδεια κατάσταση για τις δράσεις). Τα δύο sections είναι static markup βγαλμένο από το lab, χωρίς fixtures ή chips «Test».
+- **Δολομίτες – Βενετία μέσα στο B:** η λωρίδα των ταξιδιών δείχνει το επόμενο ταξίδι με τα facts (Ημερομηνίες 3–8 Ιουνίου 2027, Διάρκεια, Μορφή, Πρόγραμμα & τιμή) και τα CTA «Δες περισσότερα» / «Δήλωσε ενδιαφέρον». Η ίδια αλλαγή έγινε και στο lab (trips.js `leadTrip`).
+- **Παραμένει:** η ενότητα #next με τους Δολομίτες κάτω από το hero.
+- **CSS:** στο τέλος του b.css μπήκαν το κοινό frame `.lx-*`, το H7, τα κοινά Trips, το B και η refinement του, και τα lead/facts. Το `.lab-te` έγινε `.b-trips`.
+- **JS:** στο b.js το hero είναι μόνο H7 (dot measure, mask exit, βουτιά, film HUD, delayed play). Το παλιό programme filter αντικαταστάθηκε από το lane switching του B (hover, focus, switch, swipe). Τα data-future links χωρίς δικό τους note γράφουν στο note του section.
+- **Preload:** πλέον φορτώνει πρώτα τη φωτογραφία coast (LCP) αντί για το poster του film.
+- **/design-lab/:** μένει online και αμετάβλητο ως εργαλείο σύγκρισης.
+- **Έλεγχοι:**
+  - Screenshots στα 1440/768/390 (hero στην αρχή, trips).
+  - H7 forward/reverse, toggle (κρυφό στην αρχή, Παύση/Αναπαραγωγή στο τέλος), reduced motion.
+  - Το video παίζει (paused:false).
+  - Κανένα JS error.
+- **Εκκρεμεί:** πραγματικές σελίδες ταξιδιού και φόρμας ενδιαφέροντος. Final QA.

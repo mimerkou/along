@@ -490,3 +490,20 @@ a:hover .te-media img, a:focus-visible .te-media img { transform: scale(1.045); 
 @media (max-width: 899px) {
   .lx-hero--h7 .lx-photo::after { background: linear-gradient(180deg, rgb(23 18 15 / .42) 0%, rgb(23 18 15 / .3) 40%, rgb(23 18 15 / .08) 62%, rgb(23 18 15 / .35) 100%); }
 }
+
+/* Stage 03.4b · B: the next trip carries the «δολομίτες – βενετία» facts and CTAs */
+.te-b__lead { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(1.25rem, 2.4vw, 2.5rem); align-items: end; }
+.te-b__leadimg { display: block; }
+.te-b__leadtxt { display: grid; gap: .55rem; padding-bottom: 0; }
+.te-b__leadk { color: var(--parchment); }
+.te-b__leadtitle { font-size: clamp(1.9rem, .9rem + 2vw, 3.1rem); font-weight: 800; letter-spacing: -.045em; line-height: .92; text-transform: lowercase; }
+.te-b__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--s-2); border-top: 1px solid rgb(247 240 229 / .24); }
+.te-b__facts > div { display: grid; gap: .3rem; padding: .85rem 1rem .85rem 0; border-bottom: 1px solid rgb(247 240 229 / .24); }
+.te-b__facts > div:nth-child(even) { padding-left: 1rem; border-left: 1px solid rgb(247 240 229 / .24); }
+.te-b__facts dd { font-weight: 600; font-size: .9375rem; }
+.te-b__acts { position: relative; display: flex; flex-wrap: wrap; gap: .6rem; margin-top: var(--s-2); }
+.btn--ghost-light { --btn-bg: transparent; --btn-fg: var(--parchment); box-shadow: inset 0 0 0 1.5px var(--parchment); }
+.btn--ghost-light:hover, .btn--ghost-light:focus-visible { --btn-bg: rgb(247 240 229 / .12); }
+.te-b__note { flex-basis: 100%; min-height: 1.2em; color: var(--parchment); text-transform: none; letter-spacing: 0; font-size: .8125rem; }
+@media (max-width: 1199px) and (min-width: 900px) { .te-b__lead { grid-template-columns: 1fr; } .te-b__lead .te-media { aspect-ratio: 16 / 10; } }
+@media (max-width: 899px) { .te-b__lead { grid-template-columns: 1fr; } }

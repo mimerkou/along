@@ -137,9 +137,29 @@
     return '<section class="te-b__lane te-b__lane--event' + (list.length ? "" : " is-empty") + '" data-lane="event" aria-labelledby="te-b-ev"><div class="te-b__top"><h3 class="te-b__word" id="te-b-ev">δράσεις<span class="b-dot" aria-hidden="true"></span><span class="sr-only">.</span></h3><p class="te-b__count meta">' + (events.length ? pad(events.length) + " " + (events.length === 1 ? "προγραμματισμένη" : "προγραμματισμένες") : "Σύντομα") + '</p></div><p class="te-b__desc">Πεζοπορίες, outdoor δράσεις και retreats, για να βρισκόμαστε μαζί όλο τον χρόνο.</p>' + inner +
       '<a class="tline te-b__all" href="#trips" data-future="/draseis/" data-future-note="θα οδηγεί στη σελίδα των δράσεων (/draseis/).">' + (rest > 0 ? "Όλες οι δράσεις · +" + rest : "Όλες οι δράσεις") + "</a></section>";
   }
+  var MONG = ["Ιανουαρίου", "Φεβρουαρίου", "Μαρτίου", "Απριλίου", "Μαΐου", "Ιουνίου", "Ιουλίου", "Αυγούστου", "Σεπτεμβρίου", "Οκτωβρίου", "Νοεμβρίου", "Δεκεμβρίου"];
+  function whenLong(it) {
+    var a = dt(it.start), b = it.end ? dt(it.end) : null;
+    if (!b) return a.getDate() + " " + MONG[a.getMonth()] + " " + a.getFullYear();
+    if (a.getMonth() === b.getMonth()) return a.getDate() + "–" + b.getDate() + " " + MONG[a.getMonth()] + " " + a.getFullYear();
+    return a.getDate() + " " + MONG[a.getMonth()] + " – " + b.getDate() + " " + MONG[b.getMonth()] + " " + b.getFullYear();
+  }
+  /* The next trip carries the copy and styling of the «δολομίτες – βενετία» section: facts + the two CTAs */
+  function leadTrip(it) {
+    var page = href(it), form = "/endiaferon/?trip=" + it.id;
+    return '<article class="te-b__lead" aria-labelledby="te-b-lead-t">' +
+      '<a class="te-b__leadimg" href="#trips" tabindex="-1" aria-hidden="true" data-future="' + page + '" data-future-note="Η σελίδα του ταξιδιού θα προστεθεί στην επόμενη φάση.">' + img(it, "(min-width: 900px) 30vw, 90vw", "te-media--lead") + "</a>" +
+      '<div class="te-b__leadtxt"><p class="meta te-b__leadk">Το επόμενο ταξίδι</p>' +
+      '<h4 class="te-b__leadtitle" id="te-b-lead-t">' + esc(it.title) + "</h4>" +
+      '<p class="te-b__leadline">' + it.place + " · " + it.line + "</p>" + test(it) +
+      '<dl class="te-b__facts"><div><dt class="meta">Ημερομηνίες</dt><dd>' + whenLong(it) + '</dd></div><div><dt class="meta">Διάρκεια</dt><dd>' + span(it) + '</dd></div><div><dt class="meta">Μορφή</dt><dd>Ομαδικό ταξίδι</dd></div><div><dt class="meta">Πρόγραμμα &amp; τιμή</dt><dd>Σύντομα</dd></div></dl>' +
+      '<div class="te-b__acts"><a class="btn btn--ghost-light" href="#trips" data-future="' + page + '" data-future-note="Η σελίδα του ταξιδιού θα προστεθεί στην επόμενη φάση."><span>Δες περισσότερα</span><span class="btn__dot" aria-hidden="true"></span></a>' +
+      '<a class="btn btn--light" href="#trips" data-future="' + form + '" data-future-note="Η φόρμα ενδιαφέροντος, με προεπιλεγμένο αυτό το ταξίδι, θα προστεθεί στην επόμενη φάση."><span>Δήλωσε ενδιαφέρον</span><span class="btn__dot" aria-hidden="true"></span></a>' +
+      '<p class="te-b__note meta" role="status" aria-live="polite" data-future-out></p></div></div></article>';
+  }
   function laneTrips() {
     var lead = trips[0], others = trips.slice(1, 3), rest = more(trips, 1 + others.length);
-    var inner = lead ? link(lead, "te-b__lead", img(lead, "(min-width: 900px) 34vw, 90vw", "te-media--lead") + '<span class="te-b__leadtxt"><span class="meta">' + when(lead) + " · " + span(lead) + '</span><span class="te-b__leadtitle">' + esc(lead.title) + '</span><span class="te-b__leadline">' + lead.place + " · " + lead.line + "</span>" + test(lead) + "</span>") +
+    var inner = lead ? leadTrip(lead) +
       (others.length ? '<ul class="te-b__more">' + others.map(function (it) {
         return "<li>" + link(it, "te-b__row", thumb(it) + '<span class="te-b__rowt"><span class="te-b__rowtitle">' + esc(it.title) + '</span><span class="meta">' + when(it) + " · " + it.place + "</span>" + test(it) + "</span>") + "</li>";
       }).join("") + "</ul>" : "")
