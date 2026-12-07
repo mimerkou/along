@@ -529,5 +529,6 @@
 - Δεδομένα: `AlongData.completed()` (κοινός resolver). Φοινικούντα: `storyImageSource: "demo"`, οπότε εδώ φαίνεται η αυθεντική αεροφωτογραφία (Nikos Tsiak). Οι AI εικόνες δεν μπαίνουν πουθενά στη σελίδα. Demo εικόνες (`shared/media/stories/`) μόνο ως επισημασμένο fallback και στο `?preview=many`.
 - Nav: «Ιστορίες» → /stories/ σε header, mobile menu και footer όλων των σελίδων. Αρχική: «Όλες οι ιστορίες» → /stories/.
 - Checks: 1440/768/390, φίλτρα και συνδυασμοί, `?preview=0|1|2|3|many` (0, 1, 2, 3, 14 εμπειρίες, Load More, έτη), reduced motion, χωρίς JS, ένα video τη φορά στο Moments, κανένα console error ή οριζόντιο overflow.
+- Header (όλες οι σελίδες): η ενεργή γλώσσα στο ΕΛ / EN έχει πλέον μια μικρή τελεία από κάτω αντί για υπογράμμιση (Terracotta στο ανοιχτό, Parchment στο σκούρο και στο μενού).
 - Pending: αυθεντικό υλικό Φοινικούντας, αγγλική έκδοση, WordPress.
 

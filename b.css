@@ -46,7 +46,8 @@
 .b-header__end { display: flex; justify-content: flex-end; align-items: center; gap: 1.1rem; }
 .lang { display: inline-flex; gap: .35rem; font-size: .8125rem; font-weight: 600; letter-spacing: .06em; }
 .lang a { padding: .5rem .1rem; opacity: .6; }
-.lang a[aria-current] { opacity: 1; }
+.lang a[aria-current] { opacity: 1; position: relative; }
+.lang a[aria-current]::after { content: ""; position: absolute; left: 50%; bottom: .1rem; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--sienna); }
 .lang span { opacity: .4; padding: .5rem 0; }
 .b-header[data-over="dark"] .b-header__cta { --btn-bg: var(--parchment); --btn-fg: var(--cocoa); }
 .b-menu-btn { display: none; align-items: center; gap: .6rem; min-height: 44px; padding: 0 .2rem; font-size: .875rem; font-weight: 600; }
@@ -423,7 +424,7 @@ html.menu-open { overflow: hidden; }
 .proto-b [data-tone="dark"] .tline::after,
 .b-header[data-over="dark"] .b-nav a::after { background: var(--parchment); }
 .b-header[data-over="dark"] .lang a, .b-header[data-over="dark"] .lang span { opacity: 1; }
-.b-header[data-over="dark"] .lang a[aria-current] { text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1.5px; }
+.b-header[data-over="dark"] .lang a[aria-current]::after { background: var(--parchment); }
 /* index: no opacity dimming on Olive; the hovered row deepens instead */
 .b-programme__list:hover .b-row:not(:hover), .b-programme__list:focus-within .b-row:not(:focus-within) { opacity: 1; }
 .b-row { transition: background-color var(--t-mid) var(--ease-out); }
@@ -542,7 +543,7 @@ html.menu-open { overflow: hidden; }
   html.menu-open .b-header .logo-dark { opacity: 0; }
   html.menu-open .b-header .logo-light { opacity: 1; }
   html.menu-open .b-header .lang a, html.menu-open .b-header .lang span { opacity: 1; }
-  html.menu-open .b-header .lang a[aria-current] { text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1.5px; }
+  html.menu-open .b-header .lang a[aria-current]::after { background: var(--parchment); }
 }
 .rm .b-burger i { transition: none; }
 
