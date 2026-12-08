@@ -13,7 +13,7 @@ html:has(.page-contact) { scroll-behavior: smooth; }
 
 /* ================= 01 · Contact Introduction ================= */
 .ci {
-  position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end;
+  position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center;
   max-width: var(--max); margin: 0 auto; padding: calc(var(--header-h) + clamp(2rem, 1rem + 2.6vw, 3.5rem)) var(--gutter) clamp(2.5rem, 1.5rem + 2vw, 3.5rem);
 }
 .ci-text { grid-column: 1 / span 6; position: relative; z-index: 1; padding-bottom: clamp(.5rem, 2vw, 2rem); }
@@ -25,9 +25,9 @@ html:has(.page-contact) { scroll-behavior: smooth; }
 .ci-l > span { display: inline-block; }
 .ci-copy { margin-top: clamp(1.4rem, 1rem + 1vw, 2rem); max-width: 31rem; font-size: var(--fs-lead); line-height: 1.55; color: var(--cocoa-72); }
 .ci-act { display: flex; flex-wrap: wrap; gap: .4rem 2rem; margin-top: clamp(1.4rem, 1rem + 1vw, 2.2rem); }
+.ci-act { display: none; }
+@media (max-width: 899px) { .ci-act { display: flex; } }
 .ci-go:hover .ci-go__arrow, .ci-go:focus-visible .ci-go__arrow { transform: translateY(3px); }
-.ci-alt { color: var(--cocoa-72); }
-.ci-alt:hover, .ci-alt:focus-visible { color: var(--cocoa); }
 
 /* ---- Collage: one arch + three prints, an Olive arch behind them ---- */
 .ci-collage { grid-column: 7 / span 6; position: relative; height: clamp(420px, 100svh - var(--header-h) - 13rem, 540px); min-height: 420px; }
