@@ -5,7 +5,7 @@
 
 .page-trips main { background: var(--parchment); }
 .b-nav a[aria-current="page"]::after { transform: scale(1); }
-.b-menu__list a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .12em; }
+.b-menu__list a[aria-current="page"] .b-menu__w { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .12em; }
 .b-footer__col a[aria-current="page"]::before { transform: scale(1); margin-right: .5rem; }
 
 /* shared section head (editorial, left-weighted) */
@@ -328,6 +328,7 @@
   .th__foot { grid-template-columns: 1fr; gap: 1.25rem; justify-items: start; }
   .th__tally { top: auto; bottom: auto; right: auto; left: var(--gutter); top: calc(var(--header-h) + 3.8rem); text-align: left; }
   .th__eyebrow { top: calc(var(--header-h) + 1.5rem); }
+  .th__media.ph::after { display: none; }   /* mobile: the hero stays clean, no media tag */
   .th__media img { object-position: 38% center; }
   .tu { padding: var(--s-5) var(--gutter); }
   .tu-body { grid-template-columns: 1fr; row-gap: var(--s-5); }

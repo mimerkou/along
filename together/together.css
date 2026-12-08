@@ -236,7 +236,6 @@
 .gr__title { margin-top: 1.3rem; font-weight: 800; letter-spacing: -.045em; line-height: .92; text-transform: lowercase; font-size: clamp(2.5rem, 1rem + 4.2vw, 5.5rem); text-wrap: balance; }
 .gr__second { margin-top: .9rem; font-weight: 300; font-size: clamp(1.9rem, 1rem + 2.7vw, 3.9rem); letter-spacing: -.035em; line-height: 1.02; color: var(--olive); text-transform: lowercase; }
 .gr__note { font-size: var(--fs-lead); line-height: 1.55; color: var(--cocoa-72); max-width: 26rem; }
-.gr__note--lead { font-weight: 600; color: var(--cocoa); font-size: clamp(1.15rem, 1rem + .45vw, 1.4rem); line-height: 1.35; letter-spacing: -.01em; }
 
 /* «σένα»: the word is made of people. Each letter is a window onto one moment; on scroll the letters dissolve and the four moments open. */
 .gr__word { position: relative; margin-top: clamp(1.5rem, 1rem + 2vw, 3rem); }
@@ -263,7 +262,7 @@
 
 /* ================= 06 · Final invitation · The Path Continues ================= */
 .gi { position: relative; overflow: hidden; padding: clamp(6rem, 4rem + 6vw, 10rem) var(--gutter);
-  background: radial-gradient(70% 70% at 88% 100%, rgb(181 106 77 / .2), transparent 70%), var(--cocoa); color: var(--parchment); }
+  background: radial-gradient(70% 70% at 88% 100%, rgb(181 106 77 / .16), transparent 70%), radial-gradient(90% 80% at 10% 0%, #75825b, transparent 70%), var(--olive); color: var(--parchment); }
 .gi__inner { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-3); align-items: center; }
 .gi__text { grid-column: 1 / span 7; position: relative; z-index: 2; }
 .gi__title { margin-top: 1.3rem; font-weight: 800; letter-spacing: -.05em; line-height: .9; text-transform: lowercase; font-size: clamp(2.8rem, 1rem + 5.4vw, 7.4rem); text-wrap: balance; }

@@ -58,12 +58,16 @@
   }
 
   /* the sea line of the event «Η εμπειρία»: a soft swell, phase in radians, amp 0–1 (viewBox 1200×80) */
-  function wave(ph, amp) {
-    var d = "";
-    for (var i = 0; i <= 60; i++) {
-      var X = i * 20, Y = 40 + amp * (Math.sin(X / 1200 * Math.PI * 4 + ph) * 16 + Math.sin(X / 1200 * Math.PI * 9 - ph * 1.6) * 5);
-      d += (i ? "L" : "M") + X + " " + Y.toFixed(1);
-    }
+  /* «The Tide»: one clean swell drawn in real pixels (no stretched viewBox), so the curve keeps its shape at every width.
+     Crest count follows the width (≈1 on a phone, ≈2 on desktop); the ends taper towards the horizon line. */
+  function waveY(t, ph, amp, w, h) {
+    var cyc = Math.max(1, Math.min(2.25, w / 540)), env = .45 + .55 * Math.sin(Math.PI * t);
+    return h / 2 + amp * env * h * .3 * Math.sin(t * Math.PI * 2 * cyc + ph);
+  }
+  function wave(ph, amp, w, h) {
+    w = w || 1200; h = h || 80;
+    var n = Math.max(48, Math.round(w / 6)), d = "";
+    for (var i = 0; i <= n; i++) { var t = i / n; d += (i ? "L" : "M") + (t * w).toFixed(1) + " " + waveY(t, ph, amp, w, h).toFixed(2); }
     return d;
   }
   /* ---------- Not found / unpublished ---------- */
@@ -142,7 +146,7 @@
         '<aside class="tp-jx__with" data-reveal style="--d:120ms">' +
         (who.length ? '<p class="meta tp-jx__k">Σε συνεργασία με</p>' + who.map(function (q) { return '<p class="tp-jx__who"><b>' + esc(q.name) + "</b>" + (q.role ? "<span>" + esc(q.role) + "</span>" : "") + "</p>"; }).join("") : "") +
         '<p class="meta tp-jx__meta">' + (done ? "Ολοκληρώθηκε · " : "") + esc(D.range(x)) + "<br>" + esc(x.locationLabel || x.region || "") + "</p></aside>" +
-        '<div class="tp-jx__tide" aria-hidden="true"><svg viewBox="0 0 1200 80" preserveAspectRatio="none" focusable="false"><path class="tp-jx__wave" d="' + wave(0, 1) + '"/></svg><span class="tp-jx__dot"></span></div>' +
+        '<div class="tp-jx__tide" aria-hidden="true"><svg viewBox="0 0 1200 80" focusable="false"><path class="tp-jx__wave" d="' + wave(0, 1) + '"/></svg><span class="tp-jx__dot"></span></div>' +
         (text[0] ? '<p class="tp-jx__lead" data-reveal>' + esc(text[0]) + "</p>" : "") +
         (text.length > 1 ? '<div class="tp-jx__body" data-reveal style="--d:120ms">' + text.slice(1).map(function (q) { return "<p>" + esc(q) + "</p>"; }).join("") + "</div>" : "") +
         (pm ? '<figure class="tp-jx__pano"><div class="tp-jx__win">' + img(pm.src, pm.alt, "100vw") + "</div>" + srcTag(pm) + "</figure>" : "") +
@@ -456,18 +460,26 @@
 
     /* 02 · event «The Tide»: the line swells with the scroll, the Τελεία rides it, the panorama opens from the horizon */
     var tide = root.querySelector(".tp-jx__tide");
+    if (tide && RM) {   /* reduced motion: still draw the calm curve in real pixels, the Τελεία rests on it (CSS) */
+      var rmFit = function () { var r = tide.getBoundingClientRect(), sv = tide.querySelector("svg");
+        sv.setAttribute("viewBox", "0 0 " + Math.round(r.width) + " " + Math.round(r.height)); tide.querySelector("path").setAttribute("d", wave(0, .8, r.width, r.height));
+        var d0 = tide.querySelector(".tp-jx__dot"); d0.style.left = (.62 * r.width).toFixed(1) + "px"; d0.style.top = waveY(.62, 0, .8, r.width, r.height).toFixed(1) + "px"; };
+      rmFit(); window.addEventListener("resize", rmFit);
+    }
     if (tide && !RM) {
-      var wv = tide.querySelector("path"), wd = tide.querySelector(".tp-jx__dot"), wsec = tide.closest("section");
+      var wv = tide.querySelector("path"), wd = tide.querySelector(".tp-jx__dot"), wsec = tide.closest("section"), wsv = tide.querySelector("svg"), wbox = "";
       var pano = wsec.querySelector(".tp-jx__win"), port = wsec.querySelector(".tp-jx__port");
       wsec.classList.add("is-live");
       var tick = function (p) {
         var vh = window.innerHeight, tr = tide.getBoundingClientRect();
         var q = A.clamp((vh - tr.top) / (vh * .85), 0, 1.6);   /* 0 → the line enters, 1 → it sits at ~15% from the top */
         var ph = q * Math.PI * 1.4, amp = .35 + .65 * eo(Math.min(q, 1));
-        wv.setAttribute("d", wave(ph, amp));
+        var W = tr.width, H = tr.height, box = "0 0 " + Math.round(W) + " " + Math.round(H);
+        if (box !== wbox) { wsv.setAttribute("viewBox", box); wbox = box; }
+        wv.setAttribute("d", wave(ph, amp, W, H));
         var L = wv.getTotalLength(); wv.style.strokeDasharray = L; wv.style.strokeDashoffset = (L * (1 - eo(rng(q, 0, .8)))).toFixed(1);
-        var k = rng(q, .1, 1.3), X = k * 1200, Y = 40 + amp * (Math.sin(X / 1200 * Math.PI * 4 + ph) * 16 + Math.sin(X / 1200 * Math.PI * 9 - ph * 1.6) * 5);
-        wd.style.transform = "translate(" + (k * tr.width).toFixed(1) + "px," + (Y / 80 * tr.height).toFixed(1) + "px) translate(-50%,-50%)";
+        var k = rng(q, .1, 1.3);
+        wd.style.transform = "translate(" + (k * W).toFixed(1) + "px," + waveY(k, ph, amp, W, H).toFixed(1) + "px) translate(-50%,-50%)";
         wd.style.opacity = rng(q, .05, .2).toFixed(3);
         if (pano) {
           var pr = pano.getBoundingClientRect(), o = eo(A.clamp((vh - pr.top) / (vh * .7), 0, 1));

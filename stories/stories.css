@@ -5,7 +5,7 @@
 
 .page-stories main { background: var(--parchment); }
 .b-nav a[aria-current="page"]::after { transform: scale(1); }
-.b-menu__list a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .12em; }
+.b-menu__list a[aria-current="page"] .b-menu__w { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .12em; }
 .b-footer__col a[aria-current="page"]::before { transform: scale(1); margin-right: .5rem; }
 .page-stories { --print: #F4ECE0; --print-shadow: 0 1px 0 rgb(58 48 44 / .08), 0 22px 40px -18px rgb(20 14 12 / .65); }
 html:has(.page-stories) { scroll-behavior: smooth; }
