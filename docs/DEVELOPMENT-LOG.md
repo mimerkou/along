@@ -746,6 +746,7 @@
 - Header: logo Olive ↔ CTA Olive σε 20 σελίδες (αρχικά, ενότητες, sticky), 1440/390· mobile menu (Esc, focus, links ανά γλώσσα)· switcher με context.
 - Φόρμα EL/EN: προεπιλογή, ολοκληρωμένη/άκυρη εμπειρία (notice), conditional πεδία, validation, demo «not sent», privacy link· «Έλα μαζί μας / Come along» → contact. Fixtures (`?up/done`, `?preview=0|1|many`, `?asof`) χωρίς δημοσίευση.
 - Keyboard: 30 Tab ανά σελίδα σε 22 σελίδες, ορατό focus παντού· accordions, φίλτρα, TOC (ίδιος αριθμός EL/EN).
+- Live (along-travel.netlify.app, commit d40ea31, μέσω του built-in browser): 22 σελίδες (αρχική, δράσεις, Dolomites, Φοινικούντα, together, stories, contact με context, faq, όροι, απόρρητο, 404 EL/EN): 200 / πραγματικό 404, X-Robots-Tag noindex, lang, title, canonical, 3 hreflang, switcher, header CTA, χωρίς ελληνικό στα EN, χωρίς overflow ή broken εικόνες, fonts loaded. 301 `/trips` και `/taxidia/*`. Header Olive κανόνας σε events/404/αρχική 1440 και 390. Φόρμα: προεπιλογή, notice «not a booking», preview, Morocco «already taken place». Ίδια συμπεριφορά με το local.
 - Requires approval: ελληνικά meta descriptions στα single pages (γενικό κείμενο, τα EN είναι ανά εμπειρία)· «express interest» (νομικά EN) / «Register interest» (UI)· Instagram @soma.retreatlab στο along.· Σλοβενία Απρ (Trips) / Μάι (Stories, ημ. λήξης).
 - Pending: έγκριση αγγλικών κειμένων· νομικός έλεγχος EL+EN· email επικοινωνίας· production domain (ORIGIN στα build scripts και στο trip-head.js)· backend φόρμας· WordPress.
 
