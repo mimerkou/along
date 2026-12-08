@@ -133,11 +133,22 @@ Full Moon SUP Yoga Retreat (Φοινικούντα), τελικά ζεύγη:
 | Contact Information | Τρόποι επικοινωνίας | πιο άμεσα, πιο προσωπικά. | Other ways to connect | a more personal approach. |
 | FAQ Invitation | Χρήσιμες πληροφορίες | μήπως έχουμε ήδη την απάντηση; | Good to know | perhaps we already have the answer. |
 
+## 9a. Συχνές ερωτήσεις — /faq/ (Stage 11.1)
+
+| Ενότητα | Eyebrow EL | Τίτλος EL | Eyebrow EN | Τίτλος EN |
+|---|---|---|---|---|
+| Introduction | Συχνές ερωτήσεις | πριν ξεκινήσουμε μαζί. | Frequently asked questions | before we set off together. |
+| Questions & Answers | Οι απορίες σου | λίγο περισσότερη σιγουριά. | Your questions | a little more clarity. |
+| Still Curious? | Είμαστε εδώ για σένα | κάποιες ερωτήσεις αξίζουν μια κουβέντα. | We're here for you | some questions deserve a conversation. |
+
+- Supporting copy Q&A: «Από την πρώτη σκέψη μέχρι τη στιγμή της αναχώρησης.» CTA κλεισίματος: «Επικοινώνησε μαζί μας» → /contact/.
+- Θεματικές κατηγορίες (`shared/faq.js → ALONG_FAQ_CATEGORIES`, label / short): Η εμπειρία του along. / Η εμπειρία · Προετοιμασία & πρακτικά / Πρακτικά · Ενδιαφέρον & συμμετοχή / Συμμετοχή. Γράμματα Α, Β, Γ με τη σειρά. Το EN θα χρειαστεί δικές του αποδόσεις στο English stage.
+- Ερωτήσεις και απαντήσεις μένουν όπως εγκρίθηκαν. Τα inline links (`links`) δεν αλλάζουν λέξη.
+
 ## 10. Μελλοντικές σελίδες footer (δεν έχουν υλοποιηθεί)
 
 | Σελίδα | Eyebrow EL | Τίτλος EL | Eyebrow EN | Τίτλος EN |
 |---|---|---|---|---|
-| FAQ | Συχνές ερωτήσεις | πριν ξεκινήσουμε μαζί. | Frequently asked questions | before we set off together. |
 | Όροι συμμετοχής | Χρήσιμες πληροφορίες | όροι συμμετοχής. | Useful information | participation terms. |
 | Πολιτική απορρήτου | Προστασία προσωπικών δεδομένων | πολιτική απορρήτου. | Data protection | privacy policy. |
 
