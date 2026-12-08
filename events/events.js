@@ -11,8 +11,10 @@
   var RM = A.rm || document.documentElement.classList.contains("rm");
   var M = "/shared/media/";
   var ARROW = '<svg class="tline__arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
-  var NOTE_EVENT = "Η σελίδα της δράσης θα προστεθεί σε επόμενη φάση.";
-  var MON_S = ["Ιαν", "Φεβ", "Μαρ", "Απρ", "Μάι", "Ιουν", "Ιουλ", "Αυγ", "Σεπ", "Οκτ", "Νοε", "Δεκ"];
+  /* Stage 12.2 · one script for /events/ and /en/events/: TL(greek, english) by the URL language; data comes localised from AlongData */
+  var EN = D.lang === "en", TL = function (el, en) { return EN ? en : el; };
+  var NOTE_EVENT = TL("Η σελίδα της δράσης θα προστεθεί σε επόμενη φάση.", "The event page is coming in a later phase.");
+  var MON_S = EN ? ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] : ["Ιαν", "Φεβ", "Μαρ", "Απρ", "Μάι", "Ιουν", "Ιουλ", "Αυγ", "Σεπ", "Οκτ", "Νοε", "Δεκ"];
   var q = location.search;
   var ASOF = (q.match(/[?&]asof=(\d{4}-\d{2}-\d{2})/) || [])[1] || undefined;
 
@@ -34,7 +36,7 @@
     if (!a) return;
     ev.preventDefault();
     var sec = a.closest("section[id]"), out = sec && sec.querySelector("[data-future-out]");
-    if (out) out.textContent = "Prototype · " + (a.dataset.futureNote || ("θα οδηγεί στο " + a.dataset.future));
+    if (out) out.textContent = "Prototype · " + (a.dataset.futureNote || (TL("θα οδηγεί στο ", "will lead to ") + a.dataset.future));
   });
 
   /* ---------- data ---------- */
@@ -46,11 +48,11 @@
     var iso = function (d) { return d.toISOString().slice(0, 10); };
     var mk = function (i, s, len, state) {
       var a = new Date(s), b = new Date(s); b.setDate(b.getDate() + len);
-      return { id: "test-" + state + i, type: "event", status: "publish", page: false, test: true, slug: "test-" + i, url: "/events/test-" + i + "/",
-        title: "δοκιμαστική δράση " + (i + 1), place: "Τοποθεσία", region: "Test", start: iso(a), end: iso(b),
+      return { id: "test-" + state + i, type: "event", status: "publish", page: false, test: true, slug: "test-" + i, url: (EN ? "/en" : "") + "/events/test-" + i + "/",
+        title: TL("δοκιμαστική δράση ", "test event ") + (i + 1), place: TL("Τοποθεσία", "Location"), region: "Test", start: iso(a), end: iso(b),
         startTime: len ? null : "09:30", endTime: len ? null : "16:00", availability: i === 1 ? "few" : null,
         statusOverride: state === "up" && i === 2 ? "postponed" : null, image: IMG[i % IMG.length], mediaKind: "test",
-        summary: "Δοκιμαστικό περιεχόμενο για τον έλεγχο της σύνθεσης. Δεν είναι πραγματική δράση." };
+        summary: TL("Δοκιμαστικό περιεχόμενο για τον έλεγχο της σύνθεσης. Δεν είναι πραγματική δράση.", "Test content for checking the layout. Not a real event.") };
     };
     if (up) { UP = []; for (var i = 0; i < +up[1]; i++) { var d = new Date(); d.setDate(d.getDate() + 18 + i * 23); UP.push(mk(i, d, i % 2, "up")); } }
     if (done) { DONE = []; for (var j = 0; j < +done[1]; j++) { var e = new Date(); e.setDate(e.getDate() - 30 - j * 75); DONE.push(mk(j, e, j % 3 ? 1 : 0, "done")); } }
@@ -134,11 +136,11 @@
         '<p class="ep__kicker meta">' + (x.test ? '<span class="is-test">Test</span>' : "") + "<span>" + esc(D.stateLabel(x, ASOF)) + "</span>" + (av && st !== "postponed" ? '<span class="is-avail">' + esc(av) + "</span>" : "") + "</p>" +
         '<h3 class="ep__title"><a ' + fut(x, "upcoming") + ">" + esc(x.title) + "</a></h3>" +
         (place ? '<p class="ep__place">' + esc(place) + "</p>" : "") +
-        '<dl class="ep__facts"><div><dt class="meta">Ημερομηνίες</dt><dd>' + esc(D.range(x)) + "</dd></div>" +
-        (time ? '<div><dt class="meta">Ώρες</dt><dd>' + esc(time) + "</dd></div>" : "") +
-        '<div><dt class="meta">Διάρκεια</dt><dd>' + esc(dur) + "</dd></div></dl>" +
+        '<dl class="ep__facts"><div><dt class="meta">' + TL("Ημερομηνίες", "Dates") + '</dt><dd>' + esc(D.range(x)) + "</dd></div>" +
+        (time ? '<div><dt class="meta">' + TL("Ώρες", "Times") + '</dt><dd>' + esc(time) + "</dd></div>" : "") +
+        '<div><dt class="meta">' + TL("Διάρκεια", "Duration") + '</dt><dd>' + esc(dur) + "</dd></div></dl>" +
         (x.summary ? '<p class="ep__copy">' + esc(x.summary) + "</p>" : "") +
-        '<a class="tline ep__cta" ' + fut(x, "upcoming") + ">Δες περισσότερα" + ARROW + '<span class="sr-only"> · ' + esc(x.title) + "</span></a></div></article>";
+        '<a class="tline ep__cta" ' + fut(x, "upcoming") + ">" + TL("Δες περισσότερα", "Discover more") + ARROW + '<span class="sr-only"> · ' + esc(x.title) + "</span></a></div></article>";
     };
     if (n) {
       upBox.setAttribute("data-dyn", "");
@@ -146,11 +148,11 @@
       if (n === 1) upBox.innerHTML = pass(UP[0], 0, "wide");
       else if (n === 2) upBox.innerHTML = pass(UP[0], 0, "tall") + pass(UP[1], 1, "tall");
       else {
-        upBox.innerHTML = '<div class="eu-rail" data-rail tabindex="0" role="region" aria-label="Επόμενες δράσεις, οριζόντια λίστα">' + UP.map(function (x, i) { return pass(x, i, "tall"); }).join("") + "</div>" +
-          '<div class="eu-ctrl"><button type="button" class="eu-arrow eu-arrow--prev" data-rail-prev aria-label="Προηγούμενες δράσεις">' + ARROW + "</button>" +
-          '<button type="button" class="eu-arrow" data-rail-next aria-label="Επόμενες δράσεις">' + ARROW + "</button>" +
+        upBox.innerHTML = '<div class="eu-rail" data-rail tabindex="0" role="region" aria-label="' + TL("Επόμενες δράσεις, οριζόντια λίστα", "Upcoming events, horizontal list") + '">' + UP.map(function (x, i) { return pass(x, i, "tall"); }).join("") + "</div>" +
+          '<div class="eu-ctrl"><button type="button" class="eu-arrow eu-arrow--prev" data-rail-prev aria-label="' + TL("Προηγούμενες δράσεις", "Previous events") + '">' + ARROW + "</button>" +
+          '<button type="button" class="eu-arrow" data-rail-next aria-label="' + TL("Επόμενες δράσεις", "Next events") + '">' + ARROW + "</button>" +
           '<span class="eu-track" aria-hidden="true"><b></b><i></i></span><span class="eu-count meta" data-rail-count aria-hidden="true"></span>' +
-          '<button type="button" class="tline eu-all" data-rail-all aria-pressed="false">Δες όλες τις δράσεις (' + n + ")" + ARROW + "</button></div>";
+          '<button type="button" class="tline eu-all" data-rail-all aria-pressed="false">' + TL("Δες όλες τις δράσεις (", "See all events (") + n + ")" + ARROW + "</button></div>";
         var rail = upBox.querySelector("[data-rail]"), track = upBox.querySelector(".eu-track"), cnt = upBox.querySelector("[data-rail-count]");
         var prevB = upBox.querySelector("[data-rail-prev]"), nextB = upBox.querySelector("[data-rail-next]"), allB = upBox.querySelector("[data-rail-all]");
         var cards = rail.querySelectorAll(".ep");
@@ -169,8 +171,8 @@
         allB.addEventListener("click", function () {
           var on = !upBox.classList.contains("is-grid");
           upBox.classList.toggle("is-grid", on); allB.setAttribute("aria-pressed", on);
-          allB.innerHTML = (on ? "Πίσω στη λωρίδα" : "Δες όλες τις δράσεις (" + n + ")") + ARROW;
-          rail.setAttribute("aria-label", on ? "Επόμενες δράσεις" : "Επόμενες δράσεις, οριζόντια λίστα");
+          allB.innerHTML = (on ? TL("Πίσω στη λωρίδα", "Back to the strip") : TL("Δες όλες τις δράσεις (", "See all events (") + n + ")") + ARROW;
+          rail.setAttribute("aria-label", on ? TL("Επόμενες δράσεις", "Upcoming events") : TL("Επόμενες δράσεις, οριζόντια λίστα", "Upcoming events, horizontal list"));
           if (!on) sync();
         });
         /* mouse drag (touch and trackpads scroll natively) */
@@ -247,16 +249,16 @@
       var memory = function (x, i, feat) {
         var copyT = feat ? (x.summary || (x.recap && x.recap.text && x.recap.text[0]) || "") : "";
         var partners = (x.partners || []).filter(function (p) { return p && p.name; });
-        var src = x.mediaKind === "destination" ? '<span class="em__src meta">Εικόνα προορισμού</span>' : x.test ? '<span class="em__src meta">Test</span>' : x.imageCredit ? '<span class="em__src meta">' + esc(x.imageCredit) + "</span>" : "";
+        var src = x.mediaKind === "destination" ? '<span class="em__src meta">' + TL("Εικόνα προορισμού", "Destination image") + '</span>' : x.test ? '<span class="em__src meta">Test</span>' : x.imageCredit ? '<span class="em__src meta">' + esc(x.imageCredit) + "</span>" : "";
         return '<article class="em' + (feat ? " em--feat" : "") + '" data-ey="' + D.endOf(x).slice(0, 4) + '">' +
           '<a class="em__print" ' + fut(x, "shared") + ' tabindex="-1" aria-hidden="true"><span class="em__img"><img src="' + M + x.image + '-800.webp" srcset="' + M + x.image + "-800.webp 800w, " + M + x.image + '-1600.webp 1600w" sizes="' + (feat ? "(min-width: 900px) 46vw, 92vw" : "(min-width: 1100px) 30vw, (min-width: 900px) 46vw, 92vw") + '" alt="" loading="lazy" decoding="async"></span>' + src + "</a>" +
-          '<div class="em__text"><p class="em__kicker meta"><span class="em__no">' + pad(i + 1) + "</span><span>" + esc(D.stateLabel(x, ASOF) || "Ολοκληρώθηκε") + "</span></p>" +
+          '<div class="em__text"><p class="em__kicker meta"><span class="em__no">' + pad(i + 1) + "</span><span>" + esc(D.stateLabel(x, ASOF) || TL("Ολοκληρώθηκε", "Completed")) + "</span></p>" +
           '<h3 class="em__title"><a ' + fut(x, "shared") + ">" + esc(x.title) + "</a></h3>" +
           (x.subtitle ? '<p class="em__sub">' + esc(x.subtitle) + "</p>" : "") +
           '<p class="em__meta">' + [x.region || x.place, D.range(x), D.duration(x)].filter(Boolean).map(esc).join(' <i aria-hidden="true">·</i> ') + "</p>" +
           (copyT ? '<p class="em__copy">' + esc(copyT) + "</p>" : "") +
-          (feat && partners.length ? '<p class="em__with"><span class="meta">Σε συνεργασία με</span>' + partners.map(function (p) { return '<span class="em__who"><b>' + esc(p.name) + "</b>" + (p.role ? " <span>· " + esc(p.role) + "</span>" : "") + "</span>"; }).join("") + "</p>" : "") +
-          (feat ? '<a class="tline em__cta" ' + fut(x, "shared") + ">Δες περισσότερα" + ARROW + '<span class="sr-only"> · ' + esc(x.title) + "</span></a>" : "") +
+          (feat && partners.length ? '<p class="em__with"><span class="meta">' + TL("Σε συνεργασία με", "In collaboration with") + '</span>' + partners.map(function (p) { return '<span class="em__who"><b>' + esc(p.name) + "</b>" + (p.role ? " <span>· " + esc(p.role) + "</span>" : "") + "</span>"; }).join("") + "</p>" : "") +
+          (feat ? '<a class="tline em__cta" ' + fut(x, "shared") + ">" + TL("Δες περισσότερα", "Discover more") + ARROW + '<span class="sr-only"> · ' + esc(x.title) + "</span></a>" : "") +
           "</div></article>";
       };
       var moreBox = secA.querySelector("[data-ev-more]"), moreB = secA.querySelector("[data-ev-more-b]");
@@ -266,7 +268,7 @@
         doneBox.innerHTML = L.slice(0, shown).map(function (x, i) { return memory(x, i, i === 0); }).join("");
         var left = L.length - shown;
         moreBox.hidden = left <= 0;
-        if (left > 0) moreB.innerHTML = "Περισσότερες δράσεις (" + left + ")" + ARROW;
+        if (left > 0) moreB.innerHTML = TL("Περισσότερες δράσεις (", "More events (") + left + ")" + ARROW;
         var items = doneBox.querySelectorAll(".em");
         if (from) { for (var i = 0; i < from; i++) items[i].classList.add("is-in"); }
         onceIn([].slice.call(items, from || 0), 0.18);
@@ -281,8 +283,8 @@
       if (years.length > 1 && yBox) {
         yBox.hidden = false;
         var cnt2 = function (y) { return DONE.filter(function (x) { return y === "all" || D.endOf(x).slice(0, 4) === y; }).length; };
-        yBox.innerHTML = '<span class="ea-years__k meta">Έτος</span>' + ["all"].concat(years).map(function (y) {
-          return '<button type="button" class="ea-year" data-y="' + y + '" aria-pressed="' + (y === "all") + '">' + (y === "all" ? "Όλες" : y) + '<sup>' + cnt2(y) + "</sup></button>"; }).join("");
+        yBox.innerHTML = '<span class="ea-years__k meta">' + TL("Έτος", "Year") + '</span>' + ["all"].concat(years).map(function (y) {
+          return '<button type="button" class="ea-year" data-y="' + y + '" aria-pressed="' + (y === "all") + '">' + (y === "all" ? TL("Όλες", "All") : y) + '<sup>' + cnt2(y) + "</sup></button>"; }).join("");
         yBox.addEventListener("click", function (e) {
           var b = e.target.closest("[data-y]"); if (!b || b.getAttribute("aria-pressed") === "true") return;
           year = b.dataset.y; shown = PAGE + 1;

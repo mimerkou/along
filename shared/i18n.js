@@ -25,9 +25,16 @@ window.AlongI18n = (function () {
   /* Greek path of the current page (language-neutral key) */
   var base = lang === "en" ? (path.replace(/^\/en/, "") || "/") : path;
 
-  /* ---- English routes that exist (Stage 12.1: homepage only) ---- */
-  var LIVE_EN = [/^\/$/];
-  function liveEn(p) { return LIVE_EN.some(function (r) { return r.test(p); }); }
+  /* ---- English routes that exist (12.1: homepage · 12.2: trips, events and their single pages) ---- */
+  var LIVE_EN = [/^\/$/, /^\/trips\/$/, /^\/events\/$/, /^\/(trips|events)\/[a-z0-9-]+\/?$/];
+  /* a single trip/event page exists in English only when its entry is translated (shared/experiences.js → i18n.en) */
+  function translated(p) {
+    var m = p.match(/^\/(trips|events)\/([a-z0-9-]+)\/?$/), all = window.ALONG_EXPERIENCES;
+    if (!m || !all) return true;
+    for (var i = 0; i < all.length; i++) if (all[i].slug === m[2]) return hasEn(all[i]);
+    return false;
+  }
+  function liveEn(p) { p = String(p).split(/[?#]/)[0]; return LIVE_EN.some(function (r) { return r.test(p); }) && translated(p); }
   function counterpart(to) { return to === "en" ? "/en" + base : base; }
   function available(to) { return to === "el" ? true : liveEn(base); } /* every page exists in Greek */
 
@@ -99,7 +106,7 @@ window.AlongI18n = (function () {
           a.removeAttribute("title");
         } else if (available(l)) {
           a.removeAttribute("aria-current"); a.removeAttribute("aria-disabled");
-          a.setAttribute("href", counterpart(l) + location.search);
+          if (!a.hasAttribute("data-keep-href")) a.setAttribute("href", counterpart(l) + location.search); /* 404: the other home */
           a.setAttribute("hreflang", l);
           a.setAttribute("title", l === "en" ? UI.en.switchToEn : UI.en.switchTo);
         } else {
@@ -121,7 +128,9 @@ window.AlongI18n = (function () {
     });
   }
   sync(); routes();
+  /* loaded in <head> (single experience template): run again once the whole page, footer included, is parsed */
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { sync(); routes(); });
 
   return { lang: lang, base: base, t: t, tx: tx, hasEn: hasEn, range: range, days: days, month: month,
-           href: href, liveEn: liveEn, sync: sync };
+           href: href, liveEn: liveEn, sync: sync, routes: routes };
 })();

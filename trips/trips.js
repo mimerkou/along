@@ -8,14 +8,15 @@
   var RM = A.rm || document.documentElement.classList.contains("rm");
   var M = "/shared/media/";
   var ARROW = '<svg class="tline__arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
-  var NOTE_TRIP = "Η σελίδα του ταξιδιού θα προστεθεί σε επόμενη φάση.";
-  var NOTE_CONTACT = "Η σελίδα «Επικοινωνία» (/contact/) θα προστεθεί σε επόμενη φάση.";
+  /* Stage 12.2 · one script for /trips/ and /en/trips/: TL(greek, english) by the URL language; data comes localised from AlongData */
+  var EN = D.lang === "en", TL = function (el, en) { return EN ? en : el; };
+  var NOTE_TRIP = TL("Η σελίδα του ταξιδιού θα προστεθεί σε επόμενη φάση.", "The trip page is coming in a later phase.");
 
   function esc(t) { return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   /* trips with a live single page (page: true, Stage 06.1) link for real; «Δήλωσε ενδιαφέρον» opens /contact/ with the trip preselected (Stage 10) */
   function fut(x, hash, form) {
     if (!form && x.page) return 'href="' + esc(x.url) + '"';
-    if (form) return 'href="' + esc(D.contactUrl(x)) + '"';
+    if (form) return D.contactAttrs(x);
     return 'href="#' + hash + '" data-future="' + esc(x.url) + '" data-future-note="' + NOTE_TRIP + '"';
   }
   function srcset(img) { return 'src="' + M + img + '-800.webp" srcset="' + M + img + "-800.webp 800w, " + M + img + '-1600.webp 1600w"'; }
@@ -33,7 +34,7 @@
     if (!a) return;
     ev.preventDefault();
     var sec = a.closest("section[id]"), out = sec && sec.querySelector("[data-future-out]");
-    if (out) out.textContent = "Prototype · " + (a.dataset.futureNote || ("θα οδηγεί στο " + a.dataset.future));
+    if (out) out.textContent = "Prototype · " + (a.dataset.futureNote || (TL("θα οδηγεί στο ", "will lead to ") + a.dataset.future));
   });
 
   var UP = D.upcoming("trip"), DONE = D.completed("trip");
@@ -42,8 +43,8 @@
   var hero = document.querySelector(".th");
   if (hero) {
     var tally = hero.querySelector("[data-tally]");
-    if (tally) tally.textContent = (UP.length ? pad(UP.length) + (UP.length === 1 ? " επερχόμενο ταξίδι" : " επερχόμενα ταξίδια") : "Νέα ταξίδια σύντομα") +
-      (DONE.length ? " · " + pad(DONE.length) + (DONE.length === 1 ? " ολοκληρωμένο" : " ολοκληρωμένα") : "");
+    if (tally) tally.textContent = (UP.length ? pad(UP.length) + (UP.length === 1 ? TL(" επερχόμενο ταξίδι", " upcoming trip") : TL(" επερχόμενα ταξίδια", " upcoming trips")) : TL("Νέα ταξίδια σύντομα", "New trips coming soon")) +
+      (DONE.length ? " · " + pad(DONE.length) + (DONE.length === 1 ? TL(" ολοκληρωμένο", " past trip") : TL(" ολοκληρωμένα", " past trips")) : "");
     var img = hero.querySelector("img"), go = function () { requestAnimationFrame(function () { hero.classList.add("is-ready"); }); };
     if (img && !img.complete) { img.addEventListener("load", go); img.addEventListener("error", go); setTimeout(go, 1600); } else go();
     /* a short, light parallax while the hero is on screen (no pin, no hijack) */
@@ -68,7 +69,7 @@
   if (upBox) {
     upBox.setAttribute("data-dyn", "");
     var facts = function (x) {
-      return '<dl class="tu-facts"><div><dt class="meta">Ημερομηνίες</dt><dd>' + esc(D.range(x)) + '</dd></div><div><dt class="meta">Διάρκεια</dt><dd>' + esc(D.duration(x)) + "</dd></div></dl>";
+      return '<dl class="tu-facts"><div><dt class="meta">' + TL("Ημερομηνίες", "Dates") + '</dt><dd>' + esc(D.range(x)) + '</dd></div><div><dt class="meta">' + TL("Διάρκεια", "Duration") + '</dt><dd>' + esc(D.duration(x)) + "</dd></div></dl>";
     };
     var kicker = function (x, i) {
       var av = D.availability(x), st = D.state(x);
@@ -88,8 +89,8 @@
         '<h3 class="tu-title"><a ' + fut(x, "upcoming") + ">" + esc(x.title) + "</a></h3>" +
         '<p class="tu-place">' + where(x) + "</p>" + facts(x) +
         (x.summary ? '<p class="tu-story">' + esc(x.summary) + "</p>" : "") +
-        '<div class="tu-actions"><a class="btn tu-cta" ' + fut(x, "upcoming", true) + '><span>Δήλωσε ενδιαφέρον</span><span class="btn__dot" aria-hidden="true"></span></a>' +
-        '<a class="tline" ' + fut(x, "upcoming") + ">Δες περισσότερα" + ARROW + "</a></div></div></article>";
+        '<div class="tu-actions"><a class="btn tu-cta" ' + fut(x, "upcoming", true) + '><span>' + TL("Δήλωσε ενδιαφέρον", "Register interest") + '</span><span class="btn__dot" aria-hidden="true"></span></a>' +
+        '<a class="tline" ' + fut(x, "upcoming") + ">" + TL("Δες περισσότερα", "Discover more") + ARROW + "</a></div></div></article>";
     };
     var row = function (x, i) {
       var s = D.short(x), av = D.availability(x);
@@ -98,21 +99,21 @@
         '<span class="tu-row__main"><span class="tu-row__title">' + esc(x.title) + '</span><span class="tu-row__meta meta">' + esc(x.place) + " · " + esc(D.duration(x)) +
         (D.state(x) !== "upcoming" ? " · " + esc(D.stateLabel(x)) : "") + (av ? " · " + esc(av) : "") + "</span></span>" +
         '<span class="tu-row__thumb"><img src="' + M + x.image + '-800.webp" alt="" loading="lazy" decoding="async"></span>' +
-        '<span class="tu-row__go" aria-hidden="true">' + ARROW + '</span><span class="sr-only"> · Δες περισσότερα</span></a></li>';
+        '<span class="tu-row__go" aria-hidden="true">' + ARROW + '</span><span class="sr-only"> · ' + TL("Δες περισσότερα", "Discover more") + '</span></a></li>';
     };
     var n = UP.length, html;
     upBox.className = "tu-body tu-body--" + (n > 2 ? "many" : n);
     if (!n) {
       html = '<div class="tu-empty"><span class="tu-empty__line" aria-hidden="true"><i></i></span>' +
-        '<p class="tu-empty__title">Τα επόμενα ταξίδια ανακοινώνονται σύντομα.</p>' +
-        '<p class="tu-empty__copy">Θέλεις να μάθεις πρώτος πού θα ταξιδέψουμε; Επικοινώνησε μαζί μας.</p>' +
-        '<a class="btn" href="/contact/?type=trip&amp;experience=future"><span>Επικοινώνησε μαζί μας</span><span class="btn__dot" aria-hidden="true"></span></a></div>';
+        '<p class="tu-empty__title">' + TL("Τα επόμενα ταξίδια ανακοινώνονται σύντομα.", "Our next trips will be announced soon.") + '</p>' +
+        '<p class="tu-empty__copy">' + TL("Θέλεις να μάθεις πρώτος πού θα ταξιδέψουμε; Επικοινώνησε μαζί μας.", "Want to be the first to hear where we’re heading? Get in touch.") + '</p>' +
+        '<a class="btn" ' + D.contactAttrs(null, "?type=trip&experience=future") + '><span>' + TL("Επικοινώνησε μαζί μας", "Get in touch") + '</span><span class="btn__dot" aria-hidden="true"></span></a></div>';
     } else if (n === 2) {
       html = piece(UP[0], 0, "card") + piece(UP[1], 1, "card");
     } else {
       html = piece(UP[0], 0, "feat");
       if (n > 2) {
-        html += '<div class="tu-coll"><p class="tu-coll__h meta">Και στη συνέχεια</p><ol class="tu-rows" data-rows>' +
+        html += '<div class="tu-coll"><p class="tu-coll__h meta">' + TL("Και στη συνέχεια", "And after that") + '</p><ol class="tu-rows" data-rows>' +
           UP.slice(1).map(function (x, i) { return row(x, i + 1); }).join("") + "</ol>" +
           '<button type="button" class="tline tu-more" data-up-more hidden></button></div>';
       }
@@ -122,7 +123,7 @@
     var rows = upBox.querySelectorAll(".tu-row"), more = upBox.querySelector("[data-up-more]"), PAGE = 4, shown = PAGE;
     var page = function () {
       rows.forEach(function (r, i) { r.hidden = i >= shown; });
-      if (more) { var left = rows.length - shown; more.hidden = left <= 0; more.innerHTML = "Περισσότερα ταξίδια (" + left + ")" + ARROW; }
+      if (more) { var left = rows.length - shown; more.hidden = left <= 0; more.innerHTML = TL("Περισσότερα ταξίδια (", "More trips (") + left + ")" + ARROW; }
     };
     if (more) more.addEventListener("click", function () {
       var first = shown; shown += PAGE; page();
@@ -248,17 +249,17 @@
         var noPt = !pointsOf(x).length;
         return '<li><button type="button" class="tw-dest tw-dest--' + kindOf(x) + '" data-slug="' + esc(x.slug) + '" aria-pressed="false">' +
           '<i class="tw-key tw-key--' + kindOf(x) + '" aria-hidden="true"></i><span class="tw-dest__t">' + esc(x.title) + '</span><span class="tw-dest__m meta">' + esc(D.month(x)) +
-          (noPt ? " · χωρίς σημείο στον χάρτη" : "") + "</span></button></li>";
+          (noPt ? TL(" · χωρίς σημείο στον χάρτη", " · not on the map") : "") + "</span></button></li>";
       }).join("") + "</ul>";
     };
-    list.innerHTML = trips.length ? '<div class="tw-years" role="group" aria-label="Προορισμοί ανά έτος">' + years.map(function (y) {
+    list.innerHTML = trips.length ? '<div class="tw-years" role="group" aria-label="' + TL("Προορισμοί ανά έτος", "Destinations by year") + '">' + years.map(function (y) {
         return '<button type="button" class="tw-year" data-yr="' + y + '" aria-pressed="false">' + y + "</button>"; }).join("") + '</div><div class="tw-list__in" data-year-list aria-live="polite"></div>' : "";
     var yList = list.querySelector("[data-year-list]");
     var yBar = list.querySelector(".tw-years"); if (yBar && years.length < 2) yBar.hidden = true;
     var dests = [];
     var renderYear = function () {
       list.querySelectorAll("[data-yr]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.yr === yr ? "true" : "false"); });
-      if (yList) yList.innerHTML = group("Επερχόμενα", UP.filter(inYear)) + group("Ολοκληρωμένα", DONE.filter(inYear));
+      if (yList) yList.innerHTML = group(TL("Επερχόμενα", "Upcoming"), UP.filter(inYear)) + group(TL("Ολοκληρωμένα", "Completed"), DONE.filter(inYear));
       dests = [].slice.call(list.querySelectorAll(".tw-dest"));
       pins.forEach(function (b) {
         var all = places[b.dataset.place].trips, t = all.filter(inYear), dim = !t.length;
@@ -276,7 +277,7 @@
 
     /* preview card: the photo opens from the horizon line, like the hero */
     var cur = null, placeCtx = null;
-    card.innerHTML = '<button type="button" class="tw-card__x" data-card-x aria-label="Κλείσιμο προεπισκόπησης"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="tw-card__media ph"><div class="tw-card__layer"><img alt="" decoding="async"></div><div class="tw-card__layer"><img alt="" decoding="async"></div></div><div class="tw-card__body" data-card-body></div>';
+    card.innerHTML = '<button type="button" class="tw-card__x" data-card-x aria-label="' + TL("Κλείσιμο προεπισκόπησης", "Close preview") + '"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="tw-card__media ph"><div class="tw-card__layer"><img alt="" decoding="async"></div><div class="tw-card__layer"><img alt="" decoding="async"></div></div><div class="tw-card__body" data-card-body></div>';
     var layers = card.querySelectorAll(".tw-card__layer"), li = 0, body = card.querySelector("[data-card-body]");
     var showCard = function (x) {
       var L = layers[li = 1 - li], O = layers[1 - li], im = L.querySelector("img");
@@ -286,11 +287,11 @@
       setTimeout(function () { if (L.classList.contains("is-on")) O.classList.remove("is-on"); }, RM ? 0 : 750);
       var pts = pointsOf(x), at = placeCtx && placeCtx.trips.length > 1 ? placeCtx : null, idx = at ? at.trips.indexOf(x) : -1;
       body.innerHTML = '<p class="tw-card__state meta"><i class="tw-key tw-key--' + kindOf(x) + '" aria-hidden="true"></i>' + esc(D.stateLabel(x)) +
-        (pts.length > 1 ? " · " + pts.length + " τοποθεσίες" : "") + (D.availability(x) && kindOf(x) === "up" ? " · " + esc(D.availability(x)) : "") + "</p>" +
+        (pts.length > 1 ? " · " + pts.length + TL(" τοποθεσίες", " locations") : "") + (D.availability(x) && kindOf(x) === "up" ? " · " + esc(D.availability(x)) : "") + "</p>" +
         '<h3 class="tw-card__title">' + esc(x.title) + "</h3>" +
         '<p class="tw-card__meta">' + esc(x.place) + " · " + esc(D.range(x)) + " · " + esc(D.duration(x)) + "</p>" +
-        '<div class="tw-card__foot"><a class="tline" ' + fut(x, "world") + ">Δες το ταξίδι" + ARROW + "</a>" +
-        (at ? '<span class="tw-card__nav"><button type="button" data-step="-1" aria-label="Προηγούμενο ταξίδι σε αυτό το σημείο">‹</button><span class="meta">' + (idx + 1) + " / " + at.trips.length + '</span><button type="button" data-step="1" aria-label="Επόμενο ταξίδι σε αυτό το σημείο">›</button></span>' : "") + "</div>";
+        '<div class="tw-card__foot"><a class="tline" ' + fut(x, "world") + ">" + TL("Δες το ταξίδι", "View the trip") + ARROW + "</a>" +
+        (at ? '<span class="tw-card__nav"><button type="button" data-step="-1" aria-label="' + TL("Προηγούμενο ταξίδι σε αυτό το σημείο", "Previous trip at this point") + '">‹</button><span class="meta">' + (idx + 1) + " / " + at.trips.length + '</span><button type="button" data-step="1" aria-label="' + TL("Επόμενο ταξίδι σε αυτό το σημείο", "Next trip at this point") + '">›</button></span>' : "") + "</div>";
     };
     var closeCard = function (focusBack) {
       if (card.hidden) return;
@@ -405,7 +406,7 @@
         vis.forEach(function (r, i) { r.hidden = i >= shownD; });
         var left = vis.length - shownD;
         moreBox.hidden = left <= 0;
-        if (left > 0) moreB.innerHTML = "Περισσότερα ταξίδια (" + left + ")" + ARROW;
+        if (left > 0) moreB.innerHTML = TL("Περισσότερα ταξίδια (", "More trips (") + left + ")" + ARROW;
       };
       moreB.addEventListener("click", function () {
         var vis = rowsD.filter(function (r) { return !r.hidden; }), next = vis.length;
@@ -418,8 +419,8 @@
       if (years.length > 2 && yBox) {
         yBox.hidden = false;
         var cnt = function (y) { return DONE.filter(function (x) { return y === "all" || D.endOf(x).slice(0, 4) === y; }).length; };
-        yBox.innerHTML = '<span class="tc-years__k meta">Αρχείο</span>' + ["all"].concat(years).map(function (y) {
-          return '<button type="button" class="tc-year" data-y="' + y + '" aria-pressed="' + (y === "all") + '">' + (y === "all" ? "Όλα" : y) + '<sup class="tc-year__n">' + cnt(y) + "</sup></button>"; }).join("");
+        yBox.innerHTML = '<span class="tc-years__k meta">' + TL("Αρχείο", "Archive") + '</span>' + ["all"].concat(years).map(function (y) {
+          return '<button type="button" class="tc-year" data-y="' + y + '" aria-pressed="' + (y === "all") + '">' + (y === "all" ? TL("Όλα", "All") : y) + '<sup class="tc-year__n">' + cnt(y) + "</sup></button>"; }).join("");
         yBox.addEventListener("click", function (e) {
           var b = e.target.closest("[data-y]"); if (!b) return;
           year = b.dataset.y; shownD = PAGE_D;
@@ -463,7 +464,7 @@
           tok++; clearTimeout(ct);
           prev.classList.remove("is-active"); done.classList.remove("is-peek"); prev.dataset.cur = "";
           pl.forEach(function (l) { l.classList.remove("is-on"); }); rowsD.forEach(function (r) { r.classList.remove("is-cur"); });
-          cMeta.textContent = "Αρχείο ταξιδιών"; cTitle.textContent = "διάλεξε έναν προορισμό";
+          cMeta.textContent = TL("Αρχείο ταξιδιών", "Trip archive"); cTitle.textContent = TL("διάλεξε έναν προορισμό", "choose a destination");
         }, 220);
       };
       done.addEventListener("mouseenter", warm);

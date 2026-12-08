@@ -33,7 +33,7 @@ window.ALONG_FAQ = [
     order: 1, showOnHomepage: true, status: "publish",
     category: "experience", categoryOrder: 1,
     i18n: { en: { question: "Can I join if I’m travelling on my own?",
-      answer: "Of course! You don’t need to bring company to travel with us. along. trips and events are for solo travellers, couples and groups of friends alike." } }
+      answer: "Of course! You don’t need someone to travel with to join us. along. trips and events are for solo travellers, couples and groups of friends alike." } }
   },
   {
     id: "fitness",

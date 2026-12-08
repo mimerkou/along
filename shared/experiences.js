@@ -60,11 +60,24 @@ window.ALONG_EXPERIENCES = [
       { src: "dolomites-venice/dolomites-trail", alt: "Μονοπάτι κάτω από τις κορυφές των Δολομιτών", cap: "Βουνό" },
       { src: "dolomites-venice/venice-palazzo", alt: "Κανάλι και παλάτσο στη Βενετία", cap: "Νερό & πόλη" }
     ],
-    /* ---- Translations (Stage 12.1). Language-neutral fields (id, slug, type, dates, locations, media, status,
-       availability, order) stay above, once. Only translatable fields live here; the full copy follows in Stage 12.2. ---- */
+    /* ---- Translations (Stage 12.1, complete since 12.2). Language-neutral fields (id, slug, type, dates, coordinates, media,
+       status, availability, order) stay above, once. i18n.en mirrors the shape of the entry: strings replace, objects merge
+       by key, arrays merge by position (same order as above). Every Greek text field needs its English counterpart:
+       node tools/i18n/check-data.mjs fails on any Greek left in the English view. ---- */
     i18n: { en: {
-      title: "dolomites – venice", place: "Italy",
+      title: "dolomites – venice", place: "Italy", region: "Dolomites & Venice",
+      locations: [{ name: "Dolomites" }, { name: "Venice" }],
+      metaDescription: "Dolomites – Venice with along.: a group trip from the dramatic peaks of the Dolomites to the canals of Venice, 3–8 June 2027. Prototype preview.",
       summary: "From the dramatic mountain landscapes of the Dolomites to the picturesque canals of Venice. A journey filled with contrasts, discoveries and new experiences, across two of Italy’s most remarkable destinations.",
+      journeyTitle: "between mountain peaks and winding canals",
+      highlights: [
+        { title: "The Dolomites", text: "A mountain range in the Eastern Alps and a UNESCO World Heritage Site since 2009, with soaring vertical peaks and alpine meadows.", media: { alt: "The rocky peaks of the Dolomites and a trail" } },
+        { title: "Venice", text: "The city built on its lagoon, with its canals, bridges and palazzi. A UNESCO World Heritage Site since 1987.", media: { alt: "A canal and the façade of a scuola in Venice" } }
+      ],
+      hero: { alt: "The Three Peaks (Tre Cime di Lavaredo) in the Dolomites" },
+      journeyMedia: [{ alt: "Snow-covered ridges of the Dolomites at dusk" }, { alt: "A narrow Venetian canal with reflections" }],
+      destinationGallery: [{ alt: "A canal between colourful houses in Venice" }, { alt: "An alpine meadow and Dolomite peaks at sunset" }, { alt: "A gondola on a Venetian canal" }],
+      practical: { notes: "The detailed programme and price will be announced soon." },
       homeNext: [
         { alt: "A trail beneath the peaks of the Dolomites", cap: "Mountains" },
         { alt: "A canal and palazzo in Venice", cap: "Water & city" }
@@ -127,7 +140,29 @@ window.ALONG_EXPERIENCES = [
     /* optional (Stage 09): editorial pick for «The Moments In Between» on /stories/; empty = automatic from the gallery */
     storyMoments: ["slovenia/g-through-glasses", "slovenia/g-handstand", "slovenia/v-group-walk"],
     i18n: { en: {
-      title: "Slovenia", place: "Slovenia",
+      title: "Slovenia", place: "Slovenia", region: "Bled, Vintgar & Ljubljana",
+      locations: [{ name: "Bled" }, { name: "Ljubljana" }],
+      metaDescription: "Slovenia with along.: Lake Bled, the Vintgar Gorge and Ljubljana, from our group trip in spring 2026. Prototype preview.",
+      journeyTitle: "where nature sets the pace",
+      destinationText: [
+        "Lake Bled, in the Julian Alps, with its little island and church at the centre and the castle perched on the cliff above. A little further on, the Vintgar Gorge, where the Radovna river runs between wooden boardwalks.",
+        "And Ljubljana, the capital, gathered around the Ljubljanica river."
+      ],
+      highlights: [
+        { title: "The Vintgar Gorge", text: "A walk along the wooden boardwalks, above the waters of the Radovna, all the way to the waterfall.", media: { alt: "A member of the group in a helmet in front of the Vintgar waterfall" } },
+        { title: "By pletna on the lake", text: "Aboard Bled’s traditional wooden boat, across the turquoise waters of the lake.", media: { alt: "A pletna with the group on Lake Bled" } },
+        { title: "Yoga in the meadow", text: "Morning practice on the grass, beneath the trees.", media: { alt: "Yoga practice in a meadow" } },
+        { title: "An evening in Ljubljana", text: "A drink with a view of the riverside houses of the capital.", media: { alt: "A glass on a balcony overlooking houses in Ljubljana" } }
+      ],
+      hero: { alt: "A pletna on Lake Bled" },
+      journeyMedia: [{ alt: "The stream of the Vintgar Gorge between green slopes" }, { alt: "A wooden hut in a meadow in front of snow-capped peaks" }],
+      gallery: [
+        { alt: "The river in the Vintgar Gorge" }, { alt: "Bled Castle on its cliff" }, { alt: "The group doing yoga in the meadow" },
+        { alt: "The shore of Lake Bled" }, { alt: "The group walking along the road" }, { alt: "The forest and peaks seen through sunglasses" },
+        { alt: "The group on the forest trail" }, { alt: "A handstand in the meadow" }, { alt: "The lake between the trees" },
+        { alt: "The group walking together" }, { alt: "A path at the edge of the forest" }, { alt: "A stretch in the meadow" },
+        { alt: "Resting on the grass" }, { alt: "A plate at dinner" }
+      ],
       storyCategory: "Travel journal", storyTitle: "Where nature sets the pace.",
       storyExcerpt: "A trip through mountains, lakes and new horizons."
     } }
@@ -193,7 +228,32 @@ window.ALONG_EXPERIENCES = [
     storyImage: "morocco/souk-lanterns",
     storyMoments: ["morocco/v-dinner", "morocco/g-beach-selfie", "morocco/g-helmet-sunset"],
     i18n: { en: {
-      title: "Morocco", place: "Morocco",
+      title: "Morocco", place: "Morocco", region: "Essaouira & Marrakech",
+      locations: [{ name: "Essaouira" }, { name: "Marrakech" }],
+      metaDescription: "Morocco with along.: surfing in Essaouira, riding along the Atlantic shore and the medina of Marrakech, from our group trip in October 2026. Prototype preview.",
+      journeyTitle: "a world full of colour",
+      destinationText: [
+        "Essaouira, on the Atlantic coast, with its fortified medina, a UNESCO World Heritage Site, and the winds that make it a favourite with surfers.",
+        "And Marrakech, with the minaret of the Koutoubia, its riads and the winding lanes of its medina."
+      ],
+      highlights: [
+        { title: "Surfing the Atlantic", text: "On the beaches around Essaouira, with our boards and wetsuits.", media: { alt: "The group in wetsuits with surfboards on the beach" } },
+        { title: "Riding along the shore", text: "On horseback across the sand, right beside the waves.", media: { alt: "Riders on the Atlantic beach" } },
+        { title: "Quad bikes in the dunes", text: "Out on the dunes, just as the sun was going down.", media: { alt: "A quad bike in the dunes at sunset" } },
+        { title: "Yoga", text: "In the studio and on the sand, to the sound of the sea.", media: { alt: "The group in a yoga class in a stone studio" } },
+        { title: "An argan cooperative", text: "Where women crack open the fruit of the argan tree by hand.", media: { alt: "Women processing argan fruit at a cooperative" } },
+        { title: "Marrakech", text: "The minaret of the Koutoubia, lit up against the night.", media: { alt: "The Koutoubia minaret at night" } }
+      ],
+      hero: { alt: "Riders on the beach at Essaouira at sunset" },
+      journeyMedia: [{ alt: "A riad courtyard with a pool and arches" }, { alt: "The group passing through the medina gate" }],
+      gallery: [
+        { alt: "A surfer on the Atlantic waves" }, { alt: "The group in surfing wetsuits" }, { alt: "Sunset over the Atlantic" },
+        { alt: "Two horses on the beach" }, { alt: "Horse riding along the shore" }, { alt: "A carved arch with zellige tilework" },
+        { alt: "The group in a garden in Marrakech" }, { alt: "Yoga on the sand at dusk" }, { alt: "Surfboards on the sand" },
+        { alt: "A camel on the beach" }, { alt: "A seafood platter" }, { alt: "Laughter at dinner" },
+        { alt: "The group at the table" }, { alt: "Palm trees in the riad courtyard" }, { alt: "Wearing a helmet at sunset" },
+        { alt: "A group selfie on the beach" }, { alt: "Ready to surf" }, { alt: "The group in a shop in the medina" }
+      ],
       storyCategory: "Photo journal", storyTitle: "A world full of colour."
     } }
   },
@@ -282,9 +342,52 @@ window.ALONG_EXPERIENCES = [
     /* surf-run is a demo image, not of this event: /stories/ (Stage 09) prefers the authentic, credited «image» instead.
        Drop this line when an authentic storyImage arrives. The homepage keeps its approved choice. */
     storyImageSource: "demo",
-    /* ---- Translations (Stage 12.1): only the fields the English homepage needs; full copy in Stage 12.2 ---- */
+    /* ---- Translations (Stage 12.2: complete). The six activity names stay as announced. ---- */
     i18n: { en: {
-      title: "Finikounda", place: "Finikounda",
+      title: "Finikounda", subtitle: "Full Moon SUP Yoga", place: "Finikounda", region: "Mavrovouni Beach · Messinia",
+      pageTitle: "Full Moon SUP Yoga Retreat", locationLabel: "Mavrovouni, Finikounda",
+      timeNote: "28 Aug from 19:30 · 29 Aug from 10:00",
+      metaDescription: "Full Moon SUP Yoga Retreat in Finikounda, 28–29 August 2026: two days of movement, the sea and the magic of the full moon with along. Prototype preview.",
+      locations: [{ name: "Mavrovouni Beach, Finikounda" }],
+      meetingPoint: { name: "Mavrovouni Beach" },
+      summary: "Two days of sea, movement and connection under the full moon. SUP yoga on the water, beach yoga on the sand at sunset, floating relaxation and meditation by moonlight.",
+      partners: [{ name: "Despoina Chronopoulou" }],
+      destinationText: ["A seaside village in southern Messinia, between Methoni and Koroni."],
+      imageAlt: "SUP boards arranged in a flower shape on the water, seen from above",
+      imageCredit: "Photo: Nikos Tsiak",
+      heroCopy: "Two days of movement, the sea and the magic of the full moon.",
+      journeyText: [
+        "Set against the summer beauty of Finikounda, the Full Moon SUP Yoga Retreat was created as a special encounter with nature, the sea and ourselves.",
+        "Two days devoted to movement, breath and relaxation. From yoga on the beach as the sun goes down and finding your balance on the water under the light of the full moon, to the fresh energy of the following morning.",
+        "A lovely reason to leave the rhythm of everyday life behind for a while and share something different, where the land meets the sea."
+      ],
+      sections: {
+        journey: { eyebrow: "The experience", title: "in rhythm with the sea." },
+        highlights: { title: "the experience at a glance." },
+        moments: { title: "between light and water.", previewTitle: "between light and water." },
+        final: { title: "let’s make new memories.",
+          copy: "There’s always a new reason to meet up, try something different and make new memories together.",
+          cta: "Explore our upcoming events" }
+      },
+      hero: { alt: "Yoga on SUP boards at dusk, with the full moon above the sea" },
+      journeyMedia: [
+        { alt: "A SUP board and paddle on the water at sunset" },
+        { alt: "Friends on the sand beside the SUP boards, in the golden afternoon light" }
+      ],
+      highlights: [
+        { text: "Movement and mindful breathing on the beach, against the colours of the sunset.", media: { alt: "Sunset over a calm sea" } },
+        { text: "A different kind of yoga, out on the water under the light of the full moon.", media: { alt: "Yoga on SUP boards under the full moon" } },
+        { text: "Moments of relaxation and meditation, in tune with the natural rhythm of the sea.", media: { alt: "Meditation on SUP boards at dusk" } },
+        { text: "A moment of connection and companionship, with herbal tea beneath the night sky.", media: { alt: "The full moon over the sea and the rocks of the coast" } },
+        { text: "A refreshing start to the day, with movement and balance on the water.", media: { credit: "Photo: Nikos Tsiak", alt: "SUP boards arranged in a flower shape on the water, seen from above" } },
+        { text: "Time for a swim, a little rest and a lovely breakfast by the sea.", media: { alt: "Friends with SUP boards in clear blue water, in the morning" } }
+      ],
+      illustrativeGallery: [
+        { alt: "A SUP board and paddle at sunset" }, { alt: "Yoga on SUP boards at dusk, under the full moon" },
+        { alt: "Meditation on the water, by moonlight" }, { alt: "Friends on the sand beside the SUP boards" },
+        { alt: "The bay and beach of Finikounda" }
+      ],
+      practical: { participation: "The full two days or a single day" },
       storyCategory: "People & moments", storyTitle: "The joy of being together."
     } }
   }

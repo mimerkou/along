@@ -16,27 +16,32 @@
   var ARROW = '<svg class="tline__arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
   var DOT = '<span class="b-dot" aria-hidden="true"></span><span class="sr-only">.</span>';
   var EV = T.kind === "event";
+  /* Stage 12.2 · one template, two languages: TL(greek, english) by the URL language (/en/…). The entry itself comes
+     localised from AlongData (i18n.en merged in), so only the template's own labels live here. */
+  var EN = D.lang === "en", TL = function (el, en) { return EN ? en : el; }, P0 = EN ? "/en" : "";
   /* kind-specific labels and routes; everything else is shared */
   var K = EV ? {
-    base: "/events/", kindLabel: "Δράση", all: "Όλες οι δράσεις", archive: "Δράσεις", upcoming: "/events/#upcoming", nextLabel: "Επόμενες δράσεις",
-    none: "η δράση δεν βρέθηκε", noneCta: "Όλες οι δράσεις",
-    hl: ["Δραστηριότητες", "η εμπειρία με μια ματιά", "η εμπειρία με μια ματιά"],
-    ess: ["Πρακτικές πληροφορίες", "Χρήσιμα στοιχεία"],
-    fin: { eyebrowUp: "Πρόσκληση συμμετοχής", eyebrowDone: "Νέες εμπειρίες", up: "η επόμενη στιγμή μάς περιμένει", done: "η επόμενη στιγμή μάς περιμένει",
-      upCopy: "Πάντα υπάρχει μια νέα αφορμή να βρεθούμε, να δοκιμάσουμε κάτι διαφορετικό και να δημιουργήσουμε νέες αναμνήσεις μαζί.",
-      doneCopy: "Πάντα υπάρχει μια νέα αφορμή να βρεθούμε, να δοκιμάσουμε κάτι διαφορετικό και να δημιουργήσουμε νέες αναμνήσεις μαζί.",
-      next: "Ανακάλυψε τις επόμενες δράσεις" }
+    base: P0 + "/events/", kindLabel: TL("Δράση", "Event"), all: TL("Όλες οι δράσεις", "All events"), archive: TL("Δράσεις", "Events"), upcoming: P0 + "/events/#upcoming", nextLabel: TL("Επόμενες δράσεις", "Upcoming events"),
+    none: TL("η δράση δεν βρέθηκε", "event not found"), noneCta: TL("Όλες οι δράσεις", "All events"),
+    hl: [TL("Δραστηριότητες", "Highlights"), TL("η εμπειρία με μια ματιά", "the experience at a glance"), TL("η εμπειρία με μια ματιά", "the experience at a glance")],
+    ess: [TL("Πρακτικές πληροφορίες", "Practical information"), TL("Χρήσιμα στοιχεία", "Event details")],
+    essT: [TL("όσα χρειάζεται να γνωρίζεις", "everything you need to know"), TL("τα βασικά της δράσης", "the essentials")],
+    fin: { eyebrowUp: TL("Πρόσκληση συμμετοχής", "Join us"), eyebrowDone: TL("Νέες εμπειρίες", "More experiences"), up: TL("η επόμενη στιγμή μάς περιμένει", "more moments await"), done: TL("η επόμενη στιγμή μάς περιμένει", "let’s make new memories"),
+      upCopy: TL("Πάντα υπάρχει μια νέα αφορμή να βρεθούμε, να δοκιμάσουμε κάτι διαφορετικό και να δημιουργήσουμε νέες αναμνήσεις μαζί.", "There’s always a new reason to meet up, try something different and make new memories together."),
+      doneCopy: TL("Πάντα υπάρχει μια νέα αφορμή να βρεθούμε, να δοκιμάσουμε κάτι διαφορετικό και να δημιουργήσουμε νέες αναμνήσεις μαζί.", "There’s always a new reason to meet up, try something different and make new memories together."),
+      next: TL("Ανακάλυψε τις επόμενες δράσεις", "Explore our upcoming events") }
   } : {
-    base: "/trips/", kindLabel: "Ταξίδι", all: "Όλα τα ταξίδια", archive: "Ταξίδια", upcoming: "/trips/#upcoming", nextLabel: "Επόμενα ταξίδια",
-    none: "το ταξίδι δεν βρέθηκε", noneCta: "Όλα τα ταξίδια",
-    hl: ["Δραστηριότητες", "όσα μας περιμένουν", "όσα ζήσαμε"],
-    ess: ["Πρακτικές πληροφορίες", "Πρακτικές πληροφορίες"],
-    fin: { eyebrowUp: "Πρόσκληση συμμετοχής", eyebrowDone: "Νέοι ορίζοντες", up: "η επόμενη διαδρομή μάς περιμένει", done: "η ιστορία συνεχίζεται",
-      upCopy: "Γίνε μέρος της επόμενης εμπειρίας μας.", doneCopy: "Κάπου εκεί έξω μάς περιμένει η επόμενη περιπέτεια.",
-      next: "Ανακάλυψε τα επόμενα ταξίδια" }
+    base: P0 + "/trips/", kindLabel: TL("Ταξίδι", "Trip"), all: TL("Όλα τα ταξίδια", "All trips"), archive: TL("Ταξίδια", "Trips"), upcoming: P0 + "/trips/#upcoming", nextLabel: TL("Επόμενα ταξίδια", "Upcoming trips"),
+    none: TL("το ταξίδι δεν βρέθηκε", "trip not found"), noneCta: TL("Όλα τα ταξίδια", "All trips"),
+    hl: [TL("Δραστηριότητες", "Highlights"), TL("όσα μας περιμένουν", "what awaits us"), TL("όσα ζήσαμε", "what we experienced")],
+    ess: [TL("Πρακτικές πληροφορίες", "Practical information"), TL("Πρακτικές πληροφορίες", "Practical information")],
+    essT: [TL("όσα χρειάζεται να γνωρίζεις", "everything you need to know"), TL("τα βασικά της δράσης", "the essentials")],
+    fin: { eyebrowUp: TL("Πρόσκληση συμμετοχής", "Join us"), eyebrowDone: TL("Νέοι ορίζοντες", "New horizons"), up: TL("η επόμενη διαδρομή μάς περιμένει", "our next journey awaits"), done: TL("η ιστορία συνεχίζεται", "the story continues"),
+      upCopy: TL("Γίνε μέρος της επόμενης εμπειρίας μας.", "Come and be part of what we do next."), doneCopy: TL("Κάπου εκεί έξω μάς περιμένει η επόμενη περιπέτεια.", "Somewhere out there, our next adventure is waiting."),
+      next: TL("Ανακάλυψε τα επόμενα ταξίδια", "Explore our upcoming trips") }
   };
   /* provenance label of one media ref (temporary AI illustration, destination image, credited photo) */
-  var SRC = { ai: "Ενδεικτική εικόνα · AI", destination: "Εικόνα προορισμού" };
+  var SRC = { ai: TL("Ενδεικτική εικόνα · AI", "Illustrative image · AI"), destination: TL("Εικόνα προορισμού", "Destination image") };
   function srcText(m) { return m ? [SRC[m.source] || "", m.credit || ""].filter(Boolean).join(" · ") : ""; }
   function srcTag(m, cls) { var t = srcText(m); return t ? '<span class="tp-tag meta' + (cls ? " " + cls : "") + '">' + esc(t) + "</span>" : ""; }
   /* optional per-entry section copy (WordPress: plain fields), falling back to the kind defaults */
@@ -54,7 +59,7 @@
   function img(p, alt, sizes, extra) { return '<img src="' + M + p + '-800.webp" srcset="' + srcset(p) + '" sizes="' + sizes + '" alt="' + esc(alt || "") + '" decoding="async"' + (extra || ' loading="lazy"') + ">"; }
   function coord(l) {
     if (!l || typeof l.lat !== "number") return "";
-    return Math.abs(l.lat).toFixed(2) + "° " + (l.lat >= 0 ? "Β" : "Ν") + " · " + Math.abs(l.lon).toFixed(2) + "° " + (l.lon >= 0 ? "Α" : "Δ");
+    return Math.abs(l.lat).toFixed(2) + "° " + (l.lat >= 0 ? TL("Β", "N") : TL("Ν", "S")) + " · " + Math.abs(l.lon).toFixed(2) + "° " + (l.lon >= 0 ? TL("Α", "E") : TL("Δ", "W"));
   }
 
   /* the sea line of the event «Η εμπειρία»: a soft swell, phase in radians, amp 0–1 (viewBox 1200×80) */
@@ -73,7 +78,7 @@
   /* ---------- Not found / unpublished ---------- */
   if (!x) {
     root.innerHTML = '<section class="tp-none" data-tone="light"><p class="meta b-eyebrow"><span class="b-eyebrow__dot" aria-hidden="true"></span>' + K.archive + '</p>' +
-      '<h1 class="tp-h2">' + K.none + DOT + '</h1><p class="tp-lead">Ίσως άλλαξε η διεύθυνση ή δεν έχει δημοσιευτεί ακόμη.</p>' +
+      '<h1 class="tp-h2">' + K.none + DOT + '</h1><p class="tp-lead">' + TL("Ίσως άλλαξε η διεύθυνση ή δεν έχει δημοσιευτεί ακόμη.", "The address may have changed, or it hasn’t been published yet.") + '</p>' +
       '<a class="btn" href="' + K.base + '"><span>' + K.noneCta + '</span><span class="btn__dot" aria-hidden="true"></span></a></section>';
     var hc0 = document.querySelector("[data-head-cta]"); if (hc0) { hc0.href = K.upcoming; hc0.querySelector("span").textContent = K.nextLabel; }
     return;
@@ -83,8 +88,9 @@
   var st = D.state(x, T.asof), done = st === "completed", open = D.interestOpen(x, T.asof);
   var authentic = (x.gallery || []).length > 0;
   var formHref = D.contactUrl(x); /* /contact/?type=trip|event&experience={slug} (Stage 10) */
+  /* English: /en/contact/ is not live yet → footer contact column, with route + experience context kept (D.contactAttrs) */
   function ctaInterest(cls) {
-    return '<a class="btn ' + (cls || "") + '" href="' + esc(formHref) + '"><span>Δήλωσε ενδιαφέρον</span><span class="btn__dot" aria-hidden="true"></span></a>';
+    return '<a class="btn ' + (cls || "") + '" ' + D.contactAttrs(x) + '><span>' + TL("Δήλωσε ενδιαφέρον", "Register interest") + '</span><span class="btn__dot" aria-hidden="true"></span></a>';
   }
   var loc0 = (x.locations || [])[0];
   var html = "";
@@ -97,7 +103,7 @@
         '<img src="' + M + h.image + '-1600.webp" srcset="' + srcset(h.image, ws) + '" sizes="100vw" alt="' + esc(alt) + '" decoding="async"' + (pri ? ' fetchpriority="high"' : "") + "></picture>";
     };
     var where = x.locationLabel || [x.place, x.region].filter(Boolean).join(" · ");
-    var facts = [["Ημερομηνίες", D.range(x)], ["Διάρκεια", D.hours(x) || D.duration(x)], [EV ? "Τοποθεσία" : "Προορισμός", where]];
+    var facts = [[TL("Ημερομηνίες", "Dates"), D.range(x)], [TL("Διάρκεια", "Duration"), D.hours(x) || D.duration(x)], [EV ? TL("Τοποθεσία", "Location") : TL("Προορισμός", "Destination"), where]];
     var title = x.pageTitle || x.title;
     /* hero eyebrow «Ταξίδι · Χώρα» / «Δράση · Τοποθεσία»; the place is left out when the title already names it
        (Σλοβενία → «Ταξίδι»). Override: sections.hero.eyebrow */
@@ -119,8 +125,8 @@
       '<div class="tp-hero__foot"><dl class="tp-facts">' + facts.map(function (f) { return f[1] ? "<div><dt class=\"meta\">" + f[0] + "</dt><dd>" + esc(f[1]) + "</dd></div>" : ""; }).join("") + "</dl>" +
       (open ? '<div class="tp-hero__act">' + ctaInterest("btn--light") + '<p class="tp-note meta" role="status" aria-live="polite" data-future-out></p></div>' : "") +
       "</div></div>" +
-      (srcText(h) ? '<p class="tp-src meta">' + esc(srcText(h)) + "</p>" : x.mediaKind === "destination" ? '<p class="tp-src meta">Εικόνα προορισμού</p>' : "") +
-      '<span class="tp-hero__cue meta" aria-hidden="true">Κύλισε</span>' +
+      (srcText(h) ? '<p class="tp-src meta">' + esc(srcText(h)) + "</p>" : x.mediaKind === "destination" ? '<p class="tp-src meta">' + SRC.destination + '</p>' : "") +
+      '<span class="tp-hero__cue meta" aria-hidden="true">' + TL("Κύλισε", "Scroll") + '</span>' +
       "</div></section>";
   })();
 
@@ -141,11 +147,11 @@
       var who = (x.partners || []).filter(function (q) { return q && q.name; });
       var pm = jm[0], pt = jm[1];
       html += '<section class="tp-j tp-j--ev" id="journey" data-scene="pass" data-tone="light" aria-labelledby="tp-j-title"><div class="tp-j__grid">' +
-        '<header class="tp-jx__head" data-reveal><p class="meta b-eyebrow"><span class="b-eyebrow__dot" aria-hidden="true"></span>' + esc(sec("journey", "eyebrow", "Η εμπειρία")) + "</p>" +
+        '<header class="tp-jx__head" data-reveal><p class="meta b-eyebrow"><span class="b-eyebrow__dot" aria-hidden="true"></span>' + esc(sec("journey", "eyebrow", TL("Η εμπειρία", "The experience"))) + "</p>" +
         '<h2 class="tp-jx__title" id="tp-j-title">' + titleHtml(title) + "</h2></header>" +
         '<aside class="tp-jx__with" data-reveal style="--d:120ms">' +
-        (who.length ? '<p class="meta tp-jx__k">Σε συνεργασία με</p>' + who.map(function (q) { return '<p class="tp-jx__who"><b>' + esc(q.name) + "</b>" + (q.role ? "<span>" + esc(q.role) + "</span>" : "") + "</p>"; }).join("") : "") +
-        '<p class="meta tp-jx__meta">' + (done ? "Ολοκληρώθηκε · " : "") + esc(D.range(x)) + "<br>" + esc(x.locationLabel || x.region || "") + "</p></aside>" +
+        (who.length ? '<p class="meta tp-jx__k">' + TL("Σε συνεργασία με", "In collaboration with") + '</p>' + who.map(function (q) { return '<p class="tp-jx__who"><b>' + esc(q.name) + "</b>" + (q.role ? "<span>" + esc(q.role) + "</span>" : "") + "</p>"; }).join("") : "") +
+        '<p class="meta tp-jx__meta">' + (done ? TL("Ολοκληρώθηκε · ", "Completed · ") : "") + esc(D.range(x)) + "<br>" + esc(x.locationLabel || x.region || "") + "</p></aside>" +
         '<div class="tp-jx__tide" aria-hidden="true"><svg viewBox="0 0 1200 80" focusable="false"><path class="tp-jx__wave" d="' + wave(0, 1) + '"/></svg><span class="tp-jx__dot"></span></div>' +
         (text[0] ? '<p class="tp-jx__lead" data-reveal>' + esc(text[0]) + "</p>" : "") +
         (text.length > 1 ? '<div class="tp-jx__body" data-reveal style="--d:120ms">' + text.slice(1).map(function (q) { return "<p>" + esc(q) + "</p>"; }).join("") + "</div>" : "") +
@@ -155,11 +161,11 @@
       return;
     }
     html += '<section class="tp-j" id="journey" data-scene="pass" data-tone="light" aria-labelledby="tp-j-title"><div class="tp-j__grid">' +
-      '<header class="tp-j__head" data-reveal><p class="meta b-eyebrow"><span class="b-eyebrow__dot" aria-hidden="true"></span>' + esc(sec("journey", "eyebrow", "Η εμπειρία")) + '</p><h2 class="tp-h2" id="tp-j-title">' + titleHtml(title) + "</h2></header>" +
+      '<header class="tp-j__head" data-reveal><p class="meta b-eyebrow"><span class="b-eyebrow__dot" aria-hidden="true"></span>' + esc(sec("journey", "eyebrow", TL("Η εμπειρία", "The experience"))) + '</p><h2 class="tp-h2" id="tp-j-title">' + titleHtml(title) + "</h2></header>" +
       '<div class="tp-j__text" data-reveal>' + text.map(function (p, i) { return "<p" + (i ? "" : ' class="tp-lead"') + ">" + esc(p) + "</p>"; }).join("") +
-      '<p class="tp-j__meta meta">' + (done ? "Ολοκληρώθηκε · " : "") + esc(D.range(x)) + (x.region ? " · " + esc(x.region) : "") + "</p></div>" +
+      '<p class="tp-j__meta meta">' + (done ? TL("Ολοκληρώθηκε · ", "Completed · ") : "") + esc(D.range(x)) + (x.region ? " · " + esc(x.region) : "") + "</p></div>" +
       fig(jm[0], "a", "(min-width: 900px) 56vw, 100vw") + fig(jm[1], "b", "(min-width: 900px) 30vw, 62vw") +
-      (x.mediaKind === "destination" && jm.length && !jm.some(srcText) ? '<p class="tp-src tp-src--j meta">Εικόνες προορισμού, όχι από ταξίδι του along.</p>' : "") +
+      (x.mediaKind === "destination" && jm.length && !jm.some(srcText) ? '<p class="tp-src tp-src--j meta">' + TL("Εικόνες προορισμού, όχι από ταξίδι του along.", "Destination images, not from an along. trip.") + '</p>' : "") +
       "</div></section>";
   })();
 
@@ -197,20 +203,20 @@
   if (gal.length) {
     var nV = gal.filter(function (g) { return g.video; }).length, nP = gal.length - nV;
     var CAP = 8, capped = gal.length > CAP + 2; // refined to whole rows on load (fitRows)
-    var count = [nP ? nP + (nP === 1 ? " φωτογραφία" : " φωτογραφίες") : "", nV ? nV + (nV === 1 ? " βίντεο" : " βίντεο") : ""].filter(Boolean).join(" · ");
+    var count = [nP ? nP + (nP === 1 ? TL(" φωτογραφία", " photo") : TL(" φωτογραφίες", " photos")) : "", nV ? nV + (nV === 1 ? TL(" βίντεο", " video") : TL(" βίντεο", " videos")) : ""].filter(Boolean).join(" · ");
     html += '<section class="tp-mo" id="moments" data-tone="light" aria-labelledby="tp-mo-title">' +
-      '<header class="tp-head" data-reveal><p class="meta b-eyebrow"><span class="b-eyebrow__dot" aria-hidden="true"></span>' + esc(sec("moments", "eyebrow", "Φωτογραφικό ημερολόγιο")) + '</p>' +
-      '<h2 class="tp-h2" id="tp-mo-title">' + titleHtml(sec("moments", authentic ? "title" : "previewTitle", authentic ? "στιγμές μιας διαδρομής" : illus ? "ενδεικτικές εικόνες" : "μια πρώτη ματιά στον προορισμό")) + "</h2>" +
-      '<p class="tp-mo__note meta">' + (authentic ? count : illus ? "Ενδεικτικές εικόνες, δημιουργημένες με AI · όχι φωτογραφίες της δράσης" : "Φωτογραφίες του προορισμού · όχι από ταξίδι του along.") + "</p></header>" +
+      '<header class="tp-head" data-reveal><p class="meta b-eyebrow"><span class="b-eyebrow__dot" aria-hidden="true"></span>' + esc(sec("moments", "eyebrow", TL("Φωτογραφικό ημερολόγιο", "Photo journal"))) + '</p>' +
+      '<h2 class="tp-h2" id="tp-mo-title">' + titleHtml(sec("moments", authentic ? "title" : "previewTitle", authentic ? TL("στιγμές μιας διαδρομής", "moments from the journey") : illus ? TL("ενδεικτικές εικόνες", "illustrative images") : TL("μια πρώτη ματιά στον προορισμό", "a first glimpse of the destination"))) + "</h2>" +
+      '<p class="tp-mo__note meta">' + (authentic ? count : illus ? TL("Ενδεικτικές εικόνες, δημιουργημένες με AI · όχι φωτογραφίες της δράσης", "Illustrative images created with AI · not photographs of the event") : TL("Φωτογραφίες του προορισμού · όχι από ταξίδι του along.", "Photos of the destination · not from an along. trip")) + "</p></header>" +
       '<ul class="tp-mo__grid" data-gallery>' + gal.map(function (g, i) {
         var r = g.ratio || 1, hid = capped && i >= CAP;
         var inner = g.video
           ? '<video class="cover" data-autoplay muted loop playsinline preload="none" poster="' + M + g.video + '.webp" aria-hidden="true"><source src="' + M + g.video + '.mp4" type="video/mp4"></video><span class="tp-mo__play" aria-hidden="true"><svg viewBox="0 0 22 22"><path d="M9 7l6 4-6 4z" fill="currentColor"/></svg></span>'
           : img(g.src, "", "(min-width: 900px) 30vw, 50vw") + srcTag(g, "tp-tag--mo");
         return '<li class="tp-mo__it' + (hid ? " is-more" : "") + '"' + (hid ? " hidden" : "") + ' style="flex-grow:' + Math.round(r * 100) + ";flex-basis:calc(" + r.toFixed(3) + " * var(--rh));--r:" + r.toFixed(3) + '">' +
-          '<button type="button" class="tp-mo__btn" data-i="' + i + '" aria-label="' + esc((g.alt || "Στιγμή") + (g.video ? " (βίντεο)" : "") + (srcText(g) ? " · " + srcText(g) : "") + " · " + (i + 1) + " από " + gal.length) + '">' + inner + "</button></li>";
+          '<button type="button" class="tp-mo__btn" data-i="' + i + '" aria-label="' + esc((g.alt || TL("Στιγμή", "Moment")) + (g.video ? TL(" (βίντεο)", " (video)") : "") + (srcText(g) ? " · " + srcText(g) : "") + " · " + (i + 1) + TL(" από ", " of ") + gal.length) + '">' + inner + "</button></li>";
       }).join("") + "</ul>" +
-      (capped ? '<div class="tp-mo__foot"><button type="button" class="btn btn--ghost tp-mo__more" aria-expanded="false"><span>Δες όλο το υλικό (' + gal.length + ')</span><span class="btn__dot" aria-hidden="true"></span></button></div>' : "") +
+      (capped ? '<div class="tp-mo__foot"><button type="button" class="btn btn--ghost tp-mo__more" aria-expanded="false"><span>' + TL("Δες όλο το υλικό (", "View the full gallery (") + gal.length + ')</span><span class="btn__dot" aria-hidden="true"></span></button></div>' : "") +
       "</section>";
   }
 
@@ -219,17 +225,17 @@
   var list = function (a) { return a && a.length ? "<ul>" + a.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" : ""; };
   var mp = x.meetingPoint && x.meetingPoint.name ? esc(x.meetingPoint.name) + (x.meetingPoint.note ? '<span class="tp-ess__sub">' + esc(x.meetingPoint.note) + "</span>" : "") : "";
   /* third item: true = participation info, shown only while the experience can be joined */
-  var rows = [["Ημερομηνίες", esc(D.range(x))], ["Διάρκεια", esc(D.hours(x) || D.duration(x))], ["Ώρες", esc(x.timeNote || D.time(x))],
-    ["Τοποθεσία", EV ? esc(x.locationLabel || "") : ""], ["Σημείο συνάντησης", mp, true],
-    ["Βαθμός δυσκολίας", P.difficulty ? esc(P.difficulty) : "", true], ["Συμμετοχή", P.participation ? esc(P.participation) : "", true],
-    ["Τιμή", P.price ? esc(P.price) : "", true], ["Περιλαμβάνονται", list(P.included), true], ["Δεν περιλαμβάνονται", list(P.excluded), true],
-    ["Προϋποθέσεις", list(P.requirements), true], ["Εξοπλισμός", list(P.equipment), true], ["Διαθεσιμότητα", esc(D.availability(x)), true],
-    ["Σημειώσεις", P.notes ? esc(P.notes) : "", true]].filter(function (r) { return r[1] && (open || !r[2]); });
+  var rows = [[TL("Ημερομηνίες", "Dates"), esc(D.range(x))], [TL("Διάρκεια", "Duration"), esc(D.hours(x) || D.duration(x))], [TL("Ώρες", "Times"), esc(x.timeNote || D.time(x))],
+    [TL("Τοποθεσία", "Location"), EV ? esc(x.locationLabel || "") : ""], [TL("Σημείο συνάντησης", "Meeting point"), mp, true],
+    [TL("Βαθμός δυσκολίας", "Difficulty"), P.difficulty ? esc(P.difficulty) : "", true], [TL("Συμμετοχή", "Participation"), P.participation ? esc(P.participation) : "", true],
+    [TL("Τιμή", "Price"), P.price ? esc(P.price) : "", true], [TL("Περιλαμβάνονται", "Included"), list(P.included), true], [TL("Δεν περιλαμβάνονται", "Not included"), list(P.excluded), true],
+    [TL("Προϋποθέσεις", "Requirements"), list(P.requirements), true], [TL("Εξοπλισμός", "Equipment"), list(P.equipment), true], [TL("Διαθεσιμότητα", "Availability"), esc(D.availability(x)), true],
+    [TL("Σημειώσεις", "Notes"), P.notes ? esc(P.notes) : "", true]].filter(function (r) { return r[1] && (open || !r[2]); });
   /* trips: only while they can be joined. events: after completion a short record stays (dates, hours, place) */
   if (x.practical && (open || (EV && st !== "cancelled" && rows.length))) {
     html += '<section class="tp-ess" id="essentials" data-tone="light" aria-labelledby="tp-ess-title"><div class="tp-ess__grid">' +
       '<header class="tp-head tp-ess__head" data-reveal><p class="meta b-eyebrow"><span class="b-eyebrow__dot" aria-hidden="true"></span>' + esc(open ? K.ess[0] : K.ess[1]) + '</p><h2 class="tp-h2" id="tp-ess-title">' +
-      (open ? "όσα χρειάζεται να γνωρίζεις" : "τα βασικά της δράσης") + DOT + "</h2>" + (open ? "" : '<p class="tp-ess__done meta">' + esc(D.stateLabel(x, T.asof)) + " · χωρίς ενεργή συμμετοχή</p>") + "</header>" +
+      (open ? K.essT[0] : K.essT[1]) + DOT + "</h2>" + (open ? "" : '<p class="tp-ess__done meta">' + esc(D.stateLabel(x, T.asof)) + TL(" · χωρίς ενεργή συμμετοχή", " · registration closed") + "</p>") + "</header>" +
       '<dl class="tp-ess__list">' + rows.map(function (r, i) { return '<div class="tp-ess__row" data-reveal style="--d:' + (i * 60) + 'ms"><dt class="meta">' + r[0] + "</dt><dd>" + r[1] + "</dd></div>"; }).join("") + "</dl>" +
       "</div></section>";
   }
@@ -248,18 +254,19 @@
       '<div class="tp-vf tp-vf--fin" aria-hidden="true"><i class="tp-vf__c tp-vf__c--tl"></i><i class="tp-vf__c tp-vf__c--tr"></i><i class="tp-vf__c tp-vf__c--bl"></i><i class="tp-vf__c tp-vf__c--br"></i><span class="tp-vf__lab meta">' + esc(coord(loc0)) + "</span></div>" +
       '<div class="tp-fin__content"><p class="meta b-eyebrow"><span class="b-eyebrow__dot" aria-hidden="true"></span>' + esc(sec("final", "eyebrow", up ? K.fin.eyebrowUp : K.fin.eyebrowDone)) + '</p>' +
       '<h2 class="tp-fin__title" id="tp-fin-title">' + titleHtml(title) + '</h2><p class="tp-fin__copy">' + esc(copy) + '</p><div class="tp-fin__act">' + cta + '<p class="tp-note meta" role="status" aria-live="polite" data-future-out></p></div></div>' +
-      (x.closeSource ? '<p class="tp-src meta">' + esc(srcText(x.closeSource)) + "</p>" : x.mediaKind === "destination" ? '<p class="tp-src meta">Εικόνα προορισμού</p>' : "") +
+      (x.closeSource ? '<p class="tp-src meta">' + esc(srcText(x.closeSource)) + "</p>" : x.mediaKind === "destination" ? '<p class="tp-src meta">' + SRC.destination + '</p>' : "") +
       "</div></section>";
   })();
 
   root.innerHTML = html;
 
   /* header: language link keeps the same slug; CTA follows the lifecycle */
-  var el = document.querySelector("[data-lang-el]"); if (el) el.href = K.base + x.slug + "/";
+  var el = document.querySelector("[data-lang-el]"); if (el) el.href = "/" + (EV ? "events" : "trips") + "/" + x.slug + "/";
   /* EN option: shared/i18n.js (active only once /en/trips/{slug}/ exists) */
   var hc = document.querySelector("[data-head-cta]");
   if (hc && !open) { hc.href = K.upcoming; hc.querySelector("span").textContent = K.nextLabel; }
-  else if (hc) hc.href = formHref;
+  else if (hc && !EN) hc.href = formHref;
+  else if (hc) { hc.setAttribute("href", "#contact"); hc.setAttribute("data-route", "/contact/"); hc.setAttribute("data-query", formHref.replace("/contact/", "")); }
 
   /* ---------- Gallery: view all + lightbox ---------- */
   var gRoot = root.querySelector("[data-gallery]");
@@ -295,12 +302,12 @@
   function lightbox(grid, items) {
     var lb = document.createElement("div");
     lb.className = "tp-lb"; lb.hidden = true;
-    lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Προβολή στιγμών");
+    lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", TL("Προβολή στιγμών", "Gallery viewer"));
     lb.innerHTML = '<div class="tp-lb__bg" data-x></div><div class="tp-lb__media" data-media></div>' +
       '<p class="tp-lb__cap"><span class="tp-lb__n meta" data-n></span><span data-alt></span></p>' +
-      '<button type="button" class="tp-lb__btn tp-lb__x" data-x aria-label="Κλείσιμο"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.5"/></svg></button>' +
-      '<button type="button" class="tp-lb__btn tp-lb__prev" data-step="-1" aria-label="Προηγούμενο"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2L4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>' +
-      '<button type="button" class="tp-lb__btn tp-lb__next" data-step="1" aria-label="Επόμενο"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>';
+      '<button type="button" class="tp-lb__btn tp-lb__x" data-x aria-label="' + TL("Κλείσιμο", "Close") + '"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.5"/></svg></button>' +
+      '<button type="button" class="tp-lb__btn tp-lb__prev" data-step="-1" aria-label="' + TL("Προηγούμενο", "Previous") + '"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2L4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>' +
+      '<button type="button" class="tp-lb__btn tp-lb__next" data-step="1" aria-label="' + TL("Επόμενο", "Next") + '"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>';
     document.body.appendChild(lb);
     var stage = lb.querySelector("[data-media]"), nEl = lb.querySelector("[data-n]"), altEl = lb.querySelector("[data-alt]");
     var cur = -1, opener = null, busy = false;

@@ -50,3 +50,22 @@
   from = "/events/*"
   to = "/events/_event/index.html"
   status = 200
+
+# Stage 12.2: English single pages use the English shells of the same template (same JS/CSS/media, same slugs).
+# Existing files (/en/trips/index.html, /en/events/index.html) still win.
+[[redirects]]
+  from = "/en/trips/*"
+  to = "/en/trips/_trip/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/en/events/*"
+  to = "/en/events/_event/index.html"
+  status = 200
+
+# Any other unknown English URL: the English 404 page with a real HTTP 404 (existing /en/ files still win).
+# Unknown Greek URLs keep the root 404.html.
+[[redirects]]
+  from = "/en/*"
+  to = "/en/404.html"
+  status = 404

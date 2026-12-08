@@ -321,6 +321,8 @@
 .ef__d { fill: var(--parchment); }
 .ef__inner { position: relative; z-index: 2; display: grid; justify-items: center; max-width: 54rem; }
 .ef__title { margin-top: 1.4rem; font-size: clamp(2.5rem, 1rem + 4.4vw, 5.75rem); font-weight: 800; letter-spacing: -.045em; line-height: .95; text-transform: lowercase; }
+/* Stage 12.2 · English only: «something different.» is one unbreakable line; a touch smaller on narrow phones so it stays inside the margins */
+@media (max-width: 479px) { html[lang="en"] .ef__title { font-size: 2.3rem; } }
 .ef__copy { margin-top: 1.6rem; max-width: 34ch; font-size: var(--fs-lead); line-height: 1.5; font-weight: 500; }
 .ef__cta { margin-top: 2.2rem; }
 .ef__dot { transform: scale(var(--ds, 1)); transition: none; }

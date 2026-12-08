@@ -698,3 +698,15 @@
 - Checks: /en/ σε 1440/768/390 (όλες οι ενότητες, menu, sticky header), κανένα ελληνικό κείμενο ή alt εκτός του «ΕΛ», χωρίς overflow / console errors / 404. Ελληνική αρχική: ίδιο κείμενο, ίδιες εικόνες, ίδιο ύψος με πριν (1440, 390). Switcher σε 11 σελίδες, click ΕΛ↔EN σε desktop και mobile menu, σημειώματα preview.
 - Pending (12.2): /en/trips/, /en/events/, single pages, together, stories, contact, faq, legal· κατηγορίες FAQ EN· ελληνικό meta description αρχικής (ακόμη placeholder)· /en/ 404.
 
+
+## Stage 12.2 — Αγγλικά Ταξίδια & Δράσεις (2026-12-08)
+
+- Νέες σελίδες: `/en/trips/`, `/en/events/`, `/en/trips/{slug}/` (dolomites-venice-2027, slovenia, morocco), `/en/events/foinikounta/`, `/en/404.html`. Ίδια templates, CSS, JS, media και slugs· κανένα δεύτερο record ή δεύτερη υποδομή χάρτη.
+- Στατικά: `node tools/i18n/build-pages-en.mjs` γράφει τα `en/…` από τα ελληνικά templates (ζεύγη με ακριβή έλεγχο, σταματά αν μείνει ελληνικό κείμενο). Netlify: `/en/trips/*`, `/en/events/*` → αγγλικά shells (200), κάθε άλλο άγνωστο `/en/…` → `/en/404.html` με πραγματικό 404.
+- Δεδομένα: πλήρες `i18n.en` στις 4 εμπειρίες (κείμενα, highlights, alt όλων των εικόνων/βίντεο, τοποθεσίες χάρτη, practical, meta descriptions). `along-data.js` δίνει στις αγγλικές σελίδες έτοιμες τοπικοποιημένες εγγραφές (merge ανά θέση), αγγλικά states/availability/μήνες/διάρκειες/ώρες και `/en/` URLs. Νέο `tools/i18n/check-data.mjs`: 4/4 χωρίς ελληνικό.
+- Scripts: labels `TL(el, en)` στα `trips.js`, `events.js`, `trip.js`· `trip-head.js` ορίζει canonical, αμοιβαίο hreflang, og:url/locale και description ανά slug. `i18n.js`: `LIVE_EN` με trips/events/single (μόνο μεταφρασμένα slugs), φορτώνεται στο head των EN single shells.
+- Register interest στα αγγλικά → footer Contact με `data-route` + `data-query` (experience context), ενεργοποιείται μόνο του με το `/en/contact/`. Together, Stories, FAQ, Legal: preview policy όπως στο 12.1.
+- Αρχική EN: ενεργά links προς Trips/Events/single pages, οι δύο διορθώσεις copy (η FAQ στο `shared/faq.js`). Ελληνική αρχική: νέο meta description. Ελληνικά archives: canonical + hreflang.
+- Τυπογραφία: μόνο `html[lang="en"] .ef__title` λίγο μικρότερο <480px («something different.» δεν χωρούσε στα 390).
+- Checks: 1440/768/390 στα archives, single, Tide, postcards, κλείσιμο και 404, χωρίς οριζόντιο overflow. Κανένα ελληνικό κείμενο ή alt/aria σε 6 EN σελίδες. Switcher ΕΛ↔EN στην ίδια εμπειρία (πριν: EN ανενεργό). Χάρτης, card, φίλτρα έτους, lightbox, gallery, lifecycle (`?asof`), empty state/fixtures. Ελληνικές σελίδες: ίδιο κείμενο, alt και ύψος με πριν (11 σελίδες). Βρέθηκε και διορθώθηκε πριν το commit ένα σφάλμα στο map card.
+- Pending: `/en/together/`, `/en/stories/`, `/en/contact/`, `/en/faq/`, legal EN· έγκριση των αγγλικών κειμένων από το along.· Final QA.
