@@ -664,3 +664,11 @@
 - Docs: νέο `docs/PRIVACY-POLICY-PENDING.md` (18 launch blockers), `EDITORIAL-COPY-SYSTEM.md` ενότητα 9c + 10, σημείωση στο `PARTICIPATION-TERMS-PENDING.md`.
 - Checks: 1440/768/390 (intro, TOC + scroll spy 07/17 με deep link, mobile μπάρα, pending note, κλείσιμο), φόρμα επικοινωνίας 1440/390, 1 H1 + 17 H2, χωρίς overflow ή console errors.
 - Pending: έγκριση και νομικός έλεγχος (βλ. PENDING), ημερομηνία ενημέρωσης, /en/privacy-policy/, έλεγχος cookies στο WordPress/Final QA.
+
+## Stage 11.4 — Social share image (og-image) (2026-12-08)
+
+- Νέα εικόνα κοινοποίησης `shared/brand/og-image.jpg` από το `along-social.png` (1731×909) του Michalis: 1200×630 (σχεδόν ίδιος λόγος, κεντρικό fit χωρίς ουσιαστικό κόψιμο), progressive JPG q86 με 4:4:4 chroma για καθαρό κείμενο, ~78 KB. Αντικαθιστά τις παλιές προτάσεις A/B/C.
+- Logo, «travel & beyond» και «More experiences together.» μένουν μέσα και στο κεντρικό τετράγωνο crop (WhatsApp/iMessage).
+- Meta σε όλα τα templates (11, μαζί με `_trip` και `_event`): og:type, og:site_name, og:title (= <title> της σελίδας), og:locale el_GR, og:image (απόλυτο URL με `?v=2026-12-08` για cache-busting), og:image:type/width/height/alt, twitter:card summary_large_image, twitter:title, twitter:image, twitter:image:alt.
+- Checks: διαστάσεις/μέγεθος αρχείου, 1 σετ meta ανά σελίδα, το αρχείο σερβίρεται από το live deploy.
+- Pending: og:description και og:url ανά σελίδα όταν οριστικοποιηθούν τα meta descriptions (τώρα placeholder). Το site είναι ακόμη noindex. Στο WordPress τα meta θα τα δίνει το SEO plugin με αυτή την εικόνα ως default. Για WhatsApp/Facebook cache: Facebook Sharing Debugger → «Scrape again».
