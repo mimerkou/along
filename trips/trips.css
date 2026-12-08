@@ -25,7 +25,6 @@
 .th { --hz: 54%; position: relative; height: 100svh; min-height: 620px; max-height: 1100px; overflow: hidden; background: var(--cocoa); color: var(--parchment); }
 .th__media { position: absolute; inset: 0; transform: translate3d(0, var(--py, 0px), 0); }
 .th__media img { transform: scale(1.06); transition: transform 2.6s var(--ease-out); }
-.th__media.ph::after { top: auto; bottom: 1rem; left: auto; right: var(--gutter); }
 .th__veil { position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(180deg, rgb(58 48 44 / .55) 0%, rgb(58 48 44 / .12) 30%, rgb(58 48 44 / .1) 50%, rgb(58 48 44 / .62) 100%); }
 .th__eyebrow { position: absolute; top: calc(var(--header-h) + 2.2rem); left: var(--gutter); z-index: 2; }
@@ -328,7 +327,6 @@
   .th__foot { grid-template-columns: 1fr; gap: 1.25rem; justify-items: start; }
   .th__tally { top: auto; bottom: auto; right: auto; left: var(--gutter); top: calc(var(--header-h) + 3.8rem); text-align: left; }
   .th__eyebrow { top: calc(var(--header-h) + 1.5rem); }
-  .th__media.ph::after { display: none; }   /* mobile: the hero stays clean, no media tag */
   .th__media img { object-position: 38% center; }
   .tu { padding: var(--s-5) var(--gutter); }
   .tu-body { grid-template-columns: 1fr; row-gap: var(--s-5); }
