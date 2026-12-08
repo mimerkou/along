@@ -298,14 +298,14 @@ const PAGES = [
     ['<p class="gr__seatword">υπάρχει χώρος για <span class="b-nowrap">σένα<span', '<p class="gr__seatword">there’s room for <span class="b-nowrap">you<span'],
     ['<p class="gr__note gr__note--end">Δεν χρειάζεται να γνωριζόμαστε από πριν. Μερικές από τις πιο όμορφες γνωριμίες ξεκινούν ακριβώς έτσι, μέσα από μια κοινή εμπειρία.</p>',
      '<p class="gr__note gr__note--end">We don’t have to know each other before we set off. Some of the most meaningful connections begin with a shared experience.</p>'],
-    /* 06 final invitation · The Path Continues (contact is not live in English yet: trips + events, as the brief asks) */
+    /* 06 final invitation · The Path Continues: one CTA, «Come along» → contact (footer Contact column until /en/contact/ ships) */
     ['<span class="b-eyebrow__dot" aria-hidden="true"></span>Το επόμενο κεφάλαιο</p>', '<span class="b-eyebrow__dot" aria-hidden="true"></span>The next chapter</p>'],
     ['id="gi-title" data-reveal style="--d:1">η ιστορία μας γράφεται <span class="b-nowrap">μαζί<span', 'id="gi-title" data-reveal style="--d:1">we write our story <span class="b-nowrap">together<span'],
     ['<p class="gi__copy" data-reveal style="--d:2">Κάθε νέος άνθρωπος, κάθε προορισμός και κάθε εμπειρία προσθέτει κάτι διαφορετικό στην κοινή μας διαδρομή.</p>',
      '<p class="gi__copy" data-reveal style="--d:2">Every new face, every destination and every shared moment brings something different to our unfolding story.</p>'],
     ['<!-- Goes to the footer\'s contact column until the Contact page (/contact/) ships; then href="/contact/". -->\n      ', ''],
     ['<div class="gi__act" data-reveal style="--d:3"><a class="btn btn--light" href="/contact/"><span>Έλα μαζί μας</span><span class="btn__dot" aria-hidden="true"></span></a></div>',
-     '<div class="gi__act" data-reveal style="--d:3"><a class="btn btn--light" href="/en/trips/"><span>Explore our trips</span><span class="btn__dot" aria-hidden="true"></span></a><a class="tline" href="/en/events/">Explore our events' + ARROW + '</a></div>'],
+     '<div class="gi__act" data-reveal style="--d:3"><a class="btn btn--light" href="#contact" data-route="/contact/"><span>Come along</span><span class="btn__dot" aria-hidden="true"></span></a></div>'],
   ] },
 
   /* ==================== /en/stories/ (Stage 12.3) · «Along Stories» stays as it is ==================== */
@@ -387,7 +387,7 @@ const PAGES = [
     ['<p class="sn-copy" data-reveal style="--d:2">Κάπου εκεί έξω μάς περιμένουν νέοι προορισμοί, νέοι άνθρωποι και ακόμη περισσότερες στιγμές να μοιραστούμε.</p>',
      '<p class="sn-copy" data-reveal style="--d:2">Somewhere out there, new places, new faces and more moments to share are waiting for us.</p>'],
     ['<div class="sn-act" data-reveal style="--d:3"><a class="btn btn--light" href="/contact/"><span>Έλα μαζί μας</span><span class="btn__dot" aria-hidden="true"></span></a></div>',
-     '<div class="sn-act" data-reveal style="--d:3"><a class="btn btn--light" href="/en/trips/"><span>Explore our trips</span><span class="btn__dot" aria-hidden="true"></span></a><a class="tline" href="/en/events/">Explore our events' + ARROW + '</a></div>'],
+     '<div class="sn-act" data-reveal style="--d:3"><a class="btn btn--light" href="#contact" data-route="/contact/"><span>Come along</span><span class="btn__dot" aria-hidden="true"></span></a></div>'],
     ['<span class="sn-cap__t">η επόμενη ιστορία</span>', '<span class="sn-cap__t">the next story</span>'],
   ] },
 

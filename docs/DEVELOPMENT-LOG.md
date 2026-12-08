@@ -716,7 +716,7 @@
 - Νέες σελίδες `/en/together/`, `/en/stories/`, παραγόμενες από τα ελληνικά templates με `node tools/i18n/build-pages-en.mjs` (103 + 94 ζεύγη). Ίδια CSS/JS/media/interactions. Copy στο `EDITORIAL-COPY-SYSTEM.md` §2d.
 - Together: ίδιο πορτραίτο (Ljubljana), όνομα/ρόλος/quote/alt από `shared/together.js → i18n.en` (κανένα μέλος χωρίς αγγλικό όνομα στα αγγλικά). Σκηνή «σένα» → «you»: 3 γράμματα σε 3 στήλες (`.gr__row--3`), το «y» λίγο ψηλότερα για να διαβάζεται η ουρά.
 - Stories: ίδια κοινή πηγή (`AlongData.completed()`), `L(el, en)` για labels, counts, status, μήνες και εισαγωγικά· `altEn` / `en` για demo pool και `?preview=many`. Καμία νέα πηγή δεδομένων.
-- Κλεισίματα EN: Explore our trips (btn) + Explore our events (tline), αφού το `/en/contact/` δεν υπάρχει ακόμη. `.gi__act` / `.sn-act` flex με gap (ελληνικά: ίδια εμφάνιση).
+- Κλεισίματα EN: ένα CTA «Come along» προς την επικοινωνία, όπως στα ελληνικά (follow-up του Michalis). Μέχρι το `/en/contact/` οδηγεί στη στήλη Contact του footer (`data-route`, ενεργοποιείται μόνο του).
 - Links: header, menu, footer σε όλες τις EN σελίδες, founder CTA και «All stories» της αρχικής → `/en/together/`, `/en/stories/`. `LIVE_EN` + switcher ζεύγη. Ελληνικά together/stories: canonical, hreflang el/en/x-default, og:url/locale:alternate. noindex παραμένει.
 - 12.2 copy: «Be part of what comes next.» στο `trip.js`.
 - Header (κανόνας): όταν το logo είναι Olive (`data-over="light"`, αρχικά και sticky) το CTA είναι Olive με Parchment κείμενο (~4.6:1)· σε dark tone μένει Parchment. Ένας κανόνας στο `b.css`, αφαιρέθηκε το override της 404. Ίδιες μεταβάσεις (.btn transition).

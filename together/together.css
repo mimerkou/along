@@ -268,7 +268,7 @@
 .gi__text { grid-column: 1 / span 7; position: relative; z-index: 2; }
 .gi__title { margin-top: 1.3rem; font-weight: 800; letter-spacing: -.05em; line-height: .9; text-transform: lowercase; font-size: clamp(2.8rem, 1rem + 5.4vw, 7.4rem); text-wrap: balance; }
 .gi__dot { position: relative; }
-.gi__act { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: clamp(2.4rem, 1.6rem + 2vw, 3.6rem); } /* 12.3: room for a second link (EN) */
+.gi__act { margin-top: clamp(2.4rem, 1.6rem + 2vw, 3.6rem); }
 .gi__copy { margin-top: 1.8rem; font-size: var(--fs-lead); line-height: 1.55; color: var(--parch-80); max-width: 28rem; }
 .gi__photo { grid-column: 9 / -1; margin: 0; position: relative; z-index: 0; }
 .gi__pimg { display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 999px 999px 0 0; background: rgb(247 240 229 / .06); }

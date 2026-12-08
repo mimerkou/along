@@ -224,7 +224,7 @@ html:has(.page-stories) { scroll-behavior: smooth; }
 .sn-text { grid-column: 1 / span 7; position: relative; z-index: 2; }
 .sn-title { margin-top: 1.3rem; font-weight: 800; letter-spacing: -.05em; line-height: .9; text-transform: lowercase; font-size: clamp(2.5rem, 1rem + 4.4vw, 5.75rem); text-wrap: balance; }
 .sn-copy { margin-top: 1.8rem; font-size: var(--fs-lead); line-height: 1.55; color: var(--parch-80); max-width: 28rem; }
-.sn-act { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: clamp(2.4rem, 1.6rem + 2vw, 3.6rem); }
+.sn-act { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: clamp(2.4rem, 1.6rem + 2vw, 3.6rem); }
 .sn .b-eyebrow__dot { background: var(--parchment); }
 .sn-prints { grid-column: 9 / span 4; position: relative; aspect-ratio: 4 / 5; perspective: 1100px; }
 .sn-ghost { position: absolute; inset: 0; border: 1.5px dashed rgb(247 240 229 / .34); border-radius: 2px; }
