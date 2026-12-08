@@ -1,7 +1,7 @@
 /* along. — /contact/ · Επικοινωνία, Every Journey Begins Somewhere (Stage 10)
    Page voice: a conversation. Calm and bright: no pinned scenes, the form is in reach from the first screen.
    Signature: the Shared Path. It leaves the title's dot and lands where two horses meet on the shore (the conversation),
-   it is the underline every field draws on focus (with the Dot riding its tip), and it breaks (dashed) where a field needs attention.
+   the Dot settles in the corner of the focused field, and a field border breaks (dashed) where it needs attention.
    Rhythm: Parchment introduction → Parchment form + other ways to connect → Olive «good to know» → Parchment footer. */
 
 .page-contact main { background: var(--parchment); }
@@ -176,30 +176,32 @@ a.oc-link:hover .oc-go svg, a.oc-link:focus-visible .oc-go svg { transform: tran
 .cf-num:has(input:checked) { background: var(--sienna); color: var(--parchment); box-shadow: none; }
 @media (forced-colors: active) { .cf-chip:has(input:checked), .cf-num:has(input:checked), .cf-opt:has(input:checked) { outline: 3px solid Highlight; } }
 
-/* Text fields: label above (never a placeholder), the line draws on focus */
+/* Text fields: label above (never a placeholder), soft boxes; focus = warm ring + the Dot in the corner */
 .cf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2rem var(--gutter); }
 .cf-field { position: relative; }
 .cf-field--half { max-width: calc(50% - var(--gutter) / 2); }
+.cf-box { position: relative; display: block; margin-top: .55rem; }
 .cf-input {
-  display: block; width: 100%; margin-top: .35rem; padding: .7rem 0 .65rem; border: 0; border-radius: 0; background: transparent;
-  font: 500 1.125rem/1.4 var(--font); color: var(--cocoa); box-shadow: inset 0 -1px 0 var(--cocoa-56); -webkit-appearance: none; appearance: none;
+  display: block; width: 100%; padding: .9rem 2.4rem .9rem 1.05rem; border: 1.5px solid var(--cocoa-56); border-radius: 6px; background: rgb(58 48 44 / .025);
+  font: 500 1.0625rem/1.4 var(--font); color: var(--cocoa); -webkit-appearance: none; appearance: none;
+  transition: border-color var(--t-fast) var(--ease-out), box-shadow var(--t-mid) var(--ease-out), background-color var(--t-mid) var(--ease-out);
 }
-.cf-input:focus { outline: none; }
-.cf-input:focus-visible { outline: none; }
-.cf-text { min-height: 9.5rem; resize: vertical; line-height: 1.55; field-sizing: content; max-height: 28rem; }
-.cf-line { position: absolute; left: 0; right: 0; height: 2px; margin-top: -2px; pointer-events: none; }
-.cf-line i { position: absolute; inset: 0; background: var(--sienna); transform: scaleX(0); transform-origin: left; transition: transform var(--t-slow) var(--ease-out); }
-.cf-line::after { content: ""; position: absolute; top: -3px; left: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--sienna); opacity: 0; transition: left var(--t-slow) var(--ease-out), opacity var(--t-fast); }
-.cf-field:focus-within .cf-line i { transform: none; }
-.cf-field:focus-within .cf-line::after { left: calc(100% - 8px); opacity: 1; }
+.cf-input:hover { border-color: var(--cocoa); }
+.cf-input:focus, .cf-input:focus-visible { outline: none; border-color: var(--cocoa); background: var(--parchment); box-shadow: 0 0 0 4px rgb(181 106 77 / .2); }
+.cf-text { min-height: 10rem; resize: vertical; line-height: 1.55; field-sizing: content; max-height: 28rem; }
+/* the Dot settles in the corner of the focused box */
+.cf-line { position: absolute; top: 1.3rem; right: 1.05rem; width: 8px; height: 8px; border-radius: 50%; background: var(--sienna); transform: scale(0); transition: transform var(--t-mid) var(--ease-out); pointer-events: none; }
+.cf-line i { display: none; }
+.cf-field:focus-within .cf-line { transform: none; }
 .cf-field:focus-within .cf-label { color: var(--cocoa); }
 .cf-input:-webkit-autofill { -webkit-text-fill-color: var(--cocoa); transition: background-color 9999s; }
 
-/* error: the path breaks (dashed) and a short sentence explains what to do */
+/* error: the box border breaks (dashed) and a short sentence explains what to do */
 .cf-err { display: none; align-items: flex-start; gap: .5rem; margin-top: .6rem; font-size: .875rem; font-weight: 600; line-height: 1.4; color: var(--cocoa); }
 .cf-err::before { content: "!"; flex: none; display: grid; place-items: center; width: 18px; height: 18px; margin-top: .05rem; border-radius: 50%; background: var(--sienna); color: var(--parchment); font-size: .6875rem; font-weight: 800; }
 .is-invalid > .cf-err, .is-invalid .cf-err { display: flex; }
-.cf-field.is-invalid .cf-input { box-shadow: none; background-image: linear-gradient(90deg, var(--sienna) 0 8px, transparent 8px 13px); background-size: 13px 2px; background-repeat: repeat-x; background-position: 0 100%; }
+.cf-field.is-invalid .cf-input { border-style: dashed; border-color: var(--sienna); }
+.cf-field.is-invalid .cf-input:focus { border-style: solid; }
 .cf-exp.is-invalid .cf-opt { box-shadow: inset 0 0 0 1.5px var(--sienna); }
 .js:not(.rm) .is-invalid .cf-err { animation: cf-in .35s var(--ease-out); }
 
@@ -322,6 +324,6 @@ a.oc-link:hover .oc-go svg, a.oc-link:focus-visible .oc-go svg { transform: tran
 
 /* ================= Reduced motion ================= */
 @media (prefers-reduced-motion: reduce) {
-  .cf-cond, .cf-cond__in, .cf-line i, .cf-line::after, a.oc-link::before, a.oc-link::after { transition-duration: 1ms !important; }
+  .cf-cond, .cf-cond__in, .cf-line, .cf-input, a.oc-link::before, a.oc-link::after { transition-duration: 1ms !important; }
   .cf-btn.is-loading .btn__dot { animation: none; }
 }

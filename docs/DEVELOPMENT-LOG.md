@@ -561,3 +561,9 @@
 - Integration: «Επικοινωνία» → /contact/ σε header, menu και footer (+ «Φόρμα · Στείλε μήνυμα»), με την τελεία ενεργής σελίδας. Όλα τα «Δήλωσε ενδιαφέρον» οδηγούν στο /contact/ με context: header (trip ή event), αρχική (επόμενο ταξίδι, come along), trips (κάρτες, empty state → future, κλείσιμο), single trip/event (hero, final, header), events (header, κλείσιμο), Μαζί και Ιστορίες «Έλα μαζί μας» → /contact/.
 - Checks: 1440/768/390, conditional fields, όλα τα URL σενάρια (διαθέσιμη, ολοκληρωμένη, άγνωστη, future, `asof`), validation, loading/error/demo, διατήρηση πεδίων, κανένα console error, 404 ή οριζόντιο overflow, CTA links σε όλες τις σελίδες.
 - Pending: επιβεβαιωμένο email, πραγματική αποστολή (WordPress: server-side validation, sanitization, spam, GDPR), σελίδες FAQ και Πολιτική Απορρήτου, αγγλική έκδοση.
+
+## Stage 10.1 — Επικοινωνία: input boxes
+
+- Τα πεδία κειμένου έγιναν κομψά boxes αντί για υπογράμμιση: 1.5px Cocoa 56%, radius 6px (όπως τα tiles), πολύ απαλό γέμισμα από Cocoa. Hover: Cocoa περίγραμμα.
+- Focus: Cocoa περίγραμμα, ζεστό δαχτυλίδι Terracotta 20% και η Τελεία στη γωνία του πεδίου. Σφάλμα: το περίγραμμα γίνεται διακεκομμένο Terracotta, με το ίδιο μήνυμα από κάτω.
+- Checks: 1440 και 390 (focus, error, συμπληρωμένο πεδίο), χωρίς errors ή overflow.
