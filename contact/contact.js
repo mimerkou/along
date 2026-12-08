@@ -282,29 +282,4 @@
     box.innerHTML = src.map(function (f, i) { return '<li class="gk-q" data-reveal style="--d:' + (i + 1) + '"><span class="gk-no meta" aria-hidden="true">0' + (i + 1) + '</span><span class="gk-qt">' + esc(f.question) + "</span></li>"; }).join("");
   })();
 
-  /* ---------- Intro: the Shared Path from the title's dot to the meeting point ---------- */
-  (function () {
-    var sec = $("[data-ci]"), svg = $("[data-ci-path]"), lines = document.querySelectorAll("[data-ci-line]"), rect = $("[data-ci-rect]"),
-      dot = $("[data-ci-dot]"), meet = $("[data-ci-meet]"), frame = $(".ci-frame"), copy = $(".ci-copy");
-    if (!sec || !svg || !dot || !meet) return;
-    var mq = window.matchMedia("(min-width: 900px)");
-    function draw() {
-      if (!mq.matches) { lines.forEach(function (l) { l.removeAttribute("d"); }); return; }
-      var s = sec.getBoundingClientRect(), a = dot.getBoundingClientRect(), b = meet.getBoundingClientRect(), f = frame.getBoundingClientRect(), c = copy.getBoundingClientRect();
-      var x1 = a.right - s.left + 10, y1 = a.top + a.height / 2 - s.top;
-      var x2 = b.left + b.width / 2 - s.left - 9, y2 = b.top + b.height / 2 - s.top;
-      var dx = x2 - x1, sag = Math.min(Math.max(y1, y2) + 70, c.top - s.top - 18);
-      var d = "M" + x1.toFixed(1) + " " + y1.toFixed(1) + " C " + (x1 + dx * 0.32).toFixed(1) + " " + sag.toFixed(1) + ", " + (x2 - dx * 0.42).toFixed(1) + " " + sag.toFixed(1) + ", " + x2.toFixed(1) + " " + y2.toFixed(1);
-      lines.forEach(function (l) { l.setAttribute("d", d); });
-      rect.setAttribute("x", (f.left - s.left).toFixed(1)); rect.setAttribute("y", (f.top - s.top).toFixed(1));
-      rect.setAttribute("width", f.width.toFixed(1)); rect.setAttribute("height", f.height.toFixed(1));
-    }
-    draw();
-    window.addEventListener("resize", draw);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
-    window.addEventListener("load", draw);
-    /* the title lines rise on load (≤ 1s): measure again once they have settled */
-    var last = $(".ci-l:last-of-type > span"); if (last) last.addEventListener("animationend", draw);
-    setTimeout(draw, 1300);
-  })();
 })();

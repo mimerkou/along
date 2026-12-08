@@ -1,7 +1,6 @@
 /* along. — /contact/ · Επικοινωνία, Every Journey Begins Somewhere (Stage 10)
    Page voice: a conversation. Calm and bright: no pinned scenes, the form is in reach from the first screen.
-   Signature: the Shared Path. It leaves the title's dot and lands where two horses meet on the shore (the conversation),
-   the Dot settles in the corner of the focused field, and a field border breaks (dashed) where it needs attention.
+   Signature: the Dot settles in the corner of the focused field, and a field border breaks (dashed) where it needs attention.
    Rhythm: Parchment introduction → Parchment form + other ways to connect → Olive «good to know» → Parchment footer. */
 
 .page-contact main { background: var(--parchment); }
@@ -17,8 +16,6 @@ html:has(.page-contact) { scroll-behavior: smooth; }
   position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end;
   max-width: var(--max); margin: 0 auto; padding: calc(var(--header-h) + clamp(2rem, 1rem + 2.6vw, 3.5rem)) var(--gutter) clamp(2.5rem, 1.5rem + 2vw, 3.5rem);
 }
-.ci-path { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--sienna); pointer-events: none; overflow: visible; z-index: 2; }
-.ci-path path { stroke-dashoffset: 0; }
 .ci-text { grid-column: 1 / span 7; position: relative; z-index: 1; padding-bottom: clamp(.5rem, 2vw, 2rem); }
 .ci-title {
   margin-top: 1.4rem; font-weight: 800; letter-spacing: -.05em; line-height: .9; text-transform: lowercase;
@@ -35,9 +32,6 @@ html:has(.page-contact) { scroll-behavior: smooth; }
 .ci-photo { grid-column: 9 / span 4; position: relative; margin: 0; }
 .ci-frame { position: relative; display: block; aspect-ratio: 3 / 4; max-height: min(520px, 100svh - var(--header-h) - 15rem); min-height: 360px; margin-left: auto; overflow: hidden; border-radius: 999px 999px 4px 4px; background: var(--cocoa-08); }
 .ci-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 52% 53%; }
-/* the point where the two horses meet: the path lands here */
-.ci-meet { position: absolute; left: 52.4%; top: 52.5%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--sienna); box-shadow: 0 0 0 3px var(--parchment); z-index: 3; }
-.ci-meet i { position: absolute; inset: -9px; border-radius: 50%; border: 1.5px solid var(--parchment); opacity: 0; }
 .ci-cap { display: flex; gap: .5rem; justify-content: flex-end; margin-top: .9rem; color: var(--cocoa-56); }
 
 /* entrance: quick (≤ 900ms) and never in the way of the form */
@@ -46,15 +40,9 @@ html:has(.page-contact) { scroll-behavior: smooth; }
 .js:not(.rm) .ci-l:nth-child(3) > span { animation-delay: .16s; }
 .js:not(.rm) .ci-frame { clip-path: inset(18% 0 0 0 round 999px 999px 4px 4px); animation: ci-open 1.1s var(--ease-out) .1s forwards; }
 .js:not(.rm) .ci-frame img { transform: scale(1.08); animation: ci-settle 1.6s var(--ease-out) .1s forwards; }
-.js:not(.rm) .ci-meet { transform: scale(0); animation: ci-pop .5s var(--ease-out) 1.05s forwards; }
-.js:not(.rm) .ci-meet i { animation: ci-ring 2.8s var(--ease-out) 1.4s 3; }
-.js:not(.rm) .ci-path path { stroke-dasharray: 1 7; opacity: 0; animation: ci-fade .5s linear .4s forwards; }
 @keyframes ci-rise { to { transform: none; } }
 @keyframes ci-open { to { clip-path: inset(0 0 0 0 round 999px 999px 4px 4px); } }
 @keyframes ci-settle { to { transform: none; } }
-@keyframes ci-pop { to { transform: none; } }
-@keyframes ci-ring { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(2.2); opacity: 0; } }
-@keyframes ci-fade { to { opacity: 1; } }
 
 /* ================= 02 · Get in Touch ================= */
 .gt {
@@ -272,8 +260,7 @@ a.oc-link:hover .oc-go svg, a.oc-link:focus-visible .oc-go svg { transform: tran
 @media (max-width: 899px) {
   .ci { grid-template-columns: 1fr; padding-top: calc(var(--header-h) + 2rem); padding-bottom: 2.5rem; }
   .ci-text, .ci-photo { grid-column: 1; }
-  .ci-path { display: none; }
-  .ci-photo { margin-top: 2rem; }
+    .ci-photo { margin-top: 2rem; }
   .ci-frame { aspect-ratio: 16 / 10; min-height: 0; max-height: none; border-radius: 999px 999px 4px 4px / 260px 260px 4px 4px; }
   .ci-cap { justify-content: flex-start; }
   .gt { grid-template-columns: 1fr; }
