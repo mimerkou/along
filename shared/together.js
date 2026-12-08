@@ -20,7 +20,7 @@ window.ALONG_TOGETHER = {
       name: "Κωνσταντίνος Μάης",
       role: "Ιδρυτής & Διοργανωτής",
       quote: "«Δεν χρειάζεται να διαλέξω ανάμεσα στη δουλειά μου και στο να βλέπω τον κόσμο.»",
-      portrait: null
+      portrait: { src: "/shared/media/together/founder/founder-portrait-800.webp", srcset: "/shared/media/together/founder/founder-portrait-800.webp 800w, /shared/media/together/founder/founder-portrait-1179.webp 1179w", alt: "Ο Κωνσταντίνος Μάης, ιδρυτής του along., σε γέφυρα πάνω από τον ποταμό Λιουμπλιάνιτσα στη Λιουμπλιάνα", credit: null }
     }
     /* Example of a future, confirmed collaborator (keep as draft until confirmed):
     , { id: "name-surname", status: "draft", order: 2, kind: "partner", name: "…", role: "Yoga & Pilates instructor", portrait: null } */

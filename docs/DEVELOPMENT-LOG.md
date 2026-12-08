@@ -589,3 +589,14 @@
 - Διαφορές: ο πίνακας EN για Single Event closing έχει διαφορετικούς τίτλους ανά κατάσταση, ενώ στα ελληνικά ο τίτλος είναι ίδιος (καταγράφηκε). Το tag «Preview · αναμένεται επιβεβαίωση» στην Επικοινωνία είναι status, όχι eyebrow, και έμεινε.
 - Checks: 1440/768/390 σε όλες τις σελίδες και στα 3 trips + Φοινικούντα. Όλα τα eyebrows σε μία γραμμή, σωστά ελληνικά κεφαλαία χωρίς τόνους, τελεία παρούσα, χωρίς overflow ή console errors.
 - Pending: English Version Stage (αποδόσεις έτοιμες στο EDITORIAL-COPY-SYSTEM), σελίδες FAQ / Όροι / Απόρρητο.
+
+## Stage 10.5 — Footer καθαρισμός, clickable logo, φωτογραφίες Κωνσταντίνου (2026-12-08)
+
+- Footer, Επικοινωνία: αφαιρέθηκε η γραμμή «Φόρμα · Στείλε μήνυμα» σε όλες τις σελίδες (8 templates). Μένουν Email και Τηλέφωνο.
+- Το logo του footer είναι πλέον link προς την αρχική (`a.b-footer__mark`, aria-label «along. — αρχική», ήπιο hover opacity, focus outline). Το header logo ήταν ήδη link.
+- Φωτογραφίες Κωνσταντίνου (πηγή: together/konstantinos, 9 λήψεις κινητού). Επιλογή: αρχική = 03 (λίμνη Μπλεντ, συννεφιά, πιο κοντινό crop 4:5), Μαζί = 08 (γέφυρα στη Λιουμπλιάνα, crop 4:5). Διαφορετική εικόνα σε κάθε σελίδα, όπως ζητήθηκε.
+- Grade Natural Cinematic: ήπια S-καμπύλη, ελαφρώς ανασηκωμένα μαύρα, -14% κορεσμός, ζεστά mids/highlights, ελαφρύ vignette, ήπιο sharpen. Χωρίς αλλαγή προσώπου ή retouch δέρματος.
+- Αρχεία: `shared/media/together/founder/founder-home-{800,1000}.webp`, `founder-portrait-{800,1179}.webp`.
+- Αρχική: το placeholder του `.b-founder__ph` αντικαταστάθηκε από `img.b-founder__photo` (cover, κρατά το υπάρχον mask reveal και parallax). Μαζί: στατικό `img.gk__photo` στο HTML και `portrait` στο `shared/together.js` (το data πεδίο παραμένει η πηγή για WordPress). Η εσωτερική hairline του πλαισίου μένει πάνω από τη φωτογραφία.
+- Checks: 1440 και 390 για founder ενότητες και footer, χωρίς console errors.
+- Pending: αν έρθει επαγγελματικό πορτραίτο, αλλάζει μόνο το `portrait` και τα αρχεία.
