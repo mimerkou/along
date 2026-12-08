@@ -600,3 +600,13 @@
 - Αρχική: το placeholder του `.b-founder__ph` αντικαταστάθηκε από `img.b-founder__photo` (cover, κρατά το υπάρχον mask reveal και parallax). Μαζί: στατικό `img.gk__photo` στο HTML και `portrait` στο `shared/together.js` (το data πεδίο παραμένει η πηγή για WordPress). Η εσωτερική hairline του πλαισίου μένει πάνω από τη φωτογραφία.
 - Checks: 1440 και 390 για founder ενότητες και footer, χωρίς console errors.
 - Pending: αν έρθει επαγγελματικό πορτραίτο, αλλάζει μόνο το `portrait` και τα αρχεία.
+
+## Stage 11 — Είσοδος hero αρχικής (2026-12-08)
+
+- Νέο on-load entrance στο hero (H7 Βουτιά), μόνο CSS στο τέλος του `b.css` (μπλοκ «Stage 11 · Hero entrance»). Layout και copy αμετάβλητα.
+- Σειρά (~1.9s συνολικά, το κείμενο ξεκινά στα 120ms και είναι πλήρες στα ~1.2s): το φως «κάθεται» (Olive veil σβήνει, η φωτογραφία από scale 1.07 σε 1) · header και kicker μπαίνουν από τις μάσκες τους · μια λεπτή Shared Path hairline σχεδιάζεται κάτω από το kicker και σβήνει · «περισσότερες / εμπειρίες / μαζί» ανεβαίνουν κλιμακωτά μέσα από τις ίδιες μάσκες που φεύγουν στο scroll · lead και κουμπιά ανεβαίνουν · το Dot προσγειώνεται τελευταίο (scale με ελαφρύ overshoot, Terracotta παλμός) και ανοίγει το παράθυρο του film.
+- Χρησιμοποιούνται οι ανεξάρτητες ιδιότητες `translate`/`scale` και `@property --lx-in`, ώστε να μη συγκρούονται με τα scroll-driven transforms. `animation-fill-mode: backwards`, χωρίς υπόλοιπο style μετά το τέλος.
+- `b.js`: το r0 του Dot μετριέται από το layout width (όχι από το rect), γιατί το entrance το κάνει scale.
+- prefers-reduced-motion (`.rm`) και no-JS: στατική σύνθεση, κανένα animation. Η φωτογραφία (LCP) δεν γίνεται ποτέ opacity 0, το veil είναι ξεχωριστό pseudo-element.
+- Checks: 1440, 768, 390 σε ενδιάμεσα καρέ και τελική κατάσταση (ίδια με πριν), reduced motion, χωρίς console errors.
+- Pending: τίποτα.

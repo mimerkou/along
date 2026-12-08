@@ -22,8 +22,9 @@
     var measureLx = function () {
       var prev = lst.style.getPropertyValue("--k"); lst.style.setProperty("--k", "0");
       var W = lst.clientWidth, H = lst.clientHeight;
-      var r = lx.querySelector(".lx-title .b-dot").getBoundingClientRect(), bx = lst.getBoundingClientRect();
-      var g = { cx: r.left - bx.left + r.width / 2, cy: r.top - bx.top + r.height / 2, r0: r.width / 2 };
+      var dot = lx.querySelector(".lx-title .b-dot"), r = dot.getBoundingClientRect(), bx = lst.getBoundingClientRect();
+      /* layout width, not the painted rect: the entrance scales the Dot in */
+      var g = { cx: r.left - bx.left + r.width / 2, cy: r.top - bx.top + r.height / 2, r0: parseFloat(getComputedStyle(dot).width) / 2 };
       g.far = Math.max(Math.hypot(g.cx, g.cy), Math.hypot(W - g.cx, g.cy), Math.hypot(g.cx, H - g.cy), Math.hypot(W - g.cx, H - g.cy)) + 4;
       lx.querySelector(".lx-zoom").style.transformOrigin = g.cx.toFixed(1) + "px " + g.cy.toFixed(1) + "px";
       lfilm.style.setProperty("--cx", g.cx.toFixed(1) + "px"); lfilm.style.setProperty("--cy", g.cy.toFixed(1) + "px");
