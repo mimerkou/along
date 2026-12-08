@@ -750,3 +750,15 @@
 - Requires approval: ελληνικά meta descriptions στα single pages (γενικό κείμενο, τα EN είναι ανά εμπειρία)· «express interest» (νομικά EN) / «Register interest» (UI)· Instagram @soma.retreatlab στο along.· Σλοβενία Απρ (Trips) / Μάι (Stories, ημ. λήξης).
 - Pending: έγκριση αγγλικών κειμένων· νομικός έλεγχος EL+EN· email επικοινωνίας· production domain (ORIGIN στα build scripts και στο trip-head.js)· backend φόρμας· WordPress.
 
+
+## Stage 12.5 — Closeout (2026-12-08)
+
+- Η αναφορά του 12.5 εγκρίθηκε. Κλείσιμο με τις αποφάσεις του Michalis, μόνο στοχευμένο QA.
+- SEO: ελληνικό `metaDescription` ανά εμπειρία (Dolomites, Σλοβενία, Μαρόκο, Φοινικούντα) στο `shared/experiences.js`, μεταφράσιμο μέσω `i18n.en.metaDescription` (τα αγγλικά έμειναν ίδια). Το `trip-head.js` τα γράφει σε description και og:description. WordPress: πεδίο description του SEO plugin ανά γλώσσα.
+- Ημερομηνίες: `AlongData.month(x)` / `monthShort(x)` δείχνουν όλο το διάστημα (Απρίλιος – Μάιος 2026 / April – May 2026, Απρ – Μάι 2026). Χρήση σε χάρτη, archive και captions των Ταξιδιών, polaroids/captions/hero range του Stories, Little Memories, Next Story. Tile επερχόμενου ταξιδιού όπως στις Δράσεις (Απρ–Μάι). Ταξινόμηση και lifecycle αμετάβλητα (endOf).
+- Στατικά no-JS fallbacks του `/trips/` και του Stories ευθυγραμμίστηκαν με τα πραγματικά δεδομένα (Σλοβενία Απρ – Μάι 2026 / 5 ημέρες, Μαρόκο Οκτ 2026 / 6 ημέρες).
+- Contact EN hero: «Whether you’re curious about an upcoming trip, interested in an event or simply want to get to know us better, this is a good place to start.» Η φόρμα κρατά Your message / we’d love to hear from you. / Tell us how we can help.
+- Terminology εγκεκριμένη: Register interest (CTAs), express interest (επεξηγηματικά/νομικά). Χωρίς αλλαγή.
+- Checks: meta EL/EN στα 8 single pages, ημερομηνίες σε trips/stories EL/EN (και `?preview=many`), contact EN 1440/768/390, overflow 390, console. EDITORIAL-COPY-SYSTEM §1 (ημερομηνίες, terminology), §2e, §11.
+- Production launch pending (διατηρούνται): Instagram link → νέος λογαριασμός μετά το rebranding (τώρα @soma.retreatlab)· νομικός έλεγχος EL+EN· email· production domain· αφαίρεση noindex· backend φόρμας· έγκριση αγγλικών κειμένων. Not verified: πραγματικές συσκευές iOS/Android, Safari/Firefox, Core Web Vitals.
+- Status: Stage 12.5 completed. Bilingual frontend approved, έτοιμο για τη φάση αρχιτεκτονικής WordPress (χωρίς plugins και χωρίς οριστική επιλογή multilingual). Επόμενο: Stage 13 — Brand Guidelines & Digital Design System.

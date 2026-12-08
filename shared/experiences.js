@@ -26,6 +26,8 @@ window.ALONG_EXPERIENCES = [
     ],
     availability: null, statusOverride: null, interest: true,
     url: "/trips/dolomites-venice-2027/",
+    /* SEO description (translatable: i18n.en.metaDescription · WordPress: the SEO plugin’s description field per language) */
+    metaDescription: "Δολομίτες – Βενετία με το along.: ομαδικό ταξίδι από τις επιβλητικές κορυφές των Δολομιτών στα κανάλια της Βενετίας, 3–8 Ιουνίου 2027. Prototype.",
     /* ---- B · Description & highlights ---- */
     heroCopy: "",
     summary: "Από τα επιβλητικά ορεινά τοπία των Δολομιτών μέχρι τα γραφικά κανάλια της Βενετίας. Ένα ταξίδι γεμάτο αντιθέσεις, ανακαλύψεις και νέες εμπειρίες, σε δύο από τις πιο ξεχωριστές πλευρές της Ιταλίας.",
@@ -95,6 +97,8 @@ window.ALONG_EXPERIENCES = [
     ],
     availability: null, statusOverride: null, interest: true,
     url: "/trips/slovenia/",
+    /* SEO description (translatable: i18n.en.metaDescription · WordPress: the SEO plugin’s description field per language) */
+    metaDescription: "Σλοβενία με το along.: η λίμνη του Μπλεντ, το φαράγγι Βίντγκαρ και η Λιουμπλιάνα, από το ομαδικό μας ταξίδι την άνοιξη του 2026. Prototype.",
     summary: "",
     destinationText: [
       "Η λίμνη του Μπλεντ, στις Ιουλιανές Άλπεις, με το νησάκι και την εκκλησία της στο κέντρο και το κάστρο πάνω στον βράχο. Λίγο πιο πέρα, το φαράγγι Βίντγκαρ, όπου ο ποταμός Ράντοβνα κυλά ανάμεσα σε ξύλινους διαδρόμους.",
@@ -178,6 +182,8 @@ window.ALONG_EXPERIENCES = [
     ],
     availability: null, statusOverride: null, interest: true,
     url: "/trips/morocco/",
+    /* SEO description (translatable: i18n.en.metaDescription · WordPress: the SEO plugin’s description field per language) */
+    metaDescription: "Μαρόκο με το along.: σέρφινγκ στην Εσαουίρα, βόλτες με άλογα στις ακτές του Ατλαντικού και η μεδίνα του Μαρακές, από το ομαδικό μας ταξίδι τον Οκτώβριο του 2026. Prototype.",
     summary: "",
     destinationText: [
       "Η Εσαουίρα, στις ακτές του Ατλαντικού, με την οχυρωμένη μεδίνα της, Μνημείο Παγκόσμιας Κληρονομιάς της UNESCO, και τους ανέμους που την κάνουν σημείο αναφοράς για το σέρφινγκ.",
@@ -274,6 +280,8 @@ window.ALONG_EXPERIENCES = [
     meetingPoint: { name: "Παραλία Μαυροβούνι", note: "", lat: null, lon: null },
     availability: null, statusOverride: null, interest: true,
     url: "/events/foinikounta/",
+    /* SEO description (translatable: i18n.en.metaDescription · WordPress: the SEO plugin’s description field per language) */
+    metaDescription: "Full Moon SUP Yoga Retreat στη Φοινικούντα, 28–29 Αυγούστου 2026: δύο ημέρες με κίνηση, θάλασσα και τη μαγεία της πανσελήνου με το along. Prototype.",
     summary: "Δύο μέρες με θάλασσα, κίνηση και σύνδεση κάτω από την Πανσέληνο. SUP yoga πάνω στο νερό, beach yoga στην άμμο το ηλιοβασίλεμα, floating relaxation και διαλογισμός με το φως του φεγγαριού.",
     /* partner(s): shown on /events/ and, since Stage 07.2, in «Η εμπειρία» of the event page (confirmed by along.) */
     partners: [{ name: "Δέσποινα Χρονοπούλου", role: "Yoga & Pilates instructor" }],

@@ -83,7 +83,15 @@ window.AlongData = (function () {
     if (EN) return h + (h === 1 ? " hour" : " hours");
     return (h === 1 ? "1 ώρα" : String(h).replace(".", ",") + " ώρες");
   }
-  function month(x) { var a = parts(x.start); return MON_N[a.m] + " " + a.y; }
+  /* Stage 12.5 · display only: the whole span of the experience (sorting and lifecycle keep using start / endOf).
+     Απρίλιος 2026 · Απρίλιος – Μάιος 2026 · Δεκέμβριος 2026 – Ιανουάριος 2027 (and the same with short month names). */
+  function span(x, M) {
+    var a = parts(x.start), b = parts(endOf(x));
+    if (a.y !== b.y) return M[a.m] + " " + a.y + " – " + M[b.m] + " " + b.y;
+    return (a.m !== b.m ? M[a.m] + " – " + M[b.m] : M[a.m]) + " " + a.y;
+  }
+  function month(x) { return span(x, MON_N); }
+  function monthShort(x) { return span(x, MON_S); }
   function short(x) { var a = parts(x.start); return { d: pad(a.d), m: MON_S[a.m], y: a.y, mm: pad(a.m + 1) }; }
 
   function published(type) { return ALL.filter(function (x) { return x.status === "publish" && (!type || x.type === type); }); }
@@ -121,7 +129,7 @@ window.AlongData = (function () {
     lang: EN ? "en" : "el", contactAttrs: contactAttrs,
     all: ALL, interestOpen: interestOpen, acceptsRequests: acceptsRequests, requestable: requestable, contactUrl: contactUrl, bySlug: bySlug, today: today, state: state, stateLabel: function (x, iso) { var s = state(x, iso); return (!EN && x.type === "event" && s === "upcoming") ? "Επερχόμενη" : (STATE[s] || ""); },
     availability: function (x) { return (x.availability && AVAIL[x.availability]) || ""; },
-    days: days, duration: duration, time: time, hours: hours, range: range, month: month, short: short, endOf: endOf,
+    days: days, duration: duration, time: time, hours: hours, range: range, month: month, monthShort: monthShort, short: short, endOf: endOf,
     upcoming: upcoming, completed: completed, published: published
   };
 })();

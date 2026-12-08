@@ -84,7 +84,7 @@
       var s = D.short(x), e = D.short({ start: D.endOf(x) });
       return '<article class="tu-' + kind + '" data-trip="' + esc(x.slug) + '">' +
         '<a class="tu-media' + (x.image.indexOf("/") < 0 ? " ph" : "") + '" ' + fut(x, "upcoming") + ' tabindex="-1" aria-hidden="true"><span class="tu-media__in"><img ' + srcset(x.image) + ' sizes="' + (kind === "feat" ? "(min-width: 900px) 62vw, 100vw" : "(min-width: 900px) 46vw, 100vw") + '" alt="" loading="lazy" decoding="async"></span>' +
-        '<span class="tu-stamp" aria-hidden="true"><b>' + s.d + (x.start !== D.endOf(x) ? "–" + e.d : "") + "</b><span>" + s.m + " " + s.y + "</span></span></a>" +
+        '<span class="tu-stamp" aria-hidden="true"><b>' + s.d + (x.start !== D.endOf(x) ? "–" + e.d : "") + "</b><span>" + s.m + (e.m !== s.m ? "–" + e.m : "") + " " + e.y + "</span></span></a>" +
         '<div class="tu-info">' + kicker(x, i) +
         '<h3 class="tu-title"><a ' + fut(x, "upcoming") + ">" + esc(x.title) + "</a></h3>" +
         '<p class="tu-place">' + where(x) + "</p>" + facts(x) +

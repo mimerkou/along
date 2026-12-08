@@ -32,7 +32,9 @@
     return '<img class="' + cls + '" ' + srcset(m.src) + ' sizes="' + sizes + '" alt="" ' + (lazy ? 'loading="lazy" ' : "") + 'decoding="async">';
   }
   function key(m) { return m.video || m.src; }
-  function stamp(x) { var e = D.endOf(x).split("-"); return MON[+e[1] - 1] + " " + e[0]; }
+  /* display: the whole span (Απρ – Μάι 2026). Ordering still follows the end date (D.endOf). */
+  function stamp(x) { return D.monthShort(x); }
+  function ym(iso) { var p = String(iso).split("-"); return MON[+p[1] - 1] + " " + p[0]; }
   function authentic(m, x) { return !!m && !m.source && !x.demo && x.mediaKind !== "destination"; }
   function norm(m, x) { /* { src | video, alt } from any media shape, null if not authentic */
     if (!m || !authentic(m, x)) return null;
@@ -126,7 +128,10 @@
     }).join("");
     var real = done.filter(function (x) { return !x.demo; });
     var range = sw.querySelector("[data-sw-range]");
-    if (range && real.length) range.textContent = real.length === 1 ? stamp(real[0]) : stamp(real[real.length - 1]) + " — " + stamp(real[0]);
+    if (range && real.length) range.textContent = real.length === 1 ? stamp(real[0]) : (function () {
+      var s0 = real.map(function (x) { return x.start; }).sort()[0], e1 = real.map(D.endOf).sort().pop();
+      return ym(s0) === ym(e1) ? ym(s0) : ym(s0) + " — " + ym(e1);
+    })();
   }
   if (sw && wall) (function heroMotion() {
     var prints = Array.prototype.slice.call(wall.querySelectorAll("[data-sw-p]"));

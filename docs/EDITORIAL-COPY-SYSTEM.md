@@ -26,6 +26,12 @@
 
 Ελληνική επικοινωνιακή εκδοχή του tagline: «Περισσότερες εμπειρίες μαζί.» (τίτλος hero αρχικής σε πεζά).
 
+### Ημερομηνίες εμπειριών (Stage 12.5)
+
+- Η παρουσίαση είναι ανεξάρτητη από την ταξινόμηση. Όπου ένα template δείχνει μήνα και έτος, δείχνει όλο το διάστημα της εμπειρίας: «Απρίλιος – Μάιος 2026» / «April – May 2026», σύντομα «Απρ – Μάι 2026» / «Apr – May 2026», σε δύο έτη «Δεκέμβριος 2026 – Ιανουάριος 2027». Ίδιος μήνας: «Οκτώβριος 2026».
+- Πηγή: `AlongData.month(x)` / `monthShort(x)` (`shared/along-data.js`). Η ταξινόμηση των ολοκληρωμένων και των Along Stories μένει στην ημερομηνία λήξης (`endOf`).
+- Terminology (εγκεκριμένο): «Register interest» / «Δήλωσε ενδιαφέρον» στα CTAs· «express interest» / «εκδήλωση ενδιαφέροντος» στα επεξηγηματικά και νομικά κείμενα.
+
 ## 2. Αρχική — /
 
 | Ενότητα | Eyebrow EL | Τίτλος EL | Eyebrow EN | Τίτλος EN |
@@ -92,7 +98,7 @@ Meta: description «along. travel & beyond: group trips and events in Greece and
 ## 2e. Αγγλικά Επικοινωνία, FAQ & νομικές σελίδες (Stage 12.4, εφαρμοσμένο)
 
 - **Πηγή**: `tools/i18n/build-pages-en.mjs` (στατικά από `contact/`, `faq/`, `participation-terms/`, `privacy-policy/`). Φόρμα: `L(ελληνικό, αγγλικό)` στο `contact/contact.js`. FAQ: `shared/faq.js → i18n.en` (και κατηγορίες), ίδιο `faq-render.js`. Νομικά σώματα: `tools/i18n/legal-en/{page}.html` (το build ελέγχει ότι κρατούν ακριβώς τη δομή του ελληνικού).
-- **/en/contact/**: Contact / every journey begins with a conversation. / «Have a question? Interested in one of our experiences, or simply want to get to know us a little better? We’d love to hear from you.» / Send us a message.
+- **/en/contact/**: Contact / every journey begins with a conversation. / «Whether you’re curious about an upcoming trip, interested in an event or simply want to get to know us better, this is a good place to start.» / Send us a message.
   Your message / we’d love to hear from you. / «Tell us how we can help.» · Get in touch / a more personal way to connect. (Phone, Instagram, Email: coming soon · Preview · awaiting confirmation).
   Φόρμα: Reason for contacting us (General enquiry · I’m interested in a trip · I’m interested in an event) · Select a trip / Select an event · I’m interested in future trips / events · Number of participants · Full name · Email address · Phone number · Your message · flags required / optional · Send your message / Sending… · «Registering your interest is not a booking or a confirmation of participation.» · Privacy: «We use your information to respond to your enquiry and contact you about it. For more information, please see our Privacy Policy.» (→ /en/privacy-policy/) · Preview · no message is sent. Demo: «Demo · Your message was not sent» / this is how your message will reach us. Validation: «Please enter your full name.» κ.λπ. (contact.js).
   Useful information / perhaps we already have the answer. / Frequently asked questions (→ /en/faq/).
@@ -259,6 +265,7 @@ Full Moon SUP Yoga Retreat (Φοινικούντα), τελικά ζεύγη:
 - **Overrides ανά εμπειρία** (`experiences.js → sections.{hero|journey|highlights|moments|final}.{eyebrow,title,previewTitle,copy,cta}`): χρησιμοποιούνται μόνο όταν το λεκτικό πρέπει να διαφέρει από το default. Ένα eyebrow override ισχύει σε όλες τις καταστάσεις, γι' αυτό τα lifecycle eyebrows (π.χ. Closing) μένουν στα defaults.
 - **Cinematic sections** (`sequence.eyebrow`, `sequence.title`): ελεύθερα ανά εμπειρία, με τους ίδιους γλωσσικούς κανόνες.
 - Οι εξατομικευμένοι editorial τίτλοι (journeyTitle, recap.title, storyTitle) μένουν όπως γράφτηκαν.
+- **SEO description** (Stage 12.5): `metaDescription` ανά εμπειρία, μεταφράσιμο (`i18n.en.metaDescription`). Περιεχόμενο της εμπειρίας + ημερομηνία ή εποχή + «Prototype» / «Prototype preview» όσο είναι preview. WordPress: το description πεδίο του SEO plugin ανά γλώσσα.
 
 ## 12. Μελλοντικές ενότητες & WordPress
 
