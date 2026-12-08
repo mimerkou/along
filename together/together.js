@@ -274,6 +274,15 @@
   if (gk) {
     var T = window.ALONG_TOGETHER || {}, team = (T.team || []).filter(function (m) { return m && m.status === "publish"; })
       .sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
+    /* Stage 12.3 · /en/together/: each person in English (i18n.en); a member without an English name stays out, never Greek */
+    var I18N = window.AlongI18n;
+    if (I18N && I18N.lang === "en") team = team.map(function (m) {
+      var en = m.i18n && m.i18n.en, o = {}, k; if (!en || !en.name) return null;
+      for (k in m) o[k] = m[k];
+      o.name = en.name; o.role = en.role || ""; o.quote = en.quote || "";
+      if (m.portrait) { o.portrait = {}; for (k in m.portrait) o.portrait[k] = m.portrait[k]; o.portrait.alt = (en.portrait && en.portrait.alt) || en.name; }
+      return o;
+    }).filter(Boolean);
     var esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
     var founder = team.filter(function (m) { return m.kind === "founder"; })[0];
     if (founder) {

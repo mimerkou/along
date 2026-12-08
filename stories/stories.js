@@ -18,7 +18,11 @@
   var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
   var preview = new URLSearchParams(location.search).get("preview");
   var ARROW = '<svg class="tline__arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
-  var MON = ["Ιαν", "Φεβ", "Μαρ", "Απρ", "Μάι", "Ιουν", "Ιουλ", "Αυγ", "Σεπ", "Οκτ", "Νοε", "Δεκ"];
+  /* Stage 12.3 · /en/stories/: D (along-data.js) already gives English, /en/-linked entries; the page's own labels follow L(greek, english) */
+  var EN = D.lang === "en";
+  function L(el, en) { return EN ? en : el; }
+  var MON = EN ? ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] : ["Ιαν", "Φεβ", "Μαρ", "Απρ", "Μάι", "Ιουν", "Ιουλ", "Αυγ", "Σεπ", "Οκτ", "Νοε", "Δεκ"];
+  var QO = L("«", "“"), QC = L("»", "”");
 
   function esc(t) { return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function isVid(p) { return /(^|\/)v-[^\/]+$/.test(p || ""); }
@@ -52,7 +56,8 @@
   var done = D.completed();
   if (preview && /^[0-3]$/.test(preview)) done = done.slice(0, +preview);
   var samples = preview === "many" ? (CFG.previewSamples || []).map(function (s, i) {
-    var o = {}; for (var k in s) o[k] = s[k];
+    var o = {}, k; for (k in s) if (k !== "en") o[k] = s[k];
+    if (EN && s.en) for (k in s.en) o[k] = s.en[k];
     o.id = "sample-" + i; o.demo = true; o.storyImageSource = "demo"; o.url = "#collection"; return o;
   }) : [];
   var stories = done.concat(samples).sort(function (a, b) { return D.endOf(a) < D.endOf(b) ? 1 : D.endOf(a) > D.endOf(b) ? -1 : 0; });
@@ -62,8 +67,8 @@
     var ok = !x.demo && x.mediaKind !== "destination";
     if (x.storyImage && !x.storyImageSource && ok) return { p: x.storyImage, credit: x.storyImageCredit || "" };
     if (x.image && !x.imageSource && ok) return { p: x.image, credit: x.imageCredit || "" };
-    if (x.storyImage) return { p: x.storyImage, label: x.demo ? "Ενδεικτική καταχώριση" : "Ενδεικτική φωτογραφία" };
-    return { p: x.image, label: x.mediaKind === "destination" ? "Φωτογραφία προορισμού" : "" };
+    if (x.storyImage) return { p: x.storyImage, label: x.demo ? L("Ενδεικτική καταχώριση", "Illustrative entry") : L("Ενδεικτική φωτογραφία", "Illustrative photo") };
+    return { p: x.image, label: x.mediaKind === "destination" ? L("Φωτογραφία προορισμού", "Destination photo") : "" };
   }
   stories.forEach(function (x) { x._cover = cover(x); used[x._cover.p] = 1; });
   /* the photo essay of each story: its cover, then up to three gallery moments spread across the gallery
@@ -86,7 +91,7 @@
     var real = done.filter(function (x) { return !x.demo; });
     var override = (CFG.hero && CFG.hero.media) || [];
     var pool;
-    if (override.length) pool = override.map(function (m) { var o = m.video ? { video: m.video } : { src: m.src }; o.alt = m.alt || ""; o.x = m.x || real[0] || {}; return o; });
+    if (override.length) pool = override.map(function (m) { var o = m.video ? { video: m.video } : { src: m.src }; o.alt = (EN ? m.altEn : m.alt) || ""; o.x = m.x || real[0] || {}; return o; });
     else {
       pool = interleave(real.map(function (x) { return (x.highlights || []).map(function (h) { return norm(h.media, x); }).filter(Boolean); }));
       if (pool.length < 9) pool = pool.concat(interleave(real.map(function (x) { return (x.gallery || []).map(function (m) { return norm(m, x); }).filter(Boolean); })));
@@ -99,7 +104,7 @@
       seen[key(m)] = 1; heroPicks.push(m);
     });
     if (heroPicks.length < 4) (CFG.demoPool || []).forEach(function (d) { /* safe fallback: labelled demo images */
-      if (heroPicks.length < 5) heroPicks.push({ src: d.src, alt: d.alt, demo: true, x: {} });
+      if (heroPicks.length < 5) heroPicks.push({ src: d.src, alt: (EN ? d.altEn : d.alt) || "", demo: true, x: {} });
     });
     heroPicks.forEach(function (m) { used[key(m)] = 1; });
   })();
@@ -113,7 +118,7 @@
     var rowIndex = {}; chron.forEach(function (c, r) { rowIndex[c.i] = r; });
     wall.dataset.count = heroPicks.length;
     wall.innerHTML = heroPicks.map(function (m, i) {
-      var x = m.x || {}, cap = m.demo ? "Ενδεικτική φωτογραφία" : (x.place ? esc(x.place) + " · " + stamp(x) : "");
+      var x = m.x || {}, cap = m.demo ? L("Ενδεικτική φωτογραφία", "Illustrative photo") : (x.place ? esc(x.place) + " · " + stamp(x) : "");
       var vid = m.video ? '<video class="sw-img" muted loop playsinline preload="metadata" poster="' + M + m.video + '.webp" data-src="' + M + m.video + '.mp4"></video>' : "";
       return '<figure class="sw-p sw-p--' + (i + 1) + (m.demo ? " is-demo" : "") + '" data-sw-p data-row="' + rowIndex[i] + '"><span class="sw-print">' +
         '<span class="sw-ph">' + (vid || '<img class="sw-img" ' + srcset(m.src) + ' sizes="(min-width: 900px) 22vw, 40vw" alt="" decoding="async"' + (i < 5 ? ' fetchpriority="high"' : "") + ">") + "</span>" +
@@ -199,8 +204,8 @@
   }
   /* each experience is told as a short photo essay: its story line, a few moments with their own captions, the facts last */
   function storyHTML(x, i, feature, flip) {
-    var title = x.storyTitle || x.title, cat = x.storyCategory || (x.type === "trip" ? "Ταξίδι" : "Δράση");
-    var excerpt = x.storyExcerpt || x.summary || "", kind = x.type === "trip" ? "Ταξίδι" : "Δράση";
+    var title = x.storyTitle || x.title, cat = x.storyCategory || (x.type === "trip" ? L("Ταξίδι", "Trip") : L("Δράση", "Event"));
+    var excerpt = x.storyExcerpt || x.summary || "", kind = x.type === "trip" ? L("Ταξίδι", "Trip") : L("Δράση", "Event");
     var href = 'href="' + esc(x.url) + '"' + (x.demo ? ' data-sample aria-disabled="true"' : "");
     var ess = (x._essay || []).slice(0, feature ? 4 : 3), n = ess.length;
     var SZ = { 4: ["34vw", "25vw", "25vw", "17vw"], 3: ["50vw", "25vw", "25vw"], 2: ["58vw", "34vw"], 1: ["66vw"] }[n] || ["50vw"];
@@ -216,17 +221,17 @@
       : (ess[0] && ess[0].alt ? '<p class="sc-key sc-key--one">' + esc(ess[0].alt) + "</p>" : "");
     var days = x.start ? D.duration(x) : "";
     return '<article class="sc-item sc-story' + (feature ? " is-feature" : "") + (flip ? " is-flip" : "") + (x.demo ? " is-sample" : "") + '" data-kind="' + x.type + '">' +
-      '<header class="sc-shead">' + (feature ? '<p class="sc-kicker meta">Η πιο πρόσφατη ιστορία</p>' : "") +
-      '<p class="sc-meta meta"><span class="sc-no">Ιστορία ' + no + '</span><span class="sc-cat">' + esc(cat) + "</span></p>" +
-      '<h3 class="sc-h"><a ' + href + '><span class="sc-qm" aria-hidden="true">«</span>' + esc(title) + '<span class="sc-qm" aria-hidden="true">»</span></a></h3></header>' +
+      '<header class="sc-shead">' + (feature ? '<p class="sc-kicker meta">' + L("Η πιο πρόσφατη ιστορία", "Latest story") + '</p>' : "") +
+      '<p class="sc-meta meta"><span class="sc-no">' + L("Ιστορία ", "Story ") + no + '</span><span class="sc-cat">' + esc(cat) + "</span></p>" +
+      '<h3 class="sc-h"><a ' + href + '><span class="sc-qm" aria-hidden="true">' + QO + '</span>' + esc(title) + '<span class="sc-qm" aria-hidden="true">' + QC + '</span></a></h3></header>' +
       '<div class="sc-essay" data-n="' + n + '">' + figs + "</div>" +
       '<div class="sc-sfoot">' +
-        '<dl class="sc-facts"><div><dt class="meta">Πού</dt><dd>' + esc(x.place) + (x.region ? '<span class="sc-reg">' + esc(x.region) + "</span>" : "") + '</dd></div>' +
-        '<div><dt class="meta">Πότε</dt><dd><time datetime="' + x.start + '">' + esc(D.range(x)) + "</time></dd></div>" +
+        '<dl class="sc-facts"><div><dt class="meta">' + L("Πού", "Where") + '</dt><dd>' + esc(x.place) + (x.region ? '<span class="sc-reg">' + esc(x.region) + "</span>" : "") + '</dd></div>' +
+        '<div><dt class="meta">' + L("Πότε", "When") + '</dt><dd><time datetime="' + x.start + '">' + esc(D.range(x)) + "</time></dd></div>" +
         '<div><dt class="meta">' + kind + "</dt><dd>" + esc(days) + "</dd></div></dl>" +
         key +
         '<div class="sc-sfx">' + (excerpt ? '<p class="sc-ex">' + esc(excerpt) + "</p>" : "") +
-        '<a class="tline sc-go" ' + href + ">" + (x.type === "trip" ? "Ξαναζήσε το ταξίδι" : "Ξαναζήσε τη δράση") + ARROW + "</a></div>" +
+        '<a class="tline sc-go" ' + href + ">" + (x.type === "trip" ? L("Ξαναζήσε το ταξίδι", "Relive the trip") : L("Ξαναζήσε τη δράση", "Relive the event")) + ARROW + "</a></div>" +
       "</div></article>";
   }
   function render() {
@@ -239,15 +244,15 @@
     var types = sc.querySelector("[data-sc-types]"), years = sc.querySelector("[data-sc-years]"), tdot = types.querySelector(".sc-filter__dot");
     if (samples.length) sc.querySelector("[data-sc-preview]").hidden = false;
     if (!stories.length) { /* nothing completed yet: one calm line, no filters */
-      empty.hidden = false; empty.querySelector("[data-sc-empty-copy]").textContent = "Οι πρώτες μας ιστορίες γράφονται αυτή τη στιγμή.";
-      empty.querySelector("[data-sc-reset]").hidden = true; empty.querySelector(".sc-empty__t").firstChild.textContent = "σύντομα, οι πρώτες ιστορίες";
+      empty.hidden = false; empty.querySelector("[data-sc-empty-copy]").textContent = L("Οι πρώτες μας ιστορίες γράφονται αυτή τη στιγμή.", "Our first stories are being written right now.");
+      empty.querySelector("[data-sc-reset]").hidden = true; empty.querySelector(".sc-empty__t").firstChild.textContent = L("σύντομα, οι πρώτες ιστορίες", "our first stories, coming soon");
       return;
     }
     var yrs = []; stories.forEach(function (x) { var y = yearOf(x); if (yrs.indexOf(y) < 0) yrs.push(y); });
     if (stories.length > 1) bar.hidden = false;
     if (yrs.length > 1) {
       years.hidden = false;
-      years.innerHTML = ['<button type="button" data-yr="all" aria-pressed="true">Όλα τα έτη</button>'].concat(yrs.map(function (y) { return '<button type="button" data-yr="' + y + '" aria-pressed="false">' + y + "</button>"; })).join("");
+      years.innerHTML = ['<button type="button" data-yr="all" aria-pressed="true">' + L("Όλα τα έτη", "All years") + '</button>'].concat(yrs.map(function (y) { return '<button type="button" data-yr="' + y + '" aria-pressed="false">' + y + "</button>"; })).join("");
     }
     function counts() {
       types.querySelectorAll("button").forEach(function (b) {
@@ -264,11 +269,11 @@
       list.innerHTML = r.html;
       empty.hidden = !!r.count;
       more.hidden = r.count >= r.total;
-      moreN.textContent = r.count + " από " + r.total;
+      moreN.textContent = r.count + L(" από ", " of ") + r.total;
       wire();
       return r;
     }
-    function announce(r) { status.textContent = r.total === 0 ? "Καμία ιστορία για αυτή την επιλογή." : (r.total === 1 ? "1 ιστορία" : r.total + " ιστορίες"); }
+    function announce(r) { status.textContent = r.total === 0 ? L("Καμία ιστορία για αυτή την επιλογή.", "No stories match this selection.") : (r.total === 1 ? L("1 ιστορία", "1 story") : r.total + L(" ιστορίες", " stories")); }
     var busy = false;
     function change(fn) {
       if (busy) return; busy = true;
@@ -301,7 +306,7 @@
       var items = list.querySelectorAll(".sc-item");
       for (var i = before; i < items.length; i++) items[i].classList.add("is-new");
       var first = items[before] && items[before].querySelector(".sc-h a"); if (first) first.focus({ preventScroll: true });
-      status.textContent = "Εμφανίζονται " + r.count + " από " + r.total + " ιστορίες.";
+      status.textContent = L("Εμφανίζονται " + r.count + " από " + r.total + " ιστορίες.", "Showing " + r.count + " of " + r.total + " stories.");
     });
     /* the caption key and the photographs answer each other: point at one, the rest step back */
     function wire() {
@@ -340,7 +345,7 @@
     var override = (CFG.moments && CFG.moments.media) || [];
     var stops = [], sheetPool = [], seen = {};
     function add(arr, m) { var k = key(m); if (!m || seen[k] || used[k]) return; seen[k] = 1; arr.push(m); }
-    if (override.length) override.forEach(function (m) { var o = m.video ? { video: m.video } : { src: m.src }; o.alt = m.alt || ""; o.x = real[0] || {}; add(stops, o); });
+    if (override.length) override.forEach(function (m) { var o = m.video ? { video: m.video } : { src: m.src }; o.alt = (EN ? m.altEn : m.alt) || ""; o.x = real[0] || {}; add(stops, o); });
     else interleave(real.map(function (x) {
       return (x.storyMoments || []).map(function (p) { var o = fromPath(p, x); o.alt = altOf(p, x); return o; });
     })).forEach(function (m) { add(stops, m); });
@@ -499,7 +504,7 @@
     var p = x ? x.image : (CFG.nextFallback && CFG.nextFallback.src);
     if (p) { img.src = M + p + "-800.webp"; img.srcset = M + p + "-800.webp 800w, " + M + p + "-1600.webp 1600w"; img.sizes = "(min-width: 900px) 30vw, 70vw"; }
     if (x) when.textContent = D.month(x).toLowerCase();
-    var label = !x ? "Ενδεικτική φωτογραφία" : (x.mediaKind === "destination" ? "Φωτογραφία προορισμού" : "");
+    var label = !x ? L("Ενδεικτική φωτογραφία", "Illustrative photo") : (x.mediaKind === "destination" ? L("Φωτογραφία προορισμού", "Destination photo") : "");
     if (label) { lab.textContent = label; lab.hidden = false; }
     var print = sn.querySelector("[data-sn-print]"), prints = sn.querySelector("[data-sn-prints]"), mx = 0, my = 0;
     A.onScene(sn, function (pr, el, isStatic) {

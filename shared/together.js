@@ -7,7 +7,8 @@
      id, status ("publish" | "draft"), order, kind ("founder" | "team" | "partner"),
      name, role, quote, bio[] (paragraphs),
      portrait: { src, srcset, alt, credit } | null  → null keeps the designed placeholder (never an AI portrait),
-     links: [{ label, url }] (optional).
+     links: [{ label, url }] (optional),
+     i18n.en: { name, role, quote, portrait: { alt } } — the English page reads only these (missing = keep the page's own English copy).
    Only the founder is published today. Members with kind "team" or "partner" render in a quiet list under the founder
    only when at least one is published, so no empty section ever shows. */
 window.ALONG_TOGETHER = {
@@ -20,6 +21,13 @@ window.ALONG_TOGETHER = {
       name: "Κωνσταντίνος Μάης",
       role: "Ιδρυτής & Διοργανωτής",
       quote: "«Δεν χρειάζεται να διαλέξω ανάμεσα στη δουλειά μου και στο να βλέπω τον κόσμο.»",
+      /* Stage 12.3 · English (shared/i18n.js → tx): same shape, never a Greek fallback on /en/together/ */
+      i18n: { en: {
+        name: "Konstantinos Mais",
+        role: "Founder & Tour Leader",
+        quote: "“I don’t have to choose between my work and seeing the world.”",
+        portrait: { alt: "Konstantinos Mais, founder of along., on a bridge over the Ljubljanica river in Ljubljana" }
+      } },
       portrait: { src: "/shared/media/together/founder/founder-portrait-800.webp", srcset: "/shared/media/together/founder/founder-portrait-800.webp 800w, /shared/media/together/founder/founder-portrait-1179.webp 1179w", alt: "Ο Κωνσταντίνος Μάης, ιδρυτής του along., σε γέφυρα πάνω από τον ποταμό Λιουμπλιάνιτσα στη Λιουμπλιάνα", credit: null }
     }
     /* Example of a future, confirmed collaborator (keep as draft until confirmed):

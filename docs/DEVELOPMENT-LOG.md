@@ -710,3 +710,17 @@
 - Τυπογραφία: μόνο `html[lang="en"] .ef__title` λίγο μικρότερο <480px («something different.» δεν χωρούσε στα 390).
 - Checks: 1440/768/390 στα archives, single, Tide, postcards, κλείσιμο και 404, χωρίς οριζόντιο overflow. Κανένα ελληνικό κείμενο ή alt/aria σε 6 EN σελίδες. Switcher ΕΛ↔EN στην ίδια εμπειρία (πριν: EN ανενεργό). Χάρτης, card, φίλτρα έτους, lightbox, gallery, lifecycle (`?asof`), empty state/fixtures. Ελληνικές σελίδες: ίδιο κείμενο, alt και ύψος με πριν (11 σελίδες). Βρέθηκε και διορθώθηκε πριν το commit ένα σφάλμα στο map card.
 - Pending: `/en/together/`, `/en/stories/`, `/en/contact/`, `/en/faq/`, legal EN· έγκριση των αγγλικών κειμένων από το along.· Final QA.
+
+## Stage 12.3 — Αγγλικά Μαζί & Along Stories + κανόνας χρώματος header (2026-12-08)
+
+- Νέες σελίδες `/en/together/`, `/en/stories/`, παραγόμενες από τα ελληνικά templates με `node tools/i18n/build-pages-en.mjs` (103 + 94 ζεύγη). Ίδια CSS/JS/media/interactions. Copy στο `EDITORIAL-COPY-SYSTEM.md` §2d.
+- Together: ίδιο πορτραίτο (Ljubljana), όνομα/ρόλος/quote/alt από `shared/together.js → i18n.en` (κανένα μέλος χωρίς αγγλικό όνομα στα αγγλικά). Σκηνή «σένα» → «you»: 3 γράμματα σε 3 στήλες (`.gr__row--3`), το «y» λίγο ψηλότερα για να διαβάζεται η ουρά.
+- Stories: ίδια κοινή πηγή (`AlongData.completed()`), `L(el, en)` για labels, counts, status, μήνες και εισαγωγικά· `altEn` / `en` για demo pool και `?preview=many`. Καμία νέα πηγή δεδομένων.
+- Κλεισίματα EN: Explore our trips (btn) + Explore our events (tline), αφού το `/en/contact/` δεν υπάρχει ακόμη. `.gi__act` / `.sn-act` flex με gap (ελληνικά: ίδια εμφάνιση).
+- Links: header, menu, footer σε όλες τις EN σελίδες, founder CTA και «All stories» της αρχικής → `/en/together/`, `/en/stories/`. `LIVE_EN` + switcher ζεύγη. Ελληνικά together/stories: canonical, hreflang el/en/x-default, og:url/locale:alternate. noindex παραμένει.
+- 12.2 copy: «Be part of what comes next.» στο `trip.js`.
+- Header (κανόνας): όταν το logo είναι Olive (`data-over="light"`, αρχικά και sticky) το CTA είναι Olive με Parchment κείμενο (~4.6:1)· σε dark tone μένει Parchment. Ένας κανόνας στο `b.css`, αφαιρέθηκε το override της 404. Ίδιες μεταβάσεις (.btn transition).
+- Checks: EN σελίδες 1440/768/390 χωρίς ελληνικό κείμενο/alt/aria, overflow ή console errors· φίλτρα τύπου×έτους, Load more, empty state, preview=many, Light Table, Next Story, switcher και links σε single pages. Ελληνικά together/stories: ίδιο ύψος και κείμενο με πριν. Header: logo↔CTA σε 10 σελίδες (EL/EN, events), 1440/1024.
+- Σημείωση: δεν υπάρχει Design System doc για το along. στο repo (το DESIGN-SYSTEM.md των project files είναι του Soma), ο κανόνας τεκμηριώνεται εδώ και στο `b.css`.
+- Pending: `/en/contact/`, `/en/faq/`, legal EN (12.4)· έγκριση αγγλικών κειμένων· Final QA.
+

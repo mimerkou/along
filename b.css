@@ -49,6 +49,9 @@
 .lang a[aria-current] { opacity: 1; position: relative; }
 .lang a[aria-current]::after { content: ""; position: absolute; left: 50%; bottom: .1rem; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--sienna); }
 .lang span { opacity: .4; padding: .5rem 0; }
+/* Header colour rule (12.3): the CTA follows the wordmark. Olive logo (light tone, start and sticky) → Olive CTA, Parchment text
+   (~4.6:1); Parchment logo (dark tone) → Parchment CTA. The .btn colour transition carries the change while scrolling. */
+.b-header[data-over="light"] .b-header__cta { --btn-bg: var(--olive); --btn-fg: var(--parchment); }
 .b-header[data-over="dark"] .b-header__cta { --btn-bg: var(--parchment); --btn-fg: var(--cocoa); }
 .b-menu-btn { display: none; align-items: center; gap: .6rem; min-height: 44px; padding: 0 .2rem; font-size: .875rem; font-weight: 600; }
 

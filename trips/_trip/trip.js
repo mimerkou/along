@@ -37,7 +37,7 @@
     ess: [TL("Πρακτικές πληροφορίες", "Practical information"), TL("Πρακτικές πληροφορίες", "Practical information")],
     essT: [TL("όσα χρειάζεται να γνωρίζεις", "everything you need to know"), TL("τα βασικά της δράσης", "the essentials")],
     fin: { eyebrowUp: TL("Πρόσκληση συμμετοχής", "Join us"), eyebrowDone: TL("Νέοι ορίζοντες", "New horizons"), up: TL("η επόμενη διαδρομή μάς περιμένει", "our next journey awaits"), done: TL("η ιστορία συνεχίζεται", "the story continues"),
-      upCopy: TL("Γίνε μέρος της επόμενης εμπειρίας μας.", "Come and be part of what we do next."), doneCopy: TL("Κάπου εκεί έξω μάς περιμένει η επόμενη περιπέτεια.", "Somewhere out there, our next adventure is waiting."),
+      upCopy: TL("Γίνε μέρος της επόμενης εμπειρίας μας.", "Be part of what comes next."), doneCopy: TL("Κάπου εκεί έξω μάς περιμένει η επόμενη περιπέτεια.", "Somewhere out there, our next adventure is waiting."),
       next: TL("Ανακάλυψε τα επόμενα ταξίδια", "Explore our upcoming trips") }
   };
   /* provenance label of one media ref (temporary AI illustration, destination image, credited photo) */
