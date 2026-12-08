@@ -3,6 +3,8 @@
    trail; the Dot rests just beyond where the path ends. One entrance (≤ 2.4s), then only the Dot breathes. */
 
 .page-404 main { background: var(--parchment); }
+/* header CTA in Olive, to sit with the olive wordmark on this calm Parchment page (404 only) */
+.page-404 .b-header__cta { --btn-bg: var(--olive); --btn-fg: var(--parchment); }
 
 .nf {
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center;

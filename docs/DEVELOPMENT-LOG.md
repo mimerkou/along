@@ -683,3 +683,4 @@
 - WordPress: `404.php` με το ίδιο markup, τα λεκτικά ως translatable strings.
 - Checks: 1440/768/390, χωρίς overflow ή console errors, 1 H1.
 - Pending: /en/ εκδοχή (το EN copy είναι ήδη καταγεγραμμένο).
+- 11.5 follow-up: στο 404 το header CTA «Δήλωσε ενδιαφέρον» σε Olive (ταιριάζει με το logo). Μόνο σε αυτή τη σελίδα, Parchment κείμενο (~4.6:1).
