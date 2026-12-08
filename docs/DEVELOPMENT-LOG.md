@@ -736,3 +736,16 @@
 - Checks (τοπικά, Playwright 1440/768/390): 12 EN σελίδες χωρίς ελληνικό κείμενο/alt/aria, overflow ή console errors· φόρμα (conditional πεδία, προεπιλογή, μη διαθέσιμο/άκυρο id, validation, demo), switcher με context, accordions/deep link, TOC/scroll spy/offset, CTAs σε όλες τις EN σελίδες. Ελληνικές 13 σελίδες: ίδιο κείμενο, ύψος και links με πριν.
 - Pending: έγκριση αγγλικών κειμένων· νομικός έλεγχος (EL+EN)· email επικοινωνίας· Final QA.
 
+## Stage 12.5 — Final Bilingual Frontend QA (2026-12-08)
+
+- Scope: έλεγχος, διορθώσεις μόνο σε τεκμηριωμένα προβλήματα. Κανένα redesign, νέα σελίδα, feature ή animation. noindex παραμένει.
+- Contact EN (εγκεκριμένα): «Have a question? Interested in one of our experiences, …» και «Tell us how we can help.» (build-pages-en.mjs → en/contact, EDITORIAL-COPY-SYSTEM §2e).
+- Fix: ελληνική 404 → ο switcher EN οδηγεί στο `/en/` (πριν: ανενεργό με «English version coming soon», υπόλοιπο fallback). `i18n.js`: το `data-keep-href` κρατά το link και όταν η σελίδα δεν έχει ζεύγος.
+- Fix: στατικό markup του switcher στα `/trips/`, `/events/` → πραγματικό `/en/…` link (το JS το διόρθωνε ήδη· τώρα σωστό και χωρίς JS / για το WordPress handoff). Build pairs ενημερωμένα, τα αγγλικά αρχεία βγαίνουν ίδια.
+- Checks (τοπικά, Playwright, server με τους κανόνες του netlify.toml): 14 ζεύγη EL/EN × 1440/768/390: status (πραγματικό 404), lang, title, description, canonical, αμοιβαίο hreflang + x-default, OG, noindex, ένα h1, alt, labels, console/network, overflow, ελληνικό κείμενο/alt/aria στα EN: όλα καθαρά. 0 broken εσωτερικά links.
+- Header: logo Olive ↔ CTA Olive σε 20 σελίδες (αρχικά, ενότητες, sticky), 1440/390· mobile menu (Esc, focus, links ανά γλώσσα)· switcher με context.
+- Φόρμα EL/EN: προεπιλογή, ολοκληρωμένη/άκυρη εμπειρία (notice), conditional πεδία, validation, demo «not sent», privacy link· «Έλα μαζί μας / Come along» → contact. Fixtures (`?up/done`, `?preview=0|1|many`, `?asof`) χωρίς δημοσίευση.
+- Keyboard: 30 Tab ανά σελίδα σε 22 σελίδες, ορατό focus παντού· accordions, φίλτρα, TOC (ίδιος αριθμός EL/EN).
+- Requires approval: ελληνικά meta descriptions στα single pages (γενικό κείμενο, τα EN είναι ανά εμπειρία)· «express interest» (νομικά EN) / «Register interest» (UI)· Instagram @soma.retreatlab στο along.· Σλοβενία Απρ (Trips) / Μάι (Stories, ημ. λήξης).
+- Pending: έγκριση αγγλικών κειμένων· νομικός έλεγχος EL+EN· email επικοινωνίας· production domain (ORIGIN στα build scripts και στο trip-head.js)· backend φόρμας· WordPress.
+

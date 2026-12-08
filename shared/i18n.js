@@ -106,7 +106,7 @@ window.AlongI18n = (function () {
           a.setAttribute("aria-current", "true"); a.removeAttribute("aria-disabled");
           if (!a.hasAttribute("data-keep-href")) a.setAttribute("href", path + location.search); /* 404 keeps "/" */
           a.removeAttribute("title");
-        } else if (available(l)) {
+        } else if (available(l) || a.hasAttribute("data-keep-href")) { /* 404: the other language's home */
           a.removeAttribute("aria-current"); a.removeAttribute("aria-disabled");
           if (!a.hasAttribute("data-keep-href")) a.setAttribute("href", counterpart(l) + location.search); /* 404: the other home */
           a.setAttribute("hreflang", l);
