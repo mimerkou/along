@@ -1,7 +1,7 @@
 # along. — Editorial Copy System
 
 Σημείο αναφοράς για κάθε λεκτικό eyebrow και τίτλου ενότητας, από το Stage 10.1 και μετά.
-Η ελληνική στήλη είναι εφαρμοσμένη στον κώδικα. Η αγγλική στήλη είναι η εγκεκριμένη απόδοση για το English Version Stage (δεν υπάρχουν ακόμη αγγλικές σελίδες).
+Η ελληνική στήλη είναι εφαρμοσμένη στον κώδικα. Η αγγλική στήλη είναι η εγκεκριμένη απόδοση. Από το Stage 12.1 είναι εφαρμοσμένη στην αγγλική αρχική /en/ (§2, §2a)· οι υπόλοιπες σελίδες ακολουθούν στο Stage 12.2.
 
 ## 1. Μόνιμοι κανόνες
 
@@ -39,10 +39,42 @@
 | FAQ | Πριν ξεκινήσουμε μαζί | όσα θέλεις να γνωρίζεις. | Before you join us | what you need to know. |
 | Closing | (χωρίς eyebrow) | come along. | (no eyebrow) | come along. |
 
-- Reels: οι τίτλοι Ανακάλυψε / Ζήσε / Μοιράσου μένουν. Τα μικρά labels πάνω τους είναι μόνο αρίθμηση (01, 02, 03) και η μπάρα προόδου γράφει «Ανακάλυψε · Ζήσε · Μοιράσου» (EN: 01–03, «Discover · Experience · Share»).
+- Reels: οι τίτλοι Ανακάλυψε / Ζήσε / Μοιράσου μένουν. Τα μικρά labels πάνω τους είναι μόνο αρίθμηση (01, 02, 03) και η μπάρα προόδου γράφει «Ανακάλυψε · Ζήσε · Μοιράσου» (EN, Stage 12.1: «Discover · Experience · Connect»).
 - «Solo / Ζευγάρια / Παρέες» μένουν χωρίς eyebrow.
 - FAQ supporting copy (σταθερό): «Κάθε ταξίδι ξεκινά με μια ερώτηση. Συγκεντρώσαμε μερικές από τις πιο συχνές, για να κάνεις το επόμενο βήμα με μεγαλύτερη σιγουριά.»
 - Υπογραφή founder: «Κωνσταντίνος Μάης · Ιδρυτής & Διοργανωτής» (EN: Founder & Tour Leader).
+
+## 2a. Αγγλική αρχική — /en/ (Stage 12.1, εφαρμοσμένο)
+
+International English, βρετανική ορθογραφία (travellers, organised, programme, colour). Τυπογραφικά ’ “ ”.
+Πηγή: `tools/i18n/build-home-en.mjs` (στατικά λεκτικά) + `shared/experiences.js` / `shared/faq.js` → `i18n.en` (δυναμικά) + `shared/i18n.js` (UI strings).
+
+| Ενότητα | Τελικό EN copy |
+|---|---|
+| Hero | Trips & events · Greece and beyond / more experiences together. / Group journeys and unique experiences, with the freedom to explore the world beyond the ordinary. · CTAs: Our next trip, The way we travel · cue: Scroll to explore · film: Pause / Play · τέλος βουτιάς: «Whether you set off solo or with friends, / there’s always room for you.» |
+| Next journey | Our next trip / dolomites – venice (δυναμικό) / summary από τα δεδομένα · Dates, Duration, Format, Programme & price → 3–8 June 2027, 6 days, Group trip, Coming soon · captions Mountains, Water & city · CTAs Discover more, Register interest · empty state: «something beautiful is on its way.» + «Our next trips will be announced soon.» + See the trips |
+| Character Reels | The way we travel / every destination has a character of its own. / «Some lean towards adventure, others towards culture, local food and the people who live there. We choose fewer places, and choose them well, so we can truly live them.» · Discover: Curiosity for new places, cultures and landscapes. · Experience: Movement, adventure, local food and activities with real character. · Connect: New friendships and shared memories. A community that keeps growing. |
+| Founder | Our story / it all began with two passions. / “I don’t have to choose between my work and seeing the world.” / bio: Konstantinos Mais, a fitness coach and Pilates instructor, brought his love of movement together with his passion for travel. That is how the idea was born: trips and events that combine exploration, wellbeing and the joy of real human connection. / Konstantinos Mais · Founder & Tour Leader / CTA Get to know us |
+| Audience | solo. couples. friends. / «Everyone joins the same organised group trips and events. You don’t need a travel companion to set off. You might just find one along the way.» |
+| Next chapter | The next chapter / our world is growing. / Each new route is a reason to wander a little further, discover something different and meet again. · trips.: Beyond the familiar. / Group trips in Greece and abroad: new destinations, different cultures, striking landscapes and small adventures. We explore at our own pace, getting to know each place properly. / Discover our trips · events.: A break from the everyday. / Standalone activities and shorter escapes: hikes, time in nature, movement and special gatherings. Good reasons to step away from routine for a while and share something new. / Discover our events · status: 01 upcoming trip · June 2027 · 02 upcoming trips · from … · New trips / New events will be announced soon. |
+| Along Stories | Along Stories / the moments we carry with us. / Some journeys don’t end when we return home. They live on in our memories, new friendships and the stories we continue to tell. / All stories · Slovenia: Travel journal · Where nature sets the pace. · A trip through mountains, lakes and new horizons. · Morocco: Photo journal · A world full of colour. · Finikounda: People & moments · The joy of being together. · See more · fallback κατηγορίες Trip / Event |
+| FAQ | Before you join us / what you need to know. / Every journey begins with a question. We’ve gathered some of the most common ones to help you take the next step with confidence. · 5 Q&A στο `shared/faq.js` (ίδια ids/σειρά) · CTA See all questions |
+| Closing | come along. / More experiences together. / Register interest |
+| Header & menu | Trips, Events, Together, Stories, Contact · Register interest · Menu / Close · Next trip · Skip to content · Main navigation · Language |
+| Footer | Explore · Information (Frequently asked questions, Participation terms, Privacy policy) · Contact: «Have a question, or want to travel with us? Get in touch.» · Email coming soon · Phone · (opens in a new tab) · tagline, descriptor και υπογραφή αμετάβλητα |
+| Preview σημείωμα | Prototype · The English {trip / event / Trips / Events / Together / Stories / FAQ / …} page is coming in the next phase. |
+
+Meta: description «along. travel & beyond: group trips and events in Greece and beyond, for solo travellers, couples and friends. Prototype preview.», og:description «Group trips and events in Greece and beyond, with the freedom to explore the world beyond the ordinary.», og:locale en_GB.
+
+## 2b. Δίγλωσση αρχιτεκτονική (Stage 12.1)
+
+- **Routing**: ελληνικά `/…` (προεπιλογή), αγγλικά `/en/…`, ίδια English slugs και experience ids. Η γλώσσα ορίζεται μόνο από το URL (χωρίς redirect από browser language ή τοποθεσία).
+- **Μία πηγή δεδομένων**: κάθε εμπειρία/ερώτηση έχει τα κοινά πεδία μία φορά (id, slug, type, ημερομηνίες, locations, media, status, availability, order) και τα μεταφράσιμα σε `i18n.en { … }`. Χωρίς αγγλικό title (ή question) μια εγγραφή δεν εμφανίζεται στα αγγλικά· ένα προαιρετικό πεδίο που λείπει κρύβεται. Ποτέ ελληνικό κείμενο ως fallback στην αγγλική σελίδα, ποτέ αλλαγή στην ελληνική.
+- **`shared/i18n.js`**: `lang`, `t()` (UI strings, ελληνικό default στον κώδικα), `tx()` (μεταφράσιμα πεδία), ημερομηνίες ανά γλώσσα, `LIVE_EN` (λίστα αγγλικών σελίδων που υπάρχουν· τώρα μόνο `/`).
+- **Language switcher** (ίδιο component, ίδιο look): τρέχουσα γλώσσα από το URL (`aria-current`). Η άλλη γλώσσα δείχνει στην ίδια σελίδα στην άλλη γλώσσα, με το ίδιο slug και το ίδιο query string (π.χ. `/contact/?type=trip&experience={slug}` κρατά το context). Αν η αγγλική σελίδα δεν υπάρχει ακόμη: ορατό αλλά ανενεργό (χωρίς href, `aria-disabled`, title «English version coming soon»).
+- **Αγγλικά links προς σελίδες που δεν υπάρχουν ακόμη**: preview policy (in-page anchor ή σημείωμα Prototype), ποτέ προς την ελληνική σελίδα. Κουβαλούν `data-route`, οπότε ενεργοποιούνται αυτόματα όταν η σελίδα προστεθεί στο `LIVE_EN`.
+- **SEO**: `lang`, canonical ανά γλώσσα, αμοιβαίο hreflang el/en + x-default → ελληνικά, μόνο για ζεύγη που υπάρχουν (τώρα μόνο η αρχική), og:locale + og:locale:alternate. Origin: το preview domain, που αντικαθίσταται στο launch. noindex παραμένει.
+- **WordPress**: WPML ή Polylang (ζεύγη μεταφράσεων = `LIVE_EN`, switcher από `pll_the_languages`/`icl_get_languages`), `t()` → `__()` + `wp_localize_script`, `i18n.en` → τα πεδία της μεταφρασμένης ανάρτησης, κοινά πεδία συγχρονισμένα (copy/sync fields).
 
 ## 3. Ταξίδια — /trips/
 

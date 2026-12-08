@@ -11,6 +11,8 @@
   var doc = document.documentElement;
   var rmQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   var Along = (window.Along = { rm: rmQuery.matches, subs: new Map() });
+  /* UI strings: Greek defaults here, English from shared/i18n.js on /en/ pages (Stage 12.1) */
+  var T = window.AlongI18n ? window.AlongI18n.t : function (k, el) { return el; };
 
   function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
   Along.clamp = clamp;
@@ -103,7 +105,7 @@
       function setBtn(paused) {
         if (!btn) return;
         btn.setAttribute("aria-pressed", paused ? "true" : "false");
-        if (label) label.textContent = paused ? "Αναπαραγωγή" : "Παύση";
+        if (label) label.textContent = paused ? T("play", "Αναπαραγωγή") : T("pause", "Παύση");
       }
       if (Along.rm) { v.removeAttribute("autoplay"); v.pause(); v.dataset.userPaused = "1"; setBtn(true); }
       if (btn) btn.addEventListener("click", function () {
@@ -150,7 +152,7 @@
     if (!toggle || !menu) return;
     var closeBtns = menu.querySelectorAll("[data-menu-close], a");
     var label = toggle.querySelector("[data-menu-label]");
-    function setLabel(o) { if (label) label.textContent = o ? "Κλείσιμο" : "Μενού"; }
+    function setLabel(o) { if (label) label.textContent = o ? T("close", "Κλείσιμο") : T("menu", "Μενού"); }
     /* the header toggle stays inside the focus loop: it is the visible close control */
     function focusables() { return [toggle].concat(Array.prototype.slice.call(menu.querySelectorAll("a, button"))); }
     function open() {

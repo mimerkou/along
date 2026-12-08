@@ -256,7 +256,7 @@
 
   /* header: language link keeps the same slug; CTA follows the lifecycle */
   var el = document.querySelector("[data-lang-el]"); if (el) el.href = K.base + x.slug + "/";
-  var en = document.querySelector("[data-lang-en]"); if (en) { en.href = K.base + x.slug + "/"; en.dataset.future = "/en" + K.base + x.slug + "/"; }
+  /* EN option: shared/i18n.js (active only once /en/trips/{slug}/ exists) */
   var hc = document.querySelector("[data-head-cta]");
   if (hc && !open) { hc.href = K.upcoming; hc.querySelector("span").textContent = K.nextLabel; }
   else if (hc) hc.href = formHref;

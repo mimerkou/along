@@ -2,6 +2,24 @@
 (function () {
   "use strict";
   var A = window.Along;
+  /* Stage 12.1 · bilingual: UI strings and translatable fields through shared/i18n.js (Greek stays the default) */
+  var I = window.AlongI18n || null;
+  var T = I ? I.t : function (k, el) { return el; };
+  var TX = function (x, f) { return I ? I.tx(x, f) : (x[f] == null ? "" : x[f]); };
+  var EN = !!(I && I.lang === "en");
+  /* page links: Greek → the page; English → the English page once it exists, otherwise the preview policy
+     (an in-page anchor when fallback starts with "#", or a data-future note) — never the Greek page */
+  function routeLink(a, route, query, fallback, notLive) {
+    if (!a) return;
+    var h = notLive ? null : I ? I.href(route, query) : route + (query || "");
+    a.removeAttribute("data-future"); a.removeAttribute("data-future-note");
+    if (h) { a.setAttribute("href", h); return; }
+    if (fallback.charAt(0) === "#") { a.setAttribute("href", fallback); return; }
+    var sec = a.closest("section[id]");
+    a.setAttribute("href", "#" + (sec ? sec.id : "main"));
+    a.setAttribute("data-future", (EN ? "/en" : "") + route);
+    a.setAttribute("data-future-note", fallback);
+  }
   var mqDesk = window.matchMedia("(min-width: 900px)");
 
   function centerIn(el, box) {
@@ -53,6 +71,48 @@
     window.addEventListener("resize", function () { lgeo = null; });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { lgeo = null; A.refresh(); });
   }
+
+  /* ---------- Next journey: content from the shared data (Stage 12.1) ----------
+     The nearest published upcoming trip fills the existing markup (the static HTML is the no-JS fallback).
+     Translatable: title, summary, homeNext alt/captions. Shared: dates, duration, slug, media, links.
+     No upcoming trip → composed empty state (no images, no facts, link to the trips). */
+  var nextSec = document.getElementById("next");
+  if (nextSec && window.ALONG_EXPERIENCES) (function () {
+    var d0 = new Date(), today = d0.getFullYear() + "-" + ("0" + (d0.getMonth() + 1)).slice(-2) + "-" + ("0" + d0.getDate()).slice(-2);
+    var x = window.ALONG_EXPERIENCES.filter(function (e) {
+      return e.type === "trip" && e.status === "publish" && !/cancelled|completed/.test(e.statusOverride || "") && e.start >= today && (!EN || I.hasEn(e));
+    }).sort(function (a, b) { return a.start < b.start ? -1 : a.start > b.start ? 1 : 0; })[0];
+    var q = function (sel) { return nextSec.querySelector(sel); };
+    var title = q(".b-next__title"), lede = q(".b-next__lede"), facts = q(".b-facts"), connect = q(".b-connect");
+    var more = q(".b-next__actions .btn--ghost"), join = q(".b-next__actions .btn:not(.btn--ghost)");
+    var e = function (t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+    var setLabel = function (a, t) { var sp = a && a.querySelector("span"); if (sp) sp.textContent = t; };
+    if (!x) {
+      title.innerHTML = e(T("nextEmptyTitle", "κάτι όμορφο ετοιμάζεται")) + '<span class="b-dot" aria-hidden="true"></span><span class="sr-only">.</span>';
+      lede.textContent = T("nextEmptyLede", "Τα επόμενα ταξίδια ανακοινώνονται σύντομα.");
+      lede.hidden = false; connect.hidden = true; facts.hidden = true;
+      routeLink(more, "/trips/", "", "#trips"); setLabel(more, T("seeTrips", "Δες τα ταξίδια"));
+      routeLink(join, "/contact/", "?type=trip", "#contact");
+      return;
+    }
+    title.innerHTML = TX(x, "title").split(" – ").map(function (w) { return "<span>" + e(w) + "</span>"; }).join(' <span class="b-next__dash" aria-hidden="true">–</span> ');
+    var sum = TX(x, "summary"); lede.textContent = sum; lede.hidden = !sum;
+    var dd = facts.querySelectorAll("dd"), price = x.practical && x.practical.price;
+    var vals = [I ? I.range(x.start, x.end) : null, I ? I.days(x.start, x.end) : null, T("groupTrip", "Ομαδικό ταξίδι"), price || T("soon", "Σύντομα")];
+    vals.forEach(function (v, i) { if (v && dd[i]) dd[i].textContent = v; });
+    var hn = x.homeNext || [{ src: (x.hero && x.hero.image) || x.image, alt: (x.hero && x.hero.alt) || "" }, { src: x.image, alt: "" }];
+    var hnT = EN ? (TX(x, "homeNext") || []) : hn, M = "/shared/media/";
+    connect.querySelectorAll(".b-connect__half").forEach(function (f, i) {
+      var m = hn[i], img = f.querySelector("img"), cap = f.querySelector("figcaption"); if (!m || !img) return;
+      if (img.getAttribute("src").replace(/^\//, "") !== (M + m.src + "-800.webp").slice(1)) {
+        img.srcset = M + m.src + "-800.webp 800w, " + M + m.src + "-1600.webp 1600w"; img.src = M + m.src + "-800.webp";
+      }
+      img.alt = (hnT[i] && hnT[i].alt) || "";
+      if (cap) { var c = (hnT[i] && hnT[i].cap) || ""; cap.textContent = c; cap.hidden = !c; }
+    });
+    routeLink(more, x.url, "", T("futureTrip", "Η σελίδα του ταξιδιού θα προστεθεί σε επόμενη φάση."), x.page === false);
+    routeLink(join, "/contact/", "?type=trip&experience=" + x.slug, "#contact");
+  })();
 
   /* ---------- Next journey: two apertures connect into one diptych ---------- */
   var next = document.querySelector(".b-next");
@@ -149,8 +209,9 @@
   var nc = document.querySelector("[data-nc1]");
   if (nc) {
     var MON = ["Ιανουάριος", "Φεβρουάριος", "Μάρτιος", "Απρίλιος", "Μάιος", "Ιούνιος", "Ιούλιος", "Αύγουστος", "Σεπτέμβριος", "Οκτώβριος", "Νοέμβριος", "Δεκέμβριος"];
-    var WORDS = { trip: ["επερχόμενο ταξίδι", "επερχόμενα ταξίδια", "Τα επόμενα ταξίδια ανακοινώνονται σύντομα."],
-                  event: ["επερχόμενη δράση", "επερχόμενες δράσεις", "Οι επόμενες δράσεις ανακοινώνονται σύντομα."] };
+    var WORDS = { trip: [T("tripOne", "επερχόμενο ταξίδι"), T("tripMany", "επερχόμενα ταξίδια"), T("tripNone", "Τα επόμενα ταξίδια ανακοινώνονται σύντομα.")],
+                  event: [T("eventOne", "επερχόμενη δράση"), T("eventMany", "επερχόμενες δράσεις"), T("eventNone", "Οι επόμενες δράσεις ανακοινώνονται σύντομα.")] };
+    var monthOf = function (k) { return I ? I.month(k) : MON[k % 12] + " " + Math.floor(k / 12); };
     var now = new Date(), k0 = now.getFullYear() * 12 + now.getMonth();
     nc.querySelectorAll(".nc1__half").forEach(function (h) {
       var W = WORDS[h.dataset.kind]; if (!W) return;
@@ -159,7 +220,7 @@
       var st = h.querySelector("[data-status]");
       h.classList.toggle("is-quiet", !ks.length);
       if (st) st.innerHTML = ks.length
-        ? (ks.length < 10 ? "0" : "") + ks.length + " " + (ks.length === 1 ? W[0] : W[1]) + " · " + (ks.length === 1 ? "" : "από ") + MON[ks[0] % 12] + " " + Math.floor(ks[0] / 12)
+        ? (ks.length < 10 ? "0" : "") + ks.length + " " + (ks.length === 1 ? W[0] : W[1]) + " · " + (ks.length === 1 ? "" : T("from", "από ")) + monthOf(ks[0])
         : '<span class="nc-none">' + W[2] + "</span>";
     });
     /* touch: the second scene opens once, as each half arrives */
@@ -195,7 +256,7 @@
   if (st && stGrid && EXP) {
     var today = new Date(), iso = today.getFullYear() + "-" + ("0" + (today.getMonth() + 1)).slice(-2) + "-" + ("0" + today.getDate()).slice(-2);
     var doneOn = function (x) { return x.end || x.start; };
-    var done = EXP.filter(function (x) { return x.status === "publish" && (x.statusOverride === "completed" || (!x.statusOverride && doneOn(x) < iso)); })
+    var done = EXP.filter(function (x) { return x.status === "publish" && (!EN || I.hasEn(x)) && (x.statusOverride === "completed" || (!x.statusOverride && doneOn(x) < iso)); })
       .sort(function (a, b) { return doneOn(a) < doneOn(b) ? 1 : -1; });
     var dTrips = done.filter(function (x) { return x.type === "trip"; }), dEvents = done.filter(function (x) { return x.type === "event"; });
     var picks = [dTrips[0], dTrips[1], dEvents[0]], used = {};
@@ -209,15 +270,16 @@
     var arrowSvg = '<svg class="tline__arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
     var SIZES = ["(min-width: 900px) 58vw, 100vw", "(min-width: 900px) 26vw, 34vw", "(min-width: 900px) 36vw, 34vw"];
     stGrid.innerHTML = picks.map(function (x, i) {
-      var img = x.storyImage || x.image, M = "shared/media/";
-      var note = x.type === "trip" ? "Η σελίδα του ταξιδιού θα προστεθεί σε επόμενη φάση." : "Η σελίδα της δράσης θα προστεθεί σε επόμενη φάση.";
-      var fut = x.page ? 'href="' + esc(x.url) + '"' : 'href="#stories" data-future="' + esc(x.url) + '" data-future-note="' + note + '"';
-      var title = x.storyTitle || x.title, excerpt = x.storyExcerpt || x.summary, cat = x.storyCategory || (x.type === "trip" ? "Ταξίδι" : "Δράση");
+      var img = x.storyImage || x.image, M = "/shared/media/";
+      var note = x.type === "trip" ? T("futureTrip", "Η σελίδα του ταξιδιού θα προστεθεί σε επόμενη φάση.") : T("futureEvent", "Η σελίδα της δράσης θα προστεθεί σε επόμενη φάση.");
+      var live = x.page ? (I ? I.href(x.url) : x.url) : null;
+      var fut = live ? 'href="' + esc(live) + '"' : 'href="#stories" data-future="' + esc((EN ? "/en" : "") + x.url) + '" data-future-note="' + esc(note) + '"';
+      var title = TX(x, "storyTitle") || TX(x, "title"), excerpt = TX(x, "storyExcerpt") || TX(x, "summary"), cat = TX(x, "storyCategory") || (x.type === "trip" ? T("trip", "Ταξίδι") : T("event", "Δράση"));
       var h = '<article class="st-story st-story--' + (i ? "side" : "feature") + '" data-story data-kind="' + x.type + '" data-date="' + doneOn(x) + '">' +
         '<a class="st-frame" ' + fut + ' tabindex="-1" aria-hidden="true"><span class="st-media"><img src="' + M + img + '-800.webp" srcset="' + M + img + "-800.webp 800w, " + M + img + '-1600.webp 1600w" sizes="' + SIZES[i] + '" alt="" loading="lazy" decoding="async"></span></a>' +
-        '<div class="st-cap"><p class="st-meta meta"><span class="st-no">0' + (i + 1) + '</span><span class="st-cat">' + esc(cat) + '</span><span class="st-dest">' + esc(x.place) + "</span></p>" +
+        '<div class="st-cap"><p class="st-meta meta"><span class="st-no">0' + (i + 1) + '</span><span class="st-cat">' + esc(cat) + '</span><span class="st-dest">' + esc(TX(x, "place")) + "</span></p>" +
         '<h3 class="st-h"><a ' + fut + ">" + esc(title) + "</a></h3>";
-      if (!i) h += (excerpt ? '<p class="st-ex">' + esc(excerpt) + "</p>" : "") + '<a class="tline st-cta" ' + fut + ">Δες περισσότερα" + arrowSvg + "</a>";
+      if (!i) h += (excerpt ? '<p class="st-ex">' + esc(excerpt) + "</p>" : "") + '<a class="tline st-cta" ' + fut + ">" + T("seeMore", "Δες περισσότερα") + arrowSvg + "</a>";
       return h + "</div></article>";
     }).join("");
   }
@@ -274,8 +336,8 @@
     var sync = function () {
       var paused = vid.paused;
       vbtn.setAttribute("aria-pressed", paused ? "true" : "false");
-      if (vlabel) vlabel.textContent = paused ? "Αναπαραγωγή" : "Παύση";
-      vbtn.setAttribute("aria-label", paused ? "Αναπαραγωγή βίντεο" : "Παύση βίντεο");
+      if (vlabel) vlabel.textContent = paused ? T("play", "Αναπαραγωγή") : T("pause", "Παύση");
+      vbtn.setAttribute("aria-label", paused ? T("playVideo", "Αναπαραγωγή βίντεο") : T("pauseVideo", "Παύση βίντεο"));
     };
     ["play", "playing", "pause", "ended"].forEach(function (ev) { vid.addEventListener(ev, sync); });
     sync();
@@ -301,14 +363,14 @@
     var FAQ = window.ALONG_FAQ;
     if (Array.isArray(FAQ)) {
       var fqEsc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
-      var fqItems = FAQ.filter(function (x) { return x && x.status === "publish" && x.showOnHomepage && x.question && x.answer; })
+      var fqItems = FAQ.filter(function (x) { return x && x.status === "publish" && x.showOnHomepage && TX(x, "question") && TX(x, "answer"); })
         .sort(function (a, b) { return (a.order || 0) - (b.order || 0); }).slice(0, 5);
       if (fqItems.length) {
         fqList.innerHTML = fqItems.map(function (x, i) {
           var k = fqEsc(x.id || ("q" + i)), open = i === 0;
           return '<li class="fq-item' + (open ? " is-open" : "") + '"><h3 class="fq-q"><button class="fq-btn" type="button" id="fq-b-' + k + '" aria-expanded="' + open + '" aria-controls="fq-p-' + k + '">' +
-            '<span class="fq-no meta" aria-hidden="true">' + (i < 9 ? "0" : "") + (i + 1) + '</span><span class="fq-qt">' + fqEsc(x.question) + '</span><span class="fq-ic" aria-hidden="true"></span></button></h3>' +
-            '<div class="fq-panel" id="fq-p-' + k + '" role="region" aria-labelledby="fq-b-' + k + '"><div class="fq-clip"><p class="fq-a">' + fqEsc(x.answer) + "</p></div></div></li>";
+            '<span class="fq-no meta" aria-hidden="true">' + (i < 9 ? "0" : "") + (i + 1) + '</span><span class="fq-qt">' + fqEsc(TX(x, "question")) + '</span><span class="fq-ic" aria-hidden="true"></span></button></h3>' +
+            '<div class="fq-panel" id="fq-p-' + k + '" role="region" aria-labelledby="fq-b-' + k + '"><div class="fq-clip"><p class="fq-a">' + fqEsc(TX(x, "answer")) + "</p></div></div></li>";
         }).join("");
       } else { fq.hidden = true; }
     }
@@ -359,9 +421,10 @@
   document.querySelectorAll("[data-future]").forEach(function (a) {
     a.addEventListener("click", function (ev) {
       ev.preventDefault();
-      var sec = a.closest("section[id]");
-      var out = a.parentElement.querySelector("[data-future-out]") || (sec && sec.querySelector("[data-future-out]"));
-      if (out) out.textContent = "Prototype · " + (a.dataset.futureNote || ("θα οδηγεί στο " + a.dataset.future));
+      /* nearest note: the link's own block first, then its section (or footer column) */
+      var out = null;
+      for (var n = a.parentElement; n && n !== document.body && !out; n = n.parentElement) out = n.querySelector("[data-future-out]");
+      if (out) out.textContent = T("prototype", "Prototype · ") + (a.dataset.futureNote || (T("futureTo", "θα οδηγεί στο ") + a.dataset.future));
     });
   });
 

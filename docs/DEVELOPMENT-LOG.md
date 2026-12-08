@@ -684,3 +684,17 @@
 - Checks: 1440/768/390, χωρίς overflow ή console errors, 1 H1.
 - Pending: /en/ εκδοχή (το EN copy είναι ήδη καταγεγραμμένο).
 - 11.5 follow-up: στο 404 το header CTA «Δήλωσε ενδιαφέρον» σε Olive (ταιριάζει με το logo). Μόνο σε αυτή τη σελίδα, Parchment κείμενο (~4.6:1).
+
+## Stage 12.1 — Δίγλωσση αρχιτεκτονική & αγγλική αρχική /en/ (2026-12-08)
+
+- Μία εμπειρία, δύο γλώσσες: `/` (ελληνικά, προεπιλογή) και `/en/`, ίδια slugs, ids, CSS, JS, media. Κανένα αντίγραφο CSS/JS/φωτογραφιών.
+- Νέο `shared/i18n.js` (γλώσσα από το URL, UI strings, μεταφράσιμα πεδία, ημερομηνίες ανά γλώσσα, `LIVE_EN`, switcher). Φορτώνεται σε όλα τα templates (12). `engine.js` / `b.js` διαβάζουν τα λεκτικά μέσω `T()` με ελληνικό default.
+- Δεδομένα: `i18n.en` στις 4 εμπειρίες (title, place, summary, story πεδία, `homeNext`) και στις 5 ερωτήσεις της αρχικής. Χωρίς αγγλική μετάφραση μια εγγραφή δεν εμφανίζεται στα αγγλικά (ποτέ ελληνικό fallback).
+- Next Journey: πλέον δυναμικό από τα δεδομένα και στις δύο γλώσσες (επόμενο δημοσιευμένο ταξίδι, ημερομηνίες/διάρκεια υπολογισμένες, νέο πεδίο `homeNext` για τις δύο φωτογραφίες), με empty state. Η ελληνική αρχική αποδίδεται ίδια.
+- `en/index.html` παράγεται από το `index.html` με `node tools/i18n/build-home-en.mjs` (107 ζεύγη, σταματά αν κάποιο δεν ταιριάζει ή αν μείνει ελληνικό κείμενο). Το copy στο `EDITORIAL-COPY-SYSTEM.md` §2a, η αρχιτεκτονική στο §2b. Reels: Discover · Experience · Connect.
+- Language switcher (ίδιο look): ενεργή γλώσσα από το URL, ΕΛ ↔ EN στην αρχική, EN ανενεργό (χωρίς href, aria-disabled) σε όλες τις σελίδες που δεν έχουν ακόμη αγγλική έκδοση. Κρατά το query string (context επικοινωνίας). `trip.js` δεν ορίζει πια το EN link.
+- Αγγλικά links προς μελλοντικές σελίδες: in-page anchors (nav, footer, interest → #contact) ή σημείωμα Prototype (CTAs), ποτέ προς ελληνική σελίδα· `data-route` τα ενεργοποιεί αυτόματα. Το σημείωμα βρίσκει πλέον το πλησιέστερο `data-future-out`.
+- SEO: canonical, hreflang el/en/x-default (μόνο αρχική), og:locale(+alternate), og:url, αγγλικά meta. noindex παραμένει.
+- Checks: /en/ σε 1440/768/390 (όλες οι ενότητες, menu, sticky header), κανένα ελληνικό κείμενο ή alt εκτός του «ΕΛ», χωρίς overflow / console errors / 404. Ελληνική αρχική: ίδιο κείμενο, ίδιες εικόνες, ίδιο ύψος με πριν (1440, 390). Switcher σε 11 σελίδες, click ΕΛ↔EN σε desktop και mobile menu, σημειώματα preview.
+- Pending (12.2): /en/trips/, /en/events/, single pages, together, stories, contact, faq, legal· κατηγορίες FAQ EN· ελληνικό meta description αρχικής (ακόμη placeholder)· /en/ 404.
+

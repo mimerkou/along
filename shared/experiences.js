@@ -53,7 +53,23 @@ window.ALONG_EXPERIENCES = [
     /* ---- D · Practical (only what along. has confirmed) ---- */
     practical: { price: null, included: [], excluded: [], requirements: [], equipment: [], notes: "Το αναλυτικό πρόγραμμα και η τιμή ανακοινώνονται σύντομα." },
     /* ---- E · After the trip ---- */
-    recap: null
+    recap: null,
+    /* ---- Homepage «Το επόμενο ταξίδι» (Stage 12.1): the two apertures of the Connection Mask. Optional: without it the
+       section uses hero.image + image. Captions and alt are translatable (i18n.en.homeNext, same order). ---- */
+    homeNext: [
+      { src: "dolomites-venice/dolomites-trail", alt: "Μονοπάτι κάτω από τις κορυφές των Δολομιτών", cap: "Βουνό" },
+      { src: "dolomites-venice/venice-palazzo", alt: "Κανάλι και παλάτσο στη Βενετία", cap: "Νερό & πόλη" }
+    ],
+    /* ---- Translations (Stage 12.1). Language-neutral fields (id, slug, type, dates, locations, media, status,
+       availability, order) stay above, once. Only translatable fields live here; the full copy follows in Stage 12.2. ---- */
+    i18n: { en: {
+      title: "dolomites – venice", place: "Italy",
+      summary: "From the dramatic mountain landscapes of the Dolomites to the picturesque canals of Venice. A journey filled with contrasts, discoveries and new experiences, across two of Italy’s most remarkable destinations.",
+      homeNext: [
+        { alt: "A trail beneath the peaks of the Dolomites", cap: "Mountains" },
+        { alt: "A canal and palazzo in Venice", cap: "Water & city" }
+      ]
+    } }
   },
   {
     id: "slovenia", type: "trip", status: "publish", page: true,
@@ -109,7 +125,12 @@ window.ALONG_EXPERIENCES = [
     storyExcerpt: "Ένα ταξίδι ανάμεσα σε βουνά, λίμνες και νέους ορίζοντες.",
     storyImage: "slovenia/bled-lake-church",
     /* optional (Stage 09): editorial pick for «The Moments In Between» on /stories/; empty = automatic from the gallery */
-    storyMoments: ["slovenia/g-through-glasses", "slovenia/g-handstand", "slovenia/v-group-walk"]
+    storyMoments: ["slovenia/g-through-glasses", "slovenia/g-handstand", "slovenia/v-group-walk"],
+    i18n: { en: {
+      title: "Slovenia", place: "Slovenia",
+      storyCategory: "Travel journal", storyTitle: "Where nature sets the pace.",
+      storyExcerpt: "A trip through mountains, lakes and new horizons."
+    } }
   },
   {
     id: "maroko", type: "trip", status: "publish", page: true,
@@ -170,7 +191,11 @@ window.ALONG_EXPERIENCES = [
     storyTitle: "Ένας κόσμος γεμάτος χρώματα.",
     storyExcerpt: "",
     storyImage: "morocco/souk-lanterns",
-    storyMoments: ["morocco/v-dinner", "morocco/g-beach-selfie", "morocco/g-helmet-sunset"]
+    storyMoments: ["morocco/v-dinner", "morocco/g-beach-selfie", "morocco/g-helmet-sunset"],
+    i18n: { en: {
+      title: "Morocco", place: "Morocco",
+      storyCategory: "Photo journal", storyTitle: "A world full of colour."
+    } }
   },
   {
     /* ---- Event entry (Stage 07.1). Same lifecycle, publication and availability rules as the trips.
@@ -256,6 +281,11 @@ window.ALONG_EXPERIENCES = [
     storyImage: "surf-run",
     /* surf-run is a demo image, not of this event: /stories/ (Stage 09) prefers the authentic, credited «image» instead.
        Drop this line when an authentic storyImage arrives. The homepage keeps its approved choice. */
-    storyImageSource: "demo"
+    storyImageSource: "demo",
+    /* ---- Translations (Stage 12.1): only the fields the English homepage needs; full copy in Stage 12.2 ---- */
+    i18n: { en: {
+      title: "Finikounda", place: "Finikounda",
+      storyCategory: "People & moments", storyTitle: "The joy of being together."
+    } }
   }
 ];
