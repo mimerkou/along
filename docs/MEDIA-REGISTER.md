@@ -97,3 +97,11 @@ Builder: `tools/media/build-foinikounta.py`. Όλες οι `foinikounta/ai-*` ε
 - Room for You (A): `c-savasana` (MA 0750), `c-rider` (1201), `v-dance` (video 1537, χειροκρότημα στο δείπνο). Stage 08.2: `c-meadow` αφαιρέθηκε· νέα `v-wetsuits` (video 0890, με στολές καθ' οδόν για την παραλία, Μαρόκο, 4.5s) και `v-helmets` (video 6156, με κράνη στο φαράγγι, Σλοβενία, 2.2s), 720px, χωρίς ήχο.
 - Konstantinos: placeholder (monogram). Δεν χρησιμοποιήθηκε κανένα πορτραίτο ή AI πρόσωπο.
 - Διαθέσιμα από το `together` για μελλοντική χρήση (C): 01–12, 17.
+
+## Stage 10.2 · /contact/ (`shared/media/contact/`)
+Stills από αχρησιμοποίητα videos των ταξιδιών (A). Εξαγωγή του πιο καθαρού καρέ, HDR → sRGB, μόνο crop. Χρησιμοποιούνται μόνο στο hero της Επικοινωνίας.
+- `c-main` (3:4, έως 2160w): MA IMG_1581.MOV, μεδίνα Μαρακές, η ομάδα κάτω από πέτρινη καμάρα.
+- `c-a` (4:5): SI IMG_5967.MOV, δύο φίλοι κάτω από μία ομπρέλα σε πάρκο.
+- `c-b` (4:5): SI IMG_5958.MOV, αγκαζέ κάτω από ροζ ομπρέλα.
+- `c-c` (4:3): SI IMG_5828.MOV, κοινό τραπέζι (spritz, πίτσα, μπουράτα).
+- Το `morocco/g-horses-shore` βγήκε από το /contact/ (και τα άλογα υπάρχουν ήδη σε άλλες σελίδες).

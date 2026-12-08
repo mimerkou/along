@@ -270,6 +270,23 @@
     setReason("general");
   })();
 
+  /* ---------- Intro collage: the prints drift a few pixels with the pointer (desktop, never with reduced motion) ---------- */
+  (function () {
+    var col = $("[data-ci-collage]"), sec = $("[data-ci]");
+    if (!col || !sec || RM || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    var raf = 0;
+    sec.addEventListener("pointermove", function (e) {
+      if (raf) return;
+      raf = requestAnimationFrame(function () {
+        raf = 0;
+        var r = sec.getBoundingClientRect();
+        col.style.setProperty("--mx", (((e.clientX - r.left) / r.width - 0.5) * 2).toFixed(3));
+        col.style.setProperty("--my", (((e.clientY - r.top) / r.height - 0.5) * 2).toFixed(3));
+      });
+    });
+    sec.addEventListener("pointerleave", function () { col.style.setProperty("--mx", 0); col.style.setProperty("--my", 0); });
+  })();
+
   /* header CTA on this page: stay here, open the interest fields */
   var head = $("[data-cf-head]");
   if (head) head.addEventListener("click", function () { if (reason === "general") setReason("trip"); });
