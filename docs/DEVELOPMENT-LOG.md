@@ -762,3 +762,10 @@
 - Checks: meta EL/EN στα 8 single pages, ημερομηνίες σε trips/stories EL/EN (και `?preview=many`), contact EN 1440/768/390, overflow 390, console. EDITORIAL-COPY-SYSTEM §1 (ημερομηνίες, terminology), §2e, §11.
 - Production launch pending (διατηρούνται): Instagram link → νέος λογαριασμός μετά το rebranding (τώρα @soma.retreatlab)· νομικός έλεγχος EL+EN· email· production domain· αφαίρεση noindex· backend φόρμας· έγκριση αγγλικών κειμένων. Not verified: πραγματικές συσκευές iOS/Android, Safari/Firefox, Core Web Vitals.
 - Status: Stage 12.5 completed. Bilingual frontend approved, έτοιμο για τη φάση αρχιτεκτονικής WordPress (χωρίς plugins και χωρίς οριστική επιλογή multilingual). Επόμενο: Stage 13 — Brand Guidelines & Digital Design System.
+
+## Stage 12.6 — Νέα social share image (og-image v2) (2026-12-08)
+
+- Το `shared/brand/og-image.jpg` αντικαταστάθηκε από το νέο `new-og.png` του Michalis (1731×909, με βουνό, ήλιο και αεροπλάνο πάνω από το logo). Ίδια επεξεργασία με το 11.4: 1200×630 κεντρικό fit χωρίς ουσιαστικό κόψιμο, progressive JPG q86 4:4:4, ~87 KB.
+- Ίδιο όνομα αρχείου, οπότε δεν άλλαξε κανένα meta tag. Μόνο το cache-busting έγινε `?v=2026-12-08b` σε og:image και twitter:image σε όλες τις σελίδες EL και EN (22 σελίδες, 44 αναφορές). Το alt ισχύει όπως είναι.
+- Checks: διαστάσεις και μέγεθος αρχείου, οπτικός έλεγχος crop (logo, tagline και αεροπλάνο μέσα), ένα URL εικόνας σε όλο το site, Netlify deploy ready.
+- Pending: «Scrape again» στο Facebook Sharing Debugger για links που έχουν ήδη μοιραστεί.
