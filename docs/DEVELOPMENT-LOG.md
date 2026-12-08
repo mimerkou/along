@@ -634,3 +634,4 @@
 - `docs/EDITORIAL-COPY-SYSTEM.md`: νέα ενότητα 9a με τα ζεύγη EL/EN.
 - Checks: 1440/768/390 (intro, Q&A, κλείσιμο), αρχική 5 ερωτήσεις ίδια σειρά, Επικοινωνία ίδιες 3, deep link, πληκτρολόγιο, χωρίς overflow ή console errors.
 - Pending: FAQPage JSON-LD στο WordPress stage, αγγλική έκδοση /en/faq/, Όροι συμμετοχής, Πολιτική απορρήτου.
+- Stage 11.1b: το accordion του /faq/ έγινε single-open (ανοίγει μία ερώτηση, κλείνει η προηγούμενη, σε όλη τη σελίδα). Όταν η ανοιχτή είναι πιο πάνω, η ερώτηση που πατήθηκε μένει ακίνητη όσο κλείνει η άλλη (instant scroll compensation, όπως στην αρχική). Check: 1440 και 390, μετατόπιση 0px, χωρίς errors.

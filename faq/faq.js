@@ -1,6 +1,6 @@
 /* along. — /faq/ interactions (Stage 11.1). Relies on shared/faq.js, faq/faq-render.js and shared/engine.js.
    · keeps the static markup in sync with shared/faq.js (re-render only when the data changed since the last build)
-   · independent accordions: nothing above the clicked question moves, so no scroll jumps
+   · single-open accordion: the clicked question stays still while the one above collapses (no scroll jumps)
    · deep links /faq/#{question-id} open and reveal that answer
    · category index: scrollspy with the Dot on the track (desktop) or the active chip (mobile strip) */
 (function () {
@@ -24,8 +24,29 @@
     btn.setAttribute("aria-expanded", open ? "true" : "false");
     btn.closest(".fx-item").classList.toggle("is-open", open);
   }
+  /* one answer open at a time; when the open one sits above, keep the clicked question still while it collapses */
+  var hold = 0;
+  function holdPosition(btn) {
+    if (rm) return;
+    cancelAnimationFrame(hold);
+    var y0 = btn.getBoundingClientRect().top, t0 = performance.now();
+    (function step(t) {
+      var d = btn.getBoundingClientRect().top - y0;
+      if (Math.abs(d) > 0.5) window.scrollBy({ top: d, behavior: "instant" });
+      if (t - t0 < 620) hold = requestAnimationFrame(step);
+    })(t0);
+  }
+  function openOnly(btn) {
+    var i = btns.indexOf(btn), above = false;
+    btns.forEach(function (b, j) { if (b !== btn && b.getAttribute("aria-expanded") === "true") { if (j < i) above = true; setOpen(b, false); } });
+    setOpen(btn, true);
+    return above;
+  }
   btns.forEach(function (btn, i) {
-    btn.addEventListener("click", function () { setOpen(btn, btn.getAttribute("aria-expanded") !== "true"); });
+    btn.addEventListener("click", function () {
+      if (btn.getAttribute("aria-expanded") === "true") { setOpen(btn, false); return; }
+      if (openOnly(btn)) holdPosition(btn);
+    });
     btn.addEventListener("keydown", function (e) {
       var n = btns.length, to = null;
       if (e.key === "ArrowDown") to = (i + 1) % n;
@@ -42,7 +63,7 @@
     var item = id && document.getElementById(id);
     if (!item || !item.classList.contains("fx-item")) return false;
     var btn = item.querySelector(".fx-btn");
-    setOpen(btn, true);
+    openOnly(btn);
     if (scroll) requestAnimationFrame(function () { item.scrollIntoView({ block: "start", behavior: "auto" }); if (focus) btn.focus({ preventScroll: true }); });
     return true;
   }
