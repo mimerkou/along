@@ -18,7 +18,7 @@ window.ALONG_TOGETHER = {
       order: 1,
       kind: "founder",
       name: "Κωνσταντίνος Μάης",
-      role: "Founder & Tour Leader",
+      role: "Ιδρυτής & Διοργανωτής",
       quote: "«Δεν χρειάζεται να διαλέξω ανάμεσα στη δουλειά μου και στο να βλέπω τον κόσμο.»",
       portrait: null
     }

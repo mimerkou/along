@@ -207,9 +207,9 @@ window.ALONG_EXPERIENCES = [
     /* section copy from the Stage 07.2 brief (WordPress: plain text fields) */
     sections: {
       journey: { eyebrow: "Η εμπειρία", title: "στον ρυθμό της θάλασσας." },
-      highlights: { eyebrow: "Experience highlights", title: "η εμπειρία με μια ματιά." },
-      moments: { eyebrow: "Moments along the way", title: "ανάμεσα στο φως και το νερό.", previewTitle: "ανάμεσα στο φως και το νερό." },
-      final: { eyebrow: "More experiences together", title: "η επόμενη στιγμή μάς περιμένει.",
+      highlights: { title: "η εμπειρία με μια ματιά." },
+      moments: { title: "ανάμεσα στο φως και το νερό.", previewTitle: "ανάμεσα στο φως και το νερό." },
+      final: { title: "η επόμενη στιγμή μάς περιμένει.",
         copy: "Πάντα υπάρχει μια νέα αφορμή να βρεθούμε, να δοκιμάσουμε κάτι διαφορετικό και να δημιουργήσουμε νέες αναμνήσεις μαζί.",
         cta: "Ανακάλυψε τις επόμενες δράσεις" }
     },

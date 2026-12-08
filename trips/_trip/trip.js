@@ -20,16 +20,18 @@
   var K = EV ? {
     base: "/events/", kindLabel: "Δράση", all: "Όλες οι δράσεις", archive: "Δράσεις", upcoming: "/events/#upcoming", nextLabel: "Επόμενες δράσεις",
     none: "η δράση δεν βρέθηκε", noneCta: "Όλες οι δράσεις",
-    hl: ["Experience highlights", "η εμπειρία με μια ματιά", "η εμπειρία με μια ματιά"],
-    fin: { eyebrow: "More experiences together", up: "η επόμενη στιγμή μάς περιμένει", done: "η επόμενη στιγμή μάς περιμένει",
+    hl: ["Δραστηριότητες", "η εμπειρία με μια ματιά", "η εμπειρία με μια ματιά"],
+    ess: ["Πρακτικές πληροφορίες", "Χρήσιμα στοιχεία"],
+    fin: { eyebrowUp: "Πρόσκληση συμμετοχής", eyebrowDone: "Νέες εμπειρίες", up: "η επόμενη στιγμή μάς περιμένει", done: "η επόμενη στιγμή μάς περιμένει",
       upCopy: "Πάντα υπάρχει μια νέα αφορμή να βρεθούμε, να δοκιμάσουμε κάτι διαφορετικό και να δημιουργήσουμε νέες αναμνήσεις μαζί.",
       doneCopy: "Πάντα υπάρχει μια νέα αφορμή να βρεθούμε, να δοκιμάσουμε κάτι διαφορετικό και να δημιουργήσουμε νέες αναμνήσεις μαζί.",
       next: "Ανακάλυψε τις επόμενες δράσεις" }
   } : {
     base: "/trips/", kindLabel: "Ταξίδι", all: "Όλα τα ταξίδια", archive: "Ταξίδια", upcoming: "/trips/#upcoming", nextLabel: "Επόμενα ταξίδια",
     none: "το ταξίδι δεν βρέθηκε", noneCta: "Όλα τα ταξίδια",
-    hl: ["Experience highlights", "όσα μας περιμένουν", "όσα ζήσαμε"],
-    fin: { eyebrow: "along. — travel &amp; beyond", up: "η επόμενη διαδρομή μάς περιμένει", done: "η ιστορία συνεχίζεται",
+    hl: ["Δραστηριότητες", "όσα μας περιμένουν", "όσα ζήσαμε"],
+    ess: ["Πρακτικές πληροφορίες", "Πρακτικές πληροφορίες"],
+    fin: { eyebrowUp: "Πρόσκληση συμμετοχής", eyebrowDone: "Νέοι ορίζοντες", up: "η επόμενη διαδρομή μάς περιμένει", done: "η ιστορία συνεχίζεται",
       upCopy: "Γίνε μέρος της επόμενης εμπειρίας μας.", doneCopy: "Κάπου εκεί έξω μάς περιμένει η επόμενη περιπέτεια.",
       next: "Ανακάλυψε τα επόμενα ταξίδια" }
   };
@@ -93,6 +95,10 @@
     var where = x.locationLabel || [x.place, x.region].filter(Boolean).join(" · ");
     var facts = [["Ημερομηνίες", D.range(x)], ["Διάρκεια", D.hours(x) || D.duration(x)], [EV ? "Τοποθεσία" : "Προορισμός", where]];
     var title = x.pageTitle || x.title;
+    /* hero eyebrow «Ταξίδι · Χώρα» / «Δράση · Τοποθεσία»; the place is left out when the title already names it
+       (Σλοβενία → «Ταξίδι»). Override: sections.hero.eyebrow */
+    var fold = function (t) { return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("el"); };
+    var heroEy = sec("hero", "eyebrow", x.place && fold(title).indexOf(fold(x.place)) < 0 ? K.kindLabel + " · " + x.place : K.kindLabel);
     var avail = open ? D.availability(x) : "";
     html += '<section class="tp-hero" id="top" data-scene="pin" data-tone="dark" data-state="' + st + '" aria-labelledby="tp-title"><div class="tp-hero__stage" data-hero>' +
       '<div class="tp-hero__duo" aria-hidden="true">' + pic("", true) + "</div>" +
@@ -101,7 +107,7 @@
       '<span class="tp-vf__lab meta">' + esc(coord(loc0)) + '</span><span class="tp-vf__name meta">' + esc(loc0 ? loc0.name : x.place) + "</span></div>" +
       '<div class="tp-hero__veil" aria-hidden="true"></div>' +
       '<div class="tp-hero__content">' +
-      '<p class="tp-hero__eyebrow meta b-eyebrow"><span class="b-eyebrow__dot" aria-hidden="true"></span><span>' + K.kindLabel + " · " + esc(x.place) + "</span>" +
+      '<p class="tp-hero__eyebrow meta b-eyebrow"><span class="b-eyebrow__dot" aria-hidden="true"></span><span>' + esc(heroEy) + "</span>" +
       '<span class="tp-state tp-state--' + st + '">' + esc(D.stateLabel(x, T.asof)) + "</span>" + (avail ? '<span class="tp-state tp-state--avail">' + esc(avail) + "</span>" : "") + "</p>" +
       /* trip names are set lowercase (brand voice); an event's own name keeps its casing (e.g. SUP) */
       '<h1 class="tp-hero__title' + (title.length > 20 ? " tp-hero__title--long" : "") + '" id="tp-title">' + esc(x.pageTitle ? title : lower(title)).replace(" – ", ' <span class="tp-hero__dash">–</span> ') + DOT + "</h1>" +
@@ -189,7 +195,7 @@
     var CAP = 8, capped = gal.length > CAP + 2; // refined to whole rows on load (fitRows)
     var count = [nP ? nP + (nP === 1 ? " φωτογραφία" : " φωτογραφίες") : "", nV ? nV + (nV === 1 ? " βίντεο" : " βίντεο") : ""].filter(Boolean).join(" · ");
     html += '<section class="tp-mo" id="moments" data-tone="light" aria-labelledby="tp-mo-title">' +
-      '<header class="tp-head" data-reveal><p class="meta b-eyebrow"><span class="b-eyebrow__dot" aria-hidden="true"></span>' + esc(sec("moments", "eyebrow", "Moments along the way")) + '</p>' +
+      '<header class="tp-head" data-reveal><p class="meta b-eyebrow"><span class="b-eyebrow__dot" aria-hidden="true"></span>' + esc(sec("moments", "eyebrow", "Φωτογραφικό ημερολόγιο")) + '</p>' +
       '<h2 class="tp-h2" id="tp-mo-title">' + titleHtml(sec("moments", authentic ? "title" : "previewTitle", authentic ? "στιγμές μιας διαδρομής" : illus ? "ενδεικτικές εικόνες" : "μια πρώτη ματιά στον προορισμό")) + "</h2>" +
       '<p class="tp-mo__note meta">' + (authentic ? count : illus ? "Ενδεικτικές εικόνες, δημιουργημένες με AI · όχι φωτογραφίες της δράσης" : "Φωτογραφίες του προορισμού · όχι από ταξίδι του along.") + "</p></header>" +
       '<ul class="tp-mo__grid" data-gallery>' + gal.map(function (g, i) {
@@ -218,7 +224,7 @@
   /* trips: only while they can be joined. events: after completion a short record stays (dates, hours, place) */
   if (x.practical && (open || (EV && st !== "cancelled" && rows.length))) {
     html += '<section class="tp-ess" id="essentials" data-tone="light" aria-labelledby="tp-ess-title"><div class="tp-ess__grid">' +
-      '<header class="tp-head tp-ess__head" data-reveal><p class="meta b-eyebrow"><span class="b-eyebrow__dot" aria-hidden="true"></span>The essentials</p><h2 class="tp-h2" id="tp-ess-title">' +
+      '<header class="tp-head tp-ess__head" data-reveal><p class="meta b-eyebrow"><span class="b-eyebrow__dot" aria-hidden="true"></span>' + esc(open ? K.ess[0] : K.ess[1]) + '</p><h2 class="tp-h2" id="tp-ess-title">' +
       (open ? "όσα χρειάζεται να γνωρίζεις" : "τα βασικά της δράσης") + DOT + "</h2>" + (open ? "" : '<p class="tp-ess__done meta">' + esc(D.stateLabel(x, T.asof)) + " · χωρίς ενεργή συμμετοχή</p>") + "</header>" +
       '<dl class="tp-ess__list">' + rows.map(function (r, i) { return '<div class="tp-ess__row" data-reveal style="--d:' + (i * 60) + 'ms"><dt class="meta">' + r[0] + "</dt><dd>" + r[1] + "</dd></div>"; }).join("") + "</dl>" +
       "</div></section>";
@@ -236,7 +242,7 @@
       '<div class="tp-fin__duo" aria-hidden="true">' + img(cImg, "", "100vw") + "</div>" +
       '<div class="tp-fin__true" aria-hidden="true">' + img(cImg, "", "100vw") + "</div>" +
       '<div class="tp-vf tp-vf--fin" aria-hidden="true"><i class="tp-vf__c tp-vf__c--tl"></i><i class="tp-vf__c tp-vf__c--tr"></i><i class="tp-vf__c tp-vf__c--bl"></i><i class="tp-vf__c tp-vf__c--br"></i><span class="tp-vf__lab meta">' + esc(coord(loc0)) + "</span></div>" +
-      '<div class="tp-fin__content"><p class="meta b-eyebrow"><span class="b-eyebrow__dot" aria-hidden="true"></span>' + sec("final", "eyebrow", K.fin.eyebrow) + '</p>' +
+      '<div class="tp-fin__content"><p class="meta b-eyebrow"><span class="b-eyebrow__dot" aria-hidden="true"></span>' + esc(sec("final", "eyebrow", up ? K.fin.eyebrowUp : K.fin.eyebrowDone)) + '</p>' +
       '<h2 class="tp-fin__title" id="tp-fin-title">' + titleHtml(title) + '</h2><p class="tp-fin__copy">' + esc(copy) + '</p><div class="tp-fin__act">' + cta + '<p class="tp-note meta" role="status" aria-live="polite" data-future-out></p></div></div>' +
       (x.closeSource ? '<p class="tp-src meta">' + esc(srcText(x.closeSource)) + "</p>" : x.mediaKind === "destination" ? '<p class="tp-src meta">Εικόνα προορισμού</p>' : "") +
       "</div></section>";
