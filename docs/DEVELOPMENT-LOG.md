@@ -651,3 +651,16 @@
 - WordPress (επόμενο stage): page template `page-legal.php`, πεδία eyebrow / title / intro / legal_status (draft|approved) / last_updated / closing, περιεχόμενο σε core Heading (HTML anchor) + Paragraph + List. Ανεξάρτητη κατάσταση έγκρισης ανά σελίδα. EN: /en/participation-terms/.
 - Checks: 1440/768/390 (intro, TOC + scroll spy, mobile μπάρα ανοιχτή/κλειστή, deep link `#conduct`, κλείσιμο), print PDF, 1 H1 + 15 H2, χωρίς overflow ή console errors.
 - Pending: έγκριση κειμένων και νομικός έλεγχος (βλ. PENDING), ημερομηνία ενημέρωσης, Πολιτική Απορρήτου, αγγλική έκδοση.
+
+## Stage 11.3 — Πολιτική Απορρήτου /privacy-policy/ (2026-12-08)
+
+- Νέα σελίδα `privacy-policy/index.html` με το Legal Page Template του 11.2 (`shared/legal.css` + `legal.js`) χωρίς νέο design ή animations. noindex, κοινό header/menu/footer, όχι στο κύριο navigation.
+- 01 Intro: «Προστασία προσωπικών δεδομένων» / «πολιτική απορρήτου.», κενό πεδίο τελευταίας ενημέρωσης, ειδοποίηση «Προσχέδιο» (έγκριση + τεχνική/νομική επαλήθευση).
+- 02 Έγγραφο: 17 ενότητες, σταθερά English ids (`#controller`, `#purposes`, `#cookies`, `#rights` κ.λπ.). Σκοποί και δικαιώματα ως H3, «Νομική βάση:» ως `p.lg-basis`.
+- Μόνη προσθήκη στο template: `p.lg-pending` (σήμανση «Εκκρεμότητα», ήπιο Terracotta με γραμμή αριστερά, τυπώνεται με διακεκομμένο πλαίσιο). 8 σημάνσεις, όπως στο κείμενο του Michalis. Κανένα στοιχείο δεν επινοήθηκε.
+- 03 Κλείσιμο: compact πάνελ όπως στους Όρους, «η εμπιστοσύνη ξεκινά με τη διαφάνεια.», CTA → /contact/.
+- Links: footer «Πολιτική απορρήτου» ενεργό σε όλα τα templates (10). Όροι συμμετοχής: τα 2 inline links → /privacy-policy/ (#photos-video, γενικό). Φόρμα επικοινωνίας: νέα ενημέρωση πριν το submit με link, χωρίς checkbox, χωρίς αλλαγή σε fields/validation.
+- Χωρίς analytics, pixels, tracking, τρίτες υπηρεσίες ή cookie banner.
+- Docs: νέο `docs/PRIVACY-POLICY-PENDING.md` (18 launch blockers), `EDITORIAL-COPY-SYSTEM.md` ενότητα 9c + 10, σημείωση στο `PARTICIPATION-TERMS-PENDING.md`.
+- Checks: 1440/768/390 (intro, TOC + scroll spy 07/17 με deep link, mobile μπάρα, pending note, κλείσιμο), φόρμα επικοινωνίας 1440/390, 1 H1 + 17 H2, χωρίς overflow ή console errors.
+- Pending: έγκριση και νομικός έλεγχος (βλ. PENDING), ημερομηνία ενημέρωσης, /en/privacy-policy/, έλεγχος cookies στο WordPress/Final QA.

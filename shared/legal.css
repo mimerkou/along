@@ -1,5 +1,5 @@
 /* along. — Legal Page Template «Clear & Considered» (Stage 11.2)
-   Reused by /participation-terms/ and the future /privacy/. Prefix: lg-.
+   Reused by /participation-terms/ and /privacy-policy/. Prefix: lg-.
    Voice: a well-set document. Parchment throughout, no photography, no pinned scenes.
    Signature: hanging section numerals in light Manrope beside a calm reading column; the contents list marks the section you are
    reading by lifting its numeral into Terracotta, nothing more. One functional hairline shows reading progress.
@@ -134,6 +134,14 @@ html:has(.page-legal) { scroll-behavior: smooth; }
   text-decoration-thickness: 1px; text-underline-offset: .22em; transition: color var(--t-fast), text-decoration-thickness var(--t-fast);
 }
 .lg-body a:hover, .lg-body a:focus-visible { color: var(--olive); text-decoration-thickness: 2px; }
+/* Stage 11.3: legal basis line under a purpose (h3), and pending notes: visible in the preview, launch blockers for publication */
+.lg-body > .lg-basis { margin-top: .6em; font-size: .9375rem; color: var(--cocoa-72); }
+.lg-body > .lg-pending {
+  display: grid; gap: .3rem; margin: 1.4em 0 0 var(--lg-hang); padding: .85rem 1.1rem;
+  border-radius: 0 10px 10px 0; background: rgb(181 106 77 / .08); box-shadow: inset 2px 0 0 var(--sienna);
+  font-size: .9375rem; line-height: 1.55; color: var(--cocoa-72);
+}
+.lg-pending .meta { color: var(--sienna); }
 .lg-future { display: block; margin-top: .5rem; font-size: .75rem; font-weight: 600; letter-spacing: .06em; color: var(--cocoa-56); }
 .lg-future:empty { display: none; }
 .lg-end { margin: clamp(3rem, 2rem + 2vw, 4rem) 0 0 var(--lg-hang); padding-top: 1.25rem; border-top: 1px solid var(--cocoa-14); color: var(--cocoa-56); }
@@ -237,4 +245,6 @@ html:has(.page-legal) { scroll-behavior: smooth; }
   .lg-body a { color: #000; text-decoration-color: #000; }
   .b-dot, .lg-status::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .lg-end { color: #555; }
+  .lg-body > .lg-pending { background: none; box-shadow: none; border: 1px dashed #777; break-inside: avoid; }
+  .lg-pending .meta { color: #555; }
 }

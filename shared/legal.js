@@ -1,4 +1,4 @@
-/* along. — Legal Page Template interactions (Stage 11.2). Shared by /participation-terms/ and the future /privacy/.
+/* along. — Legal Page Template interactions (Stage 11.2). Shared by /participation-terms/ and /privacy-policy/.
    · builds the contents list from the real h2[id] in [data-legal-body] (adding or removing a section needs no other edit)
    · scroll spy: the current section in the list (desktop) or in the sticky bar (mobile); one hairline shows reading progress
    · mobile: the bar opens the full list (Esc / outside tap / choosing a section closes it)
