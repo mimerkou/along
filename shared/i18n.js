@@ -25,8 +25,10 @@ window.AlongI18n = (function () {
   /* Greek path of the current page (language-neutral key) */
   var base = lang === "en" ? (path.replace(/^\/en/, "") || "/") : path;
 
-  /* ---- English routes that exist (12.1: homepage · 12.2: trips, events and their single pages · 12.3: together, stories) ---- */
-  var LIVE_EN = [/^\/$/, /^\/trips\/$/, /^\/events\/$/, /^\/together\/$/, /^\/stories\/$/, /^\/(trips|events)\/[a-z0-9-]+\/?$/];
+  /* ---- English routes that exist (12.1: homepage · 12.2: trips, events and their single pages · 12.3: together, stories ·
+          12.4: contact, faq, participation terms, privacy policy → every Greek page now has its English pair) ---- */
+  var LIVE_EN = [/^\/$/, /^\/trips\/$/, /^\/events\/$/, /^\/together\/$/, /^\/stories\/$/, /^\/(trips|events)\/[a-z0-9-]+\/?$/,
+                 /^\/contact\/$/, /^\/faq\/$/, /^\/participation-terms\/$/, /^\/privacy-policy\/$/];
   /* a single trip/event page exists in English only when its entry is translated (shared/experiences.js → i18n.en) */
   function translated(p) {
     var m = p.match(/^\/(trips|events)\/([a-z0-9-]+)\/?$/), all = window.ALONG_EXPERIENCES;

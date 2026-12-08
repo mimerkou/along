@@ -4,6 +4,9 @@
      events/index.html         → en/events/index.html       (/en/events/)
      trips/_trip/index.html    → en/trips/_trip/index.html  (shell of every /en/trips/{slug}/, Netlify rewrite)
      events/_event/index.html  → en/events/_event/index.html (shell of every /en/events/{slug}/)
+     contact/index.html        → en/contact/index.html      (/en/contact/, Stage 12.4)
+     faq/index.html            → en/faq/index.html          (/en/faq/, Stage 12.4: questions from shared/faq.js → i18n.en)
+     participation-terms/, privacy-policy/ → en/…           (Stage 12.4: body from tools/i18n/legal-en/{page}.html)
      404.html                  → en/404.html                (every unknown /en/… URL, real HTTP 404)
      together/index.html       → en/together/index.html     (/en/together/, Stage 12.3)
      stories/index.html        → en/stories/index.html      (/en/stories/, Stage 12.3)
@@ -16,15 +19,23 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
+import vm from "node:vm";
+import { resolveRoutes } from "./resolve-routes.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const ORIGIN = "https://along-travel.netlify.app"; /* preview origin, replaced by the production domain at launch */
 const ARROW = '<svg class="tline__arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
 const futureNote = (page) => `The English ${page} page is coming in the next phase.`;
+/* Stage 12.4 · English FAQ from the same shared data (shared/faq.js → i18n.en) and the same renderer as /faq/ */
+const faqCtx = { window: {}, module: { exports: {} } };
+vm.runInNewContext(readFileSync(join(root, "shared/faq.js"), "utf8"), faqCtx);
+const FAQ_EN = createRequire(import.meta.url)(join(root, "faq/faq-render.js")).render(faqCtx.window.ALONG_FAQ_CATEGORIES, faqCtx.window.ALONG_FAQ, "en");
+const FAQ_DESC_EL = (readFileSync(join(root, "faq/index.html"), "utf8").match(/<meta name="description" content="([^"]*)">/) || [])[1];
 const DOT = '<span class="b-dot" aria-hidden="true"></span><span class="sr-only">.</span>';
 
 /* ---------- shared chrome: head basics, header, menu, footer (same on every page) ---------- */
-const chrome = (kind) => [
+const chrome = (kind, tabs = 2) => [
   ['<html lang="el" class="no-js">', '<html lang="en" class="no-js">'],
   ['<a class="skip-link" href="#main">Μετάβαση στο περιεχόμενο</a>', '<a class="skip-link" href="#main">Skip to content</a>'],
   ['<a class="b-header__logo" href="/" aria-label="along. — αρχική">', '<a class="b-header__logo" href="/en/" aria-label="along. — home">'],
@@ -33,22 +44,25 @@ const chrome = (kind) => [
   [/<li><a href="\/events\/"( aria-current="page")?>Δράσεις<\/a><\/li>/g, '<li><a href="/en/events/"$1>Events</a></li>', 2],
   [/<li><a href="\/together\/"( aria-current="page")?>Μαζί<\/a><\/li>/g, '<li><a href="/en/together/"$1>Together</a></li>', 2],
   [/<li><a href="\/stories\/"( aria-current="page")?>Ιστορίες<\/a><\/li>/g, '<li><a href="/en/stories/"$1>Stories</a></li>', 2],
-  ['<li><a href="/contact/">Επικοινωνία</a></li>', '<li><a href="#contact" data-route="/contact/">Contact</a></li>'],
+  [/<li><a href="\/contact\/"( aria-current="page")?>Επικοινωνία<\/a><\/li>/g, '<li><a href="/en/contact/"$1>Contact</a></li>'],
   ['<div class="lang" role="group" aria-label="Γλώσσα">', '<div class="lang" role="group" aria-label="Language">'],
   ['<span class="b-menu-btn__label" data-menu-label>Μενού</span>', '<span class="b-menu-btn__label" data-menu-label>Menu</span>'],
   [/<li><a href="\/trips\/"( aria-current="page")?><span class="meta">01<\/span><span class="b-menu__w">ταξίδια<\/span><\/a><\/li>/g, '<li><a href="/en/trips/"$1><span class="meta">01</span><span class="b-menu__w">trips</span></a></li>'],
   [/<li><a href="\/events\/"( aria-current="page")?><span class="meta">02<\/span><span class="b-menu__w">δράσεις<\/span><\/a><\/li>/g, '<li><a href="/en/events/"$1><span class="meta">02</span><span class="b-menu__w">events</span></a></li>'],
   [/<li><a href="\/together\/"( aria-current="page")?><span class="meta">03<\/span><span class="b-menu__w">μαζί<\/span><\/a><\/li>/g, '<li><a href="/en/together/"$1><span class="meta">03</span><span class="b-menu__w">together</span></a></li>'],
   [/<li><a href="\/stories\/"( aria-current="page")?><span class="meta">04<\/span><span class="b-menu__w">ιστορίες<\/span><\/a><\/li>/g, '<li><a href="/en/stories/"$1><span class="meta">04</span><span class="b-menu__w">stories</span></a></li>'],
-  ['<li><a href="/contact/"><span class="meta">05</span><span class="b-menu__w">επικοινωνία</span></a></li>', '<li><a href="#contact" data-route="/contact/"><span class="meta">05</span><span class="b-menu__w">contact</span></a></li>'],
+  [/<li><a href="\/contact\/"( aria-current="page")?><span class="meta">05<\/span><span class="b-menu__w">επικοινωνία<\/span><\/a><\/li>/g, '<li><a href="/en/contact/"$1><span class="meta">05</span><span class="b-menu__w">contact</span></a></li>'],
   /* footer */
   ['<h2 class="sr-only" id="b-footer-title">along. — πληροφορίες</h2>', '<h2 class="sr-only" id="b-footer-title">along. — information</h2>'],
   ['<a class="b-footer__mark" href="/" aria-label="along. — αρχική">', '<a class="b-footer__mark" href="/en/" aria-label="along. — home">'],
-  ['<span class="sr-only"> (ανοίγει σε νέα καρτέλα)</span>', '<span class="sr-only"> (opens in a new tab)</span>', 2],
+  ['<span class="sr-only"> (ανοίγει σε νέα καρτέλα)</span>', '<span class="sr-only"> (opens in a new tab)</span>', tabs],
   ['<h3 class="b-footer__h meta" id="f-discover">Ανακάλυψε</h3>', '<h3 class="b-footer__h meta" id="f-discover">Explore</h3>'],
   ['<div class="b-footer__col b-footer__col--info">', '<div class="b-footer__col b-footer__col--info" id="footer-info">'],
-  ['<h3 class="b-footer__h meta">Πληροφορίες</h3>\n      <ul>\n        <li><a href="/faq/">Συχνές ερωτήσεις</a></li>\n        <li><a href="/participation-terms/">Όροι συμμετοχής</a></li>\n        <li><a href="/privacy-policy/">Πολιτική απορρήτου</a></li>\n      </ul>',
-   '<h3 class="b-footer__h meta">Information</h3>\n      <ul>\n        <li><a href="/en/#faq" data-route="/faq/">Frequently asked questions</a></li>\n        <li><a href="#footer-info" data-route="/participation-terms/" data-future="/en/participation-terms/" data-future-note="' + futureNote("Participation terms") + '">Participation terms</a></li>\n        <li><a href="#footer-info" data-route="/privacy-policy/" data-future="/en/privacy-policy/" data-future-note="' + futureNote("Privacy policy") + '">Privacy policy</a></li>\n      </ul>\n      <p class="fq-note meta" role="status" aria-live="polite" data-future-out></p>'],
+  /* Information column (Stage 12.4: all three English pages are live) */
+  ['<h3 class="b-footer__h meta">Πληροφορίες</h3>', '<h3 class="b-footer__h meta">Information</h3>'],
+  [/<li><a href="\/faq\/"( aria-current="page")?>Συχνές ερωτήσεις<\/a><\/li>/g, '<li><a href="/en/faq/"$1>Frequently asked questions</a></li>'],
+  [/<li><a href="\/participation-terms\/"( aria-current="page")?>Όροι συμμετοχής<\/a><\/li>/g, '<li><a href="/en/participation-terms/"$1>Participation terms</a></li>'],
+  [/<li><a href="\/privacy-policy\/"( aria-current="page")?>Πολιτική απορρήτου<\/a><\/li>/g, '<li><a href="/en/privacy-policy/"$1>Privacy policy</a></li>'],
   ['<h3 class="b-footer__h meta">Επικοινωνία</h3>\n      <p class="b-footer__invite">Έχεις μια ερώτηση ή θέλεις να ταξιδέψουμε παρέα; Επικοινώνησε μαζί μας.</p>',
    '<h3 class="b-footer__h meta">Contact</h3>\n      <p class="b-footer__invite">Have a question, or want to travel with us? Get in touch.</p>'],
   ['<span class="is-pending" aria-disabled="true">αναμένεται</span>', '<span class="is-pending" aria-disabled="true">coming soon</span>'],
@@ -435,16 +449,182 @@ const PAGES = [
     ['<a class="tline" href="/trips/">Δες τα ταξίδια<svg', '<a class="tline" href="/en/trips/">See the trips<svg'],
     ['<figcaption class="meta nf__cap">Σφάλμα 404</figcaption>', '<figcaption class="meta nf__cap">Error 404</figcaption>'],
   ] },
+  /* ==================== /en/contact/ (Stage 12.4) ==================== */
+  { src: "contact/index.html", out: "en/contact/index.html", pairs: [
+    ...head("/contact/", "Επικοινωνία", "Contact",
+      "Επικοινωνία με το along.: γενικές ερωτήσεις και εκδήλωση ενδιαφέροντος για ταξίδια και δράσεις. Prototype.",
+      "Get in touch with along.: general enquiries and registering your interest in our trips and events. Prototype preview."),
+    ...chrome("contact", 3),
+    ['<a href="/contact/" aria-current="true" lang="el">ΕΛ</a><span aria-hidden="true">/</span><a href="/en/contact/" lang="en" hreflang="en" title="English version">EN</a>',
+     '<a href="/contact/" lang="el" hreflang="el" title="Ελληνική έκδοση">ΕΛ</a><span aria-hidden="true">/</span><a href="/en/contact/" aria-current="true" lang="en">EN</a>'],
+    ['<a class="btn btn--sm b-header__cta" href="#form" data-cf-head><span>Δήλωσε ενδιαφέρον</span>', '<a class="btn btn--sm b-header__cta" href="#form" data-cf-head><span>Register interest</span>'],
+    ['<a class="btn btn--light" href="/trips/#upcoming"><span>Επόμενο ταξίδι</span>', '<a class="btn btn--light" href="/en/trips/#upcoming"><span>Next trip</span>'],
+    /* 01 introduction */
+    ['<span class="b-eyebrow__dot" aria-hidden="true"></span>Επικοινωνία</p>', '<span class="b-eyebrow__dot" aria-hidden="true"></span>Contact</p>'],
+    ['<span class="ci-l"><span>κάθε διαδρομή</span></span> <span class="ci-l"><span>ξεκινά με μια</span></span> <span class="ci-l"><span class="b-nowrap">κουβέντα<span',
+     '<span class="ci-l"><span>every journey</span></span> <span class="ci-l"><span>begins with a</span></span> <span class="ci-l"><span class="b-nowrap">conversation<span'],
+    ['<p class="ci-copy">Έχεις κάποια απορία, ενδιαφέρεσαι για μια εμπειρία μας ή απλώς θέλεις να μας γνωρίσεις καλύτερα; Θα χαρούμε να ακούσουμε νέα σου.</p>',
+     '<p class="ci-copy">Have a question, interested in one of our experiences, or simply want to get to know us a little better? We’d love to hear from you.</p>'],
+    ['href="#form">Στείλε μήνυμα<svg', 'href="#form">Send us a message<svg'],
+    ['alt="Ομάδα ταξιδιωτών κάτω από μια ηλιόλουστη πέτρινη καμάρα στη μεδίνα του Μαρακές, ακούνε κάποιον από την παρέα να εξηγεί κάτι"',
+     'alt="A group of travellers under a sunlit stone archway in the medina of Marrakech, listening to one of the group explain something"'],
+    ['alt="Δύο φίλοι περπατούν δίπλα δίπλα κάτω από μία ομπρέλα σε μονοπάτι πάρκου στη Σλοβενία, μια βροχερή μέρα"',
+     'alt="Two friends walking side by side under one umbrella on a park path in Slovenia on a rainy day"'],
+    ['alt="Δύο φίλοι αγκαλιασμένοι γελάνε στο τραπέζι σε βραδινό δείπνο στο Μαρακές"', 'alt="Two friends with their arms around each other, laughing at the table over dinner in Marrakech"'],
+    ['alt="Κοινό τραπέζι με spritz, πίτσα και σαλάτα με μπουράτα, χέρια που απλώνονται για να μοιραστούν το φαγητό"',
+     'alt="A shared table with spritz, pizza and a burrata salad, hands reaching across to share the food"'],
+    /* 02 form + other ways to connect */
+    ['<span class="b-eyebrow__dot" aria-hidden="true"></span>Το μήνυμά σου</p>', '<span class="b-eyebrow__dot" aria-hidden="true"></span>Your message</p>'],
+    ['id="gt-title">θα χαρούμε να σε <span class="b-nowrap">γνωρίσουμε<span', 'id="gt-title">we’d love to hear <span class="b-nowrap">from you<span'],
+    ['<p class="gt-copy">Πες μας λίγα λόγια και θα επικοινωνήσουμε μαζί σου.</p>', '<p class="gt-copy">Tell us a little about yourself and we’ll be in touch.</p>'],
+    ['<span class="b-eyebrow__dot" aria-hidden="true"></span>Τρόποι επικοινωνίας</p>', '<span class="b-eyebrow__dot" aria-hidden="true"></span>Get in touch</p>'],
+    ['id="oc-title">πιο άμεσα, πιο <span class="b-nowrap">προσωπικά<span', 'id="oc-title">a more personal way <span class="b-nowrap">to connect<span'],
+    ['<span class="oc-k meta">Τηλέφωνο</span>', '<span class="oc-k meta">Phone</span>'],
+    ['<span class="oc-v">θα ανακοινωθεί σύντομα</span><span class="oc-tag meta">Preview · αναμένεται επιβεβαίωση</span>', '<span class="oc-v">coming soon</span><span class="oc-tag meta">Preview · awaiting confirmation</span>'],
+    ['<p class="cf-req meta" id="cf-req">Τα πεδία με την ένδειξη «υποχρεωτικό» χρειάζονται για να σου απαντήσουμε.</p>', '<p class="cf-req meta" id="cf-req">We need the fields marked “required” to reply to you.</p>'],
+    ['<legend class="cf-legend">Λόγος επικοινωνίας</legend>', '<legend class="cf-legend">Reason for contacting us</legend>'],
+    ['<span class="cf-chip__t">Γενική επικοινωνία</span>', '<span class="cf-chip__t">General enquiry</span>'],
+    ['<span class="cf-chip__t">Με ενδιαφέρει ένα ταξίδι</span>', '<span class="cf-chip__t">I’m interested in a trip</span>'],
+    ['<span class="cf-chip__t">Με ενδιαφέρει μια δράση</span>', '<span class="cf-chip__t">I’m interested in an event</span>'],
+    ['<span data-exp-legend>Επιλογή ταξιδιού</span>', '<span data-exp-legend>Select a trip</span>'],
+    ['<span class="cf-flag">υποχρεωτικό</span>', '<span class="cf-flag">required</span>', 3],
+    ['<span class="cf-flag" data-msg-flag>υποχρεωτικό</span>', '<span class="cf-flag" data-msg-flag>required</span>'],
+    ['<span class="cf-flag">προαιρετικό</span>', '<span class="cf-flag">optional</span>', 2],
+    ['<legend class="cf-legend">Αριθμός ατόμων ', '<legend class="cf-legend">Number of participants '],
+    ['for="cf-name">Ονοματεπώνυμο ', 'for="cf-name">Full name '],
+    ['for="cf-email">Email ', 'for="cf-email">Email address '],
+    ['for="cf-phone">Τηλέφωνο ', 'for="cf-phone">Phone number '],
+    ['for="cf-message">Μήνυμα ', 'for="cf-message">Your message '],
+    ['<p class="cf-note cf-note--booking" data-cf-booking hidden>Η εκδήλωση ενδιαφέροντος δεν αποτελεί κράτηση ούτε επιβεβαίωση συμμετοχής.</p>',
+     '<p class="cf-note cf-note--booking" data-cf-booking hidden>Registering your interest is not a booking or a confirmation of participation.</p>'],
+    ['<p class="cf-note">Χρησιμοποιούμε τα στοιχεία σου για να απαντήσουμε στο αίτημά σου και να επικοινωνήσουμε μαζί σου σχετικά με αυτό. Περισσότερες πληροφορίες θα βρεις στην <a class="cf-privacy" href="/privacy-policy/">Πολιτική Απορρήτου</a>.</p>',
+     '<p class="cf-note">We use your information to respond to your enquiry and contact you about it. For more information, please see our <a class="cf-privacy" href="/en/privacy-policy/">Privacy Policy</a>.</p>'],
+    ['<span data-cf-btn-label>Αποστολή μηνύματος</span>', '<span data-cf-btn-label>Send your message</span>'],
+    ['<span class="cf-demo__dot" aria-hidden="true"></span>Preview · δεν αποστέλλεται μήνυμα</p>', '<span class="cf-demo__dot" aria-hidden="true"></span>Preview · no message is sent</p>'],
+    /* 03 good to know */
+    ['<span class="b-eyebrow__dot" aria-hidden="true"></span>Χρήσιμες πληροφορίες</p>', '<span class="b-eyebrow__dot" aria-hidden="true"></span>Useful information</p>'],
+    ['id="gk-title" data-reveal style="--d:1">μήπως έχουμε ήδη την απάντηση;</h2>', 'id="gk-title" data-reveal style="--d:1">perhaps we already have the answer.</h2>'],
+    ['<p class="gk-copy" data-reveal style="--d:2">Συγκεντρώσαμε μερικές από τις πιο συχνές ερωτήσεις σχετικά με τα ταξίδια, τις δράσεις και τη συμμετοχή σου στις εμπειρίες μας.</p>',
+     '<p class="gk-copy" data-reveal style="--d:2">We’ve gathered some of the questions we’re asked most often about our trips, our events and taking part in our experiences.</p>'],
+    ['<a class="btn btn--light" href="/faq/"><span>Συχνές ερωτήσεις</span>', '<a class="btn btn--light" href="/en/faq/"><span>Frequently asked questions</span>'],
+    ['aria-label="Μερικές από τις συχνές ερωτήσεις"', 'aria-label="Some of our frequently asked questions"'],
+    ['<span class="gk-qt">Μπορώ να συμμετάσχω αν ταξιδεύω μόνος;</span>', '<span class="gk-qt">Can I join if I’m travelling on my own?</span>'],
+    ['<span class="gk-qt">Χρειάζεται να έχω καλή φυσική κατάσταση;</span>', '<span class="gk-qt">Do I need to be particularly fit?</span>'],
+    ['<span class="gk-qt">Πώς είναι ο ρυθμός των ταξιδιών σας;</span>', '<span class="gk-qt">What’s the pace of your trips like?</span>'],
+  ] },
+
+  /* ==================== /en/faq/ (Stage 12.4) — questions rendered from shared/faq.js → i18n.en ==================== */
+  { src: "faq/index.html", out: "en/faq/index.html", swap: [["<!-- faq:nav -->\n", "\n<!-- /faq:nav -->", FAQ_EN.nav], ["<!-- faq:body -->\n", "\n<!-- /faq:body -->", FAQ_EN.body]], pairs: [
+    ...head("/faq/", "Συχνές ερωτήσεις", "Frequently asked questions",
+      FAQ_DESC_EL,
+      "Answers to the most common questions about along. trips and events: how we travel, practical preparation and how to register your interest. Prototype preview."),
+    ...chrome("faq"),
+    ['<a href="/faq/" aria-current="true" lang="el">ΕΛ</a><span aria-hidden="true">/</span><a href="/en/faq/" lang="en" hreflang="en" title="English version">EN</a>',
+     '<a href="/faq/" lang="el" hreflang="el" title="Ελληνική έκδοση">ΕΛ</a><span aria-hidden="true">/</span><a href="/en/faq/" aria-current="true" lang="en">EN</a>'],
+    ['<a class="btn btn--sm b-header__cta" href="/contact/?type=trip"><span>Δήλωσε ενδιαφέρον</span>', '<a class="btn btn--sm b-header__cta" href="/en/contact/?type=trip"><span>Register interest</span>'],
+    ['<a class="btn btn--light" href="/trips/#upcoming"><span>Επόμενο ταξίδι</span>', '<a class="btn btn--light" href="/en/trips/#upcoming"><span>Next trip</span>'],
+    /* 01 introduction */
+    ['<span class="b-eyebrow__dot" aria-hidden="true"></span>Συχνές ερωτήσεις</p>', '<span class="b-eyebrow__dot" aria-hidden="true"></span>Frequently asked questions</p>'],
+    ['<span class="fi-l"><span>πριν ξεκινήσουμε</span></span> <span class="fi-l"><span class="b-nowrap">μαζί<span', '<span class="fi-l"><span>before we set off</span></span> <span class="fi-l"><span class="b-nowrap">together<span'],
+    ['<p class="fi-copy">Είναι φυσικό να έχεις απορίες πριν από μια νέα εμπειρία. Εδώ θα βρεις απαντήσεις που θα σε βοηθήσουν να γνωρίσεις καλύτερα τον τρόπο που ταξιδεύουμε και να κάνεις το επόμενο βήμα με μεγαλύτερη σιγουριά.</p>',
+     '<p class="fi-copy">It’s natural to have questions before trying something new. Here you’ll find answers to help you understand how we travel and take the next step with greater confidence.</p>'],
+    ['href="#questions">Δες τις ερωτήσεις<svg', 'href="#questions">See the questions<svg'],
+    ['alt="Το δάσος και οι κορυφές των Άλπεων της Σλοβενίας, καθαρά μέσα από τον φακό ενός ζευγαριού γυαλιών ηλίου"', 'alt="The forest and the peaks of the Slovenian Alps, seen clearly through the lens of a pair of sunglasses"'],
+    /* 02 questions */
+    ['<span class="b-eyebrow__dot" aria-hidden="true"></span>Οι απορίες σου</p>', '<span class="b-eyebrow__dot" aria-hidden="true"></span>Your questions</p>'],
+    ['id="fx-title">λίγο περισσότερη <span class="b-nowrap">σιγουριά<span', 'id="fx-title">a little more <span class="b-nowrap">peace of mind<span'],
+    ['<p class="fx-copy">Από την πρώτη σκέψη μέχρι τη στιγμή της αναχώρησης.</p>', '<p class="fx-copy">From the first thought of joining us to the moment we set off.</p>'],
+    ['aria-label="Θεματικές κατηγορίες ερωτήσεων"', 'aria-label="Question categories"'],
+    /* 03 closing */
+    ['alt="Δύο φίλοι περπατούν χέρι χέρι σε χωμάτινο μονοπάτι προς το δάσος, πίσω από την υπόλοιπη παρέα"', 'alt="Two friends walking hand in hand along a dirt path towards the forest, behind the rest of the group"'],
+    ['<span class="b-eyebrow__dot" aria-hidden="true"></span>Είμαστε εδώ για σένα</p>', '<span class="b-eyebrow__dot" aria-hidden="true"></span>We’re here for you</p>'],
+    ['id="fc-title">κάποιες ερωτήσεις αξίζουν μια <span class="b-nowrap">κουβέντα<span', 'id="fc-title">some questions are worth a <span class="b-nowrap">conversation<span'],
+    ['<p class="fc-copy">Δεν βρήκες αυτό που αναζητούσες; Κάθε άνθρωπος και κάθε εμπειρία είναι διαφορετικά. Μίλησέ μας για όσα σε απασχολούν και θα χαρούμε να σε βοηθήσουμε.</p>',
+     '<p class="fc-copy">If there’s anything else you’d like to know, we’d be happy to hear from you.</p>'],
+    ['<a class="btn fc-cta" href="/contact/"><span>Επικοινώνησε μαζί μας</span>', '<a class="btn fc-cta" href="/en/contact/"><span>Get in touch</span>'],
+  ] },
+
+  /* ==================== /en/participation-terms/ and /en/privacy-policy/ (Stage 12.4) — Legal Page Template ====================
+     The document body comes from tools/i18n/legal-en/{page}.html (faithful draft translation); the build checks that it keeps the
+     Greek structure exactly (same h2 ids, same order and number of headings, paragraphs, lists, pending notes and links). */
+  ...["participation-terms", "privacy-policy"].map((pg) => {
+    const T = pg === "participation-terms";
+    const n = T ? 15 : 17;
+    return { src: pg + "/index.html", out: "en/" + pg + "/index.html", legal: true,
+      swap: [['data-legal-body aria-labelledby="lg-title">\n', "  </article>", readFileSync(join(root, "tools/i18n/legal-en", pg + ".html"), "utf8")]], pairs: [
+      ...head("/" + pg + "/", T ? "Όροι συμμετοχής" : "Πολιτική απορρήτου", T ? "Participation terms" : "Privacy policy",
+        T ? "Οι όροι συμμετοχής στα ταξίδια και τις δράσεις του along.: εκδήλωση ενδιαφέροντος, επιβεβαίωση, κόστος, ακύρωση, ασφάλεια και επικοινωνία. Προσχέδιο."
+          : "Πώς το along. συλλέγει, χρησιμοποιεί και προστατεύει τα προσωπικά σου δεδομένα: υπεύθυνος επεξεργασίας, σκοποί, αποδέκτες, cookies και τα δικαιώματά σου. Προσχέδιο.",
+        T ? "The terms of participation in along. trips and events: expression of interest, booking confirmation, cost, cancellation, safety and contact. Draft."
+          : "How along. collects, uses and protects your personal data: data controller, purposes, recipients, cookies and your rights. Draft."),
+      ...chrome(pg),
+      ['<a href="/' + pg + '/" aria-current="true" lang="el">ΕΛ</a><span aria-hidden="true">/</span><a href="/en/' + pg + '/" lang="en" hreflang="en" title="English version">EN</a>',
+       '<a href="/' + pg + '/" lang="el" hreflang="el" title="Ελληνική έκδοση">ΕΛ</a><span aria-hidden="true">/</span><a href="/en/' + pg + '/" aria-current="true" lang="en">EN</a>'],
+      ['<a class="btn btn--sm b-header__cta" href="/contact/?type=trip"><span>Δήλωσε ενδιαφέρον</span>', '<a class="btn btn--sm b-header__cta" href="/en/contact/?type=trip"><span>Register interest</span>'],
+      ['<a class="btn btn--light" href="/trips/#upcoming"><span>Επόμενο ταξίδι</span>', '<a class="btn btn--light" href="/en/trips/#upcoming"><span>Next trip</span>'],
+      /* 01 introduction */
+      ...(T ? [
+        ['<span class="b-eyebrow__dot" aria-hidden="true"></span>Χρήσιμες πληροφορίες</p>', '<span class="b-eyebrow__dot" aria-hidden="true"></span>Useful information</p>'],
+        ['<span class="lg-l"><span>όροι</span></span> <span class="lg-l"><span class="b-nowrap">συμμετοχής<span', '<span class="lg-l"><span>participation</span></span> <span class="lg-l"><span class="b-nowrap">terms<span'],
+        ['<p class="lg-copy">Η βάση για κάθε όμορφη εμπειρία είναι η αμοιβαία εμπιστοσύνη. Εδώ θα βρεις τις βασικές πληροφορίες και τους όρους που αφορούν τη συμμετοχή σου στα ταξίδια και τις δράσεις μας.</p>',
+         '<p class="lg-copy">Every meaningful experience begins with mutual trust. Here you’ll find the essential information and terms relating to participation in our trips and events.</p>'],
+        ['<p><strong>Τα κείμενα αυτής της σελίδας είναι προσχέδιο προς έγκριση και νομικό έλεγχο.</strong> Δεν αποτελούν οριστικούς όρους συμμετοχής. Η τελική έκδοση και η ημερομηνία ισχύος της θα δημοσιευτούν μετά την έγκριση.</p>',
+         '<p><strong>The text on this page is a draft awaiting approval and legal review.</strong> It does not constitute final terms of participation. The final version and its effective date will be published after approval.</p>'],
+        ['<span class="b-nowrap">διευκρίνιση;</span>', '<span class="b-nowrap">clarification?</span>'],
+        ['id="lg-close-title">θέλεις κάποια ', 'id="lg-close-title">need any '],
+        ['<p class="lg-close__copy">Αν υπάρχει κάτι που θα ήθελες να συζητήσουμε σχετικά με τη συμμετοχή σου, μη διστάσεις να επικοινωνήσεις μαζί μας. Θέλουμε κάθε νέα εμπειρία να ξεκινά με σαφήνεια και εμπιστοσύνη.</p>',
+         '<p class="lg-close__copy">If there’s anything you’d like to talk through about your participation, please don’t hesitate to get in touch. We want every new experience to begin with clarity and trust.</p>'],
+        ['<a class="tline" href="/faq/">Συχνές ερωτήσεις<svg', '<a class="tline" href="/en/faq/">Frequently asked questions<svg'],
+        ['<span class="lg-toc__bar-t" data-legal-bar-t>Γενικές πληροφορίες</span>', '<span class="lg-toc__bar-t" data-legal-bar-t>General information</span>'],
+      ] : [
+        ['<span class="b-eyebrow__dot" aria-hidden="true"></span>Προστασία προσωπικών δεδομένων</p>', '<span class="b-eyebrow__dot" aria-hidden="true"></span>Personal data protection</p>'],
+        ['<span class="lg-l"><span>πολιτική</span></span> <span class="lg-l"><span class="b-nowrap">απορρήτου<span', '<span class="lg-l"><span>privacy</span></span> <span class="lg-l"><span class="b-nowrap">policy<span'],
+        ['<p class="lg-copy">Η εμπιστοσύνη σου έχει σημασία για εμάς. Σεβόμαστε την ιδιωτικότητά σου και θέλουμε να γνωρίζεις με σαφήνεια πώς συλλέγουμε, χρησιμοποιούμε και προστατεύουμε τα προσωπικά σου δεδομένα.</p>',
+         '<p class="lg-copy">Your trust matters to us. We respect your privacy and want you to understand how we collect, use and protect your personal data.</p>'],
+        ['<p><strong>Η Πολιτική Απορρήτου είναι προσχέδιο προς έγκριση και τεχνική και νομική επαλήθευση.</strong> Οι σημειωμένες εκκρεμότητες θα συμπληρωθούν πριν από την επίσημη δημοσίευση. Η τελική έκδοση και η ημερομηνία ισχύος της θα δημοσιευτούν μετά την έγκριση.</p>',
+         '<p><strong>This Privacy Policy is a draft awaiting approval and technical and legal verification.</strong> The pending items marked in the text will be completed before official publication. The final version and its effective date will be published after approval.</p>'],
+        ['id="lg-close-title">η εμπιστοσύνη ξεκινά <span class="b-nowrap">με τη διαφάνεια<span', 'id="lg-close-title">trust begins <span class="b-nowrap">with transparency<span'],
+        ['<p class="lg-close__copy">Αν έχεις κάποια απορία σχετικά με την προστασία των προσωπικών σου δεδομένων ή επιθυμείς να ασκήσεις κάποιο από τα δικαιώματά σου, μπορείς να επικοινωνήσεις μαζί μας.</p>',
+         '<p class="lg-close__copy">If you have any questions about the protection of your personal data, or would like to exercise any of your rights, you can contact us.</p>'],
+        ['<span class="lg-toc__bar-t" data-legal-bar-t>Υπεύθυνος επεξεργασίας προσωπικών δεδομένων</span>', '<span class="lg-toc__bar-t" data-legal-bar-t>Data controller</span>'],
+      ]),
+      /* template UI (EDITORIAL-COPY-SYSTEM §9b) */
+      ['<aside class="lg-facts" aria-label="Στοιχεία εγγράφου">', '<aside class="lg-facts" aria-label="Document details">'],
+      ['<dt class="meta">Κατάσταση</dt><dd><span class="lg-status">Προσχέδιο προς έγκριση</span>', '<dt class="meta">Status</dt><dd><span class="lg-status">Draft for approval</span>'],
+      ['<dt class="meta">Τελευταία ενημέρωση</dt><dd><time data-legal-updated datetime=""><span class="is-empty">Συμπληρώνεται κατά την έγκριση</span>', '<dt class="meta">Last updated</dt><dd><time data-legal-updated datetime=""><span class="is-empty">Added on approval</span>'],
+      ['<dt class="meta">Ενότητες</dt>', '<dt class="meta">Sections</dt>'],
+      ['<dt class="meta">Ανάγνωση</dt><dd data-legal-read>περίπου ' + (T ? 7 : 10) + ' λεπτά</dd>', '<dt class="meta">Reading time</dt><dd data-legal-read>about ' + (T ? 7 : 11) + ' minutes</dd>'],
+      ['stroke-linejoin="round"/></svg>Εκτύπωση</button>', 'stroke-linejoin="round"/></svg>Print</button>'],
+      ['<p class="meta lg-draft__tag">Προσχέδιο</p>', '<p class="meta lg-draft__tag">Draft</p>'],
+      ['<nav class="lg-toc" aria-label="Περιεχόμενα" data-legal-toc hidden>', '<nav class="lg-toc" aria-label="Contents" data-legal-toc hidden>'],
+      ['id="lg-toc-label">Περιεχόμενα</p>', 'id="lg-toc-label">Contents</p>'],
+      ['<span class="meta lg-toc__bar-k">Περιεχόμενα<svg', '<span class="meta lg-toc__bar-k">Contents<svg'],
+      ['<p class="lg-end meta">Προσχέδιο προς έγκριση · Τελευταία ενημέρωση: συμπληρώνεται κατά την έγκριση</p>', '<p class="lg-end meta">Draft for approval · Last updated: added on approval</p>'],
+      ['<span class="b-eyebrow__dot" aria-hidden="true"></span>Στη διάθεσή σου</p>', '<span class="b-eyebrow__dot" aria-hidden="true"></span>We’re here to help</p>'],
+      ['<a class="btn" href="/contact/"><span>Επικοινώνησε μαζί μας</span>', '<a class="btn" href="/en/contact/"><span>Get in touch</span>'],
+    ] };
+  }),
 ];
 
 let failed = false;
 for (const page of PAGES) {
   let html = readFileSync(join(root, page.src), "utf8");
+  /* Stage 12.4: blocks replaced as a whole (FAQ markup from the data; legal document bodies), before the pairs */
+  for (const [a, z, content] of page.swap || []) {
+    const i = html.indexOf(a), j = i < 0 ? -1 : html.indexOf(z, i + a.length);
+    if (i < 0 || j < 0) { console.error(`✗ ${page.src}: swap markers not found: ${a.trim()}`); failed = true; continue; }
+    if (page.legal) {
+      const shape = (t) => (t.match(/<(\w+)(?:\s+(?:id|class)="[^"]*")?/g) || []).join(" ");
+      if (shape(html.slice(i + a.length, j)) !== shape(content)) { console.error(`✗ ${page.src}: the English body no longer matches the Greek structure (headings, ids, paragraphs, lists, links)`); failed = true; continue; }
+    }
+    html = html.slice(0, i + a.length) + content.trim() + "\n" + html.slice(j);
+  }
   for (const [el, en, n = 1] of page.pairs) {
     const count = el instanceof RegExp ? (html.match(el.global ? el : new RegExp(el.source, "g")) || []).length : html.split(el).length - 1;
     if (count !== n) { console.error(`✗ ${page.src}: expected ${n}, found ${count}:\n  ${String(el).slice(0, 150)}`); failed = true; continue; }
     html = el instanceof RegExp ? html.replace(el, en) : html.split(el).join(en);
   }
+  html = resolveRoutes(html);
   html = html.replace("<!DOCTYPE html>", `<!DOCTYPE html>\n<!-- GENERATED from ${page.src} by tools/i18n/build-pages-en.mjs (Stage 12.2). Edit the Greek template or the pairs, then rebuild. -->`);
   /* no Greek text may reach the English page (the ΕΛ switcher label and its title are the only exceptions) */
   const left = html.replace(/>ΕΛ</g, "><").replace(/title="Ελληνική έκδοση"/g, "")

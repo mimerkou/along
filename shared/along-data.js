@@ -109,13 +109,11 @@ window.AlongData = (function () {
   }
   /* the one place that builds the participation URL: /contact/?type=trip&experience={slug} (slug = stable identifier) */
   function contactQuery(x) { return "?type=" + (x.type === "event" ? "event" : "trip") + "&experience=" + encodeURIComponent(x.slug); }
-  function contactUrl(x) { return "/contact/" + contactQuery(x); }
-  /* the participation link as attributes. English: /en/contact/ is not live yet, so the link goes to the footer contact
-     column and carries the route + experience context; shared/i18n.js switches it on when /en/contact/ ships. */
+  /* Stage 12.4: /en/contact/ is live, so English pages link to it directly (same query, same experience context) */
+  function contactUrl(x) { return (EN ? "/en" : "") + "/contact/" + contactQuery(x); }
   function contactAttrs(x, q) {
     var query = x ? contactQuery(x) : (q || "");
-    if (!EN) return 'href="/contact/' + query.replace(/&/g, "&amp;") + '"';
-    return 'href="#contact" data-route="/contact/" data-query="' + query.replace(/&/g, "&amp;") + '"';
+    return 'href="' + (EN ? "/en" : "") + "/contact/" + query.replace(/&/g, "&amp;") + '"';
   }
   function bySlug(slug) { for (var i = 0; i < ALL.length; i++) if (ALL[i].slug === slug && ALL[i].status === "publish") return ALL[i]; return null; }
 

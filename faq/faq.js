@@ -13,7 +13,7 @@
   /* ---------- 1. Data → markup ---------- */
   var R = window.AlongFaqRender, CATS = window.ALONG_FAQ_CATEGORIES, ITEMS = window.ALONG_FAQ;
   if (R && Array.isArray(CATS) && Array.isArray(ITEMS) && R.signature(CATS, ITEMS) !== body.getAttribute("data-fx-sig")) {
-    var out = R.render(CATS, ITEMS);
+    var out = R.render(CATS, ITEMS, document.documentElement.lang); /* Stage 12.4: same data, page language */
     navList.innerHTML = out.nav; body.innerHTML = out.body; body.setAttribute("data-fx-sig", out.sig);
     if (!out.count) { sec.hidden = true; return; }
   }

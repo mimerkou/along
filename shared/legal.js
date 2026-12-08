@@ -6,6 +6,7 @@
 (function () {
   "use strict";
   var rm = document.documentElement.classList.contains("rm");
+  var EN = document.documentElement.lang === "en"; /* Stage 12.4: /en/participation-terms/, /en/privacy-policy/ */
   var body = document.querySelector("[data-legal-body]"), toc = document.querySelector("[data-legal-toc]");
   if (!body) return;
 
@@ -22,7 +23,7 @@
   var n = heads.length;
   document.querySelectorAll("[data-legal-count]").forEach(function (el) { el.textContent = n; });
   var words = (body.textContent || "").trim().split(/\s+/).length;
-  document.querySelectorAll("[data-legal-read]").forEach(function (el) { el.textContent = "περίπου " + Math.max(1, Math.round(words / 200)) + " λεπτά"; });
+  document.querySelectorAll("[data-legal-read]").forEach(function (el) { var m = Math.max(1, Math.round(words / 200)); el.textContent = EN ? "about " + m + (m === 1 ? " minute" : " minutes") : "περίπου " + m + " λεπτά"; });
 
   var list, links = [], barN, barT, barBtn, count;
   if (toc && n) {

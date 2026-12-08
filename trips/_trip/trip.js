@@ -87,8 +87,7 @@
   /* ---------- Lifecycle ---------- */
   var st = D.state(x, T.asof), done = st === "completed", open = D.interestOpen(x, T.asof);
   var authentic = (x.gallery || []).length > 0;
-  var formHref = D.contactUrl(x); /* /contact/?type=trip|event&experience={slug} (Stage 10) */
-  /* English: /en/contact/ is not live yet → footer contact column, with route + experience context kept (D.contactAttrs) */
+  var formHref = D.contactUrl(x); /* /contact/?type=trip|event&experience={slug} (Stage 10) · English: /en/contact/… (Stage 12.4) */
   function ctaInterest(cls) {
     return '<a class="btn ' + (cls || "") + '" ' + D.contactAttrs(x) + '><span>' + TL("Δήλωσε ενδιαφέρον", "Register interest") + '</span><span class="btn__dot" aria-hidden="true"></span></a>';
   }
@@ -265,8 +264,7 @@
   /* EN option: shared/i18n.js (active only once /en/trips/{slug}/ exists) */
   var hc = document.querySelector("[data-head-cta]");
   if (hc && !open) { hc.href = K.upcoming; hc.querySelector("span").textContent = K.nextLabel; }
-  else if (hc && !EN) hc.href = formHref;
-  else if (hc) { hc.setAttribute("href", "#contact"); hc.setAttribute("data-route", "/contact/"); hc.setAttribute("data-query", formHref.replace("/contact/", "")); }
+  else if (hc) hc.href = formHref;
 
   /* ---------- Gallery: view all + lightbox ---------- */
   var gRoot = root.querySelector("[data-gallery]");

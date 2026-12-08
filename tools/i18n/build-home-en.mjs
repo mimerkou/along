@@ -10,6 +10,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { resolveRoutes } from "./resolve-routes.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const ORIGIN = "https://along-travel.netlify.app"; /* preview origin, replaced by the production domain at launch */
@@ -199,6 +200,7 @@ for (const [el, en, n = 1] of PAIRS) {
 /* shared assets: absolute paths so /en/ loads the same files (no copies) */
 html = html.replace(/(\s(?:src|href|poster)=")(?!\/|https?:|#|mailto:|tel:)((?:shared\/|b\.css|b\.js)[^"]*)"/g, '$1/$2"')
            .replace(/(srcset="|imagesrcset="|,\s*)(shared\/)/g, "$1/$2");
+html = resolveRoutes(html); /* Stage 12.4: English contact, FAQ and legal pages are live */
 html = html.replace("<!DOCTYPE html>", "<!DOCTYPE html>\n<!-- GENERATED from index.html by tools/i18n/build-home-en.mjs (Stage 12.1). Edit the Greek template or the pairs, then rebuild. -->");
 
 /* no Greek text may reach the English page (the ΕΛ switcher label and its title are the only exceptions) */

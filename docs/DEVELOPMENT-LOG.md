@@ -724,3 +724,15 @@
 - Σημείωση: δεν υπάρχει Design System doc για το along. στο repo (το DESIGN-SYSTEM.md των project files είναι του Soma), ο κανόνας τεκμηριώνεται εδώ και στο `b.css`.
 - Pending: `/en/contact/`, `/en/faq/`, legal EN (12.4)· έγκριση αγγλικών κειμένων· Final QA.
 
+## Stage 12.4 — Αγγλικά Επικοινωνία, FAQ & νομικές σελίδες (2026-12-08)
+
+- Νέες σελίδες `/en/contact/`, `/en/faq/`, `/en/participation-terms/`, `/en/privacy-policy/` από τα ελληνικά templates (`node tools/i18n/build-pages-en.mjs`). Ίδια CSS/JS/media/animations. Copy στο `EDITORIAL-COPY-SYSTEM.md` §2e.
+- Φόρμα: ίδιο `contact.js` με `L(el, en)` (labels, validation, notices, demo state, θέμα μηνύματος). Εμπειρίες από το ίδιο `AlongData` (αγγλικοί τίτλοι, ίδια ids, ίδιοι κανόνες διαθεσιμότητας). Παραμένει preview: κανένα «επιτυχές» μήνυμα, μόνο Demo.
+- Context: `/en/contact/?type=trip|event&experience={id}` προεπιλέγει την εμπειρία· ο switcher ακολουθεί και την επιλογή μέσα στη φόρμα (μόνο type + id, ποτέ τιμές πεδίων).
+- FAQ: `i18n.en` στις 5 υπόλοιπες ερωτήσεις και στις 3 κατηγορίες, `faq-render.js` αποδίδει ανά γλώσσα. Αρχική, Επικοινωνία και FAQ διαβάζουν την ίδια εγγραφή.
+- Νομικά: σώματα σε `tools/i18n/legal-en/`, το build σταματά αν η δομή (h2 ids, παράγραφοι, λίστες, εκκρεμότητες, links) διαφέρει από το ελληνικό. Παραμένουν προσχέδια, χωρίς ημερομηνία. `legal.js`: «about N minutes».
+- Links: `LIVE_EN` + όλα τα ζεύγη· τα προσωρινά fallbacks (`#contact`, `#footer-info`, σημειώματα) αντικαταστάθηκαν με πραγματικά `/en/…` links στο build (`resolve-routes.mjs`) και στα `contactAttrs`/`trip.js`. Together/Stories: ένα «Come along» → `/en/contact/`.
+- Ελληνικές contact/faq/legal: canonical, hreflang el/en/x-default, og:url/locale:alternate, ενεργό EN στον switcher. noindex παραμένει.
+- Checks (τοπικά, Playwright 1440/768/390): 12 EN σελίδες χωρίς ελληνικό κείμενο/alt/aria, overflow ή console errors· φόρμα (conditional πεδία, προεπιλογή, μη διαθέσιμο/άκυρο id, validation, demo), switcher με context, accordions/deep link, TOC/scroll spy/offset, CTAs σε όλες τις EN σελίδες. Ελληνικές 13 σελίδες: ίδιο κείμενο, ύψος και links με πριν.
+- Pending: έγκριση αγγλικών κειμένων· νομικός έλεγχος (EL+EN)· email επικοινωνίας· Final QA.
+

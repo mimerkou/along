@@ -39,4 +39,4 @@
 - `main[data-legal-status]` από `draft` σε `approved`: «Ισχύουσα έκδοση», αφαιρείται η ειδοποίηση «Προσχέδιο» και η γραμμή τέλους εγγράφου. Ανεξάρτητη κατάσταση από τους Όρους συμμετοχής.
 - Συμπλήρωση `<time data-legal-updated datetime="YYYY-MM-DD">` (στοιχεία εγγράφου και τέλος εγγράφου).
 - Αφαίρεση όλων των `p.lg-pending` αφού αντικατασταθούν με το εγκεκριμένο κείμενο.
-- WordPress: ίδιο `page-legal.php` με τους Όρους, πεδία eyebrow / title / intro / legal_status / last_updated / closing, περιεχόμενο σε core Heading (HTML anchor) + Paragraph + List. EN: /en/privacy-policy/ μετά την έγκριση.
+- WordPress: ίδιο `page-legal.php` με τους Όρους, πεδία eyebrow / title / intro / legal_status / last_updated / closing, περιεχόμενο σε core Heading (HTML anchor) + Paragraph + List. EN: /en/privacy-policy/ υλοποιήθηκε στο Stage 12.4 ως μετάφραση του προσχεδίου (`tools/i18n/legal-en/privacy-policy.html`), με τις ίδιες εκκρεμότητες (Pending)· ενημερώνεται μαζί με το ελληνικό.

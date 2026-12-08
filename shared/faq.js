@@ -17,12 +17,17 @@
    WordPress mapping (future): CPT "faq" → question (title), answer (content, links inline in the editor),
    order (menu_order), showOnHomepage (ACF true/false), status (post_status), category (taxonomy
    "faq_category": name, slug, term order, ACF "short" label), categoryOrder (ACF number).
-   EN (Stage 12.1): same ids and order, translated fields in i18n.en { question, answer } (homepage five so far;
-   the rest and the category labels follow with /en/faq/ in Stage 12.2). WordPress: WPML / Polylang translation of each post. */
+   EN (Stage 12.1, completed in 12.4): same ids, order, category, status and homepage flag; translated fields in
+   i18n.en { question, answer, links } and, for categories, i18n.en { label, short }. The English homepage, /en/contact/
+   and /en/faq/ read the same entries, so a question has one English wording everywhere. English links point to /en/ pages.
+   WordPress: WPML / Polylang translation of each post and term. */
 window.ALONG_FAQ_CATEGORIES = [
-  { id: "experience", label: "Η εμπειρία του along.", short: "Η εμπειρία", order: 1 },
-  { id: "practical", label: "Προετοιμασία & πρακτικά", short: "Πρακτικά", order: 2 },
-  { id: "joining", label: "Ενδιαφέρον & συμμετοχή", short: "Συμμετοχή", order: 3 }
+  { id: "experience", label: "Η εμπειρία του along.", short: "Η εμπειρία", order: 1,
+    i18n: { en: { label: "The along. experience", short: "The experience" } } },
+  { id: "practical", label: "Προετοιμασία & πρακτικά", short: "Πρακτικά", order: 2,
+    i18n: { en: { label: "Preparation & practical information", short: "Practical" } } },
+  { id: "joining", label: "Ενδιαφέρον & συμμετοχή", short: "Συμμετοχή", order: 3,
+    i18n: { en: { label: "Enquiries & participation", short: "Participation" } } }
 ];
 
 window.ALONG_FAQ = [
@@ -70,7 +75,8 @@ window.ALONG_FAQ = [
     category: "joining", categoryOrder: 1,
     links: [{ text: "φόρμα εκδήλωσης ενδιαφέροντος", href: "/contact/?type=trip" }],
     i18n: { en: { question: "How do I register my interest?",
-      answer: "Choose the trip or event you’d like to join and fill in the interest form. We’ll get in touch about the next steps." } }
+      answer: "Choose the trip or event you’d like to join and fill in the interest form. We’ll get in touch about the next steps.",
+      links: [{ text: "interest form", href: "/en/contact/?type=trip" }] } }
   },
   {
     id: "trips-events",
@@ -78,7 +84,10 @@ window.ALONG_FAQ = [
     answer: "Τα ταξίδια μάς οδηγούν σε νέους προορισμούς, στην Ελλάδα και στο εξωτερικό, συνδυάζοντας την εξερεύνηση με ξεχωριστές εμπειρίες. Οι δράσεις είναι μικρότερες αποδράσεις ή αυτόνομες δραστηριότητες, που μας δίνουν την ευκαιρία να ξεφύγουμε από την καθημερινότητα και να συναντηθούμε πιο συχνά.",
     order: 6, showOnHomepage: false, status: "publish",
     category: "experience", categoryOrder: 3,
-    links: [{ text: "Τα ταξίδια", href: "/trips/" }, { text: "Οι δράσεις", href: "/events/" }]
+    links: [{ text: "Τα ταξίδια", href: "/trips/" }, { text: "Οι δράσεις", href: "/events/" }],
+    i18n: { en: { question: "What’s the difference between trips and events?",
+      answer: "Trips take us to new destinations, in Greece and abroad, combining exploration with distinctive experiences. Events are shorter escapes or stand-alone activities that give us the chance to step away from everyday life and get together more often.",
+      links: [{ text: "Trips", href: "/en/trips/" }, { text: "Events", href: "/en/events/" }] } }
   },
   {
     id: "activities",
@@ -86,7 +95,10 @@ window.ALONG_FAQ = [
     answer: "Κάθε εμπειρία έχει τον δικό της χαρακτήρα. Εάν κάποια δραστηριότητα δεν σου ταιριάζει, μπορείς να επικοινωνήσεις μαζί μας πριν δηλώσεις συμμετοχή, ώστε να συζητήσουμε τις δυνατότητες που προσφέρει το συγκεκριμένο ταξίδι ή η δράση.",
     order: 7, showOnHomepage: false, status: "publish",
     category: "experience", categoryOrder: 4,
-    links: [{ text: "επικοινωνήσεις μαζί μας", href: "/contact/" }]
+    links: [{ text: "επικοινωνήσεις μαζί μας", href: "/contact/" }],
+    i18n: { en: { question: "Do I have to take part in every activity?",
+      answer: "Every experience has its own character. If an activity doesn’t feel right for you, you can get in touch with us before you confirm your participation, so we can talk through the options that particular trip or event offers.",
+      links: [{ text: "get in touch with us", href: "/en/contact/" }] } }
   },
   {
     id: "equipment",
@@ -94,14 +106,19 @@ window.ALONG_FAQ = [
     answer: "Οι ανάγκες διαφέρουν ανάλογα με τον προορισμό και τις δραστηριότητες. Όπου απαιτείται συγκεκριμένος εξοπλισμός ή προηγούμενη εμπειρία, θα βρίσκεις σχετικές πληροφορίες στη σελίδα της εμπειρίας. Αν έχεις κάποια αμφιβολία, μπορείς πάντα να επικοινωνήσεις μαζί μας.",
     order: 8, showOnHomepage: false, status: "publish",
     category: "practical", categoryOrder: 3,
-    links: [{ text: "επικοινωνήσεις μαζί μας", href: "/contact/" }]
+    links: [{ text: "επικοινωνήσεις μαζί μας", href: "/contact/" }],
+    i18n: { en: { question: "Do I need special equipment or previous experience?",
+      answer: "It depends on the destination and the activities. Where specific equipment or previous experience is needed, you’ll find the details on the experience’s page. If you’re unsure about anything, you can always get in touch with us.",
+      links: [{ text: "get in touch with us", href: "/en/contact/" }] } }
   },
   {
     id: "confirmation",
     question: "Η εκδήλωση ενδιαφέροντος σημαίνει ότι έχω εξασφαλίσει τη θέση μου;",
     answer: "Όχι. Η εκδήλωση ενδιαφέροντος είναι το πρώτο βήμα για να έρθουμε σε επικοινωνία. Η διαθεσιμότητα, οι λεπτομέρειες και η διαδικασία επιβεβαίωσης της συμμετοχής σου θα διευκρινιστούν στη συνέχεια.",
     order: 9, showOnHomepage: false, status: "publish",
-    category: "joining", categoryOrder: 2
+    category: "joining", categoryOrder: 2,
+    i18n: { en: { question: "Does registering my interest mean my place is secured?",
+      answer: "No. Registering your interest is the first step in getting in touch. Availability, the details and the process for confirming your participation will be clarified after that." } }
   },
   {
     id: "updates",
@@ -113,7 +130,14 @@ window.ALONG_FAQ = [
       { text: "Ταξίδια", href: "/trips/" }, { text: "Δράσεις", href: "/events/" },
       { text: "Instagram", href: "https://www.instagram.com/soma.retreatlab/", external: true },
       { text: "Επικοινωνία", href: "/contact/" }
-    ]
+    ],
+    i18n: { en: { question: "How can I stay up to date with upcoming experiences?",
+      answer: "You can visit the Trips and Events sections of our website or follow us on Instagram. If you’re interested in a future experience, you can also send us a message through our Contact page.",
+      links: [
+        { text: "Trips", href: "/en/trips/" }, { text: "Events", href: "/en/events/" },
+        { text: "Instagram", href: "https://www.instagram.com/soma.retreatlab/", external: true },
+        { text: "Contact", href: "/en/contact/" }
+      ] } }
   }
 ];
 

@@ -7,6 +7,8 @@
      /contact/?type=trip|event&experience={slug}   (slug = stable, language-independent identifier)
      experience=future → «Ενδιαφέρομαι για μελλοντικά ταξίδια / δράσεις»
    Review aids: ?asof=YYYY-MM-DD (pretend today), ?demo=error (the error state of a failed send).
+   Stage 12.4 · bilingual: /en/contact/ runs this same file. Copy through L(greek, english); experiences come already
+   localised from AlongData (English titles, places, dates; untranslated entries never appear); FAQ through i18n.en.
    Privacy: no field value is ever written to localStorage, cookies or the URL. */
 (function () {
   "use strict";
@@ -14,6 +16,7 @@
   var form = document.querySelector("[data-cf]");
   if (!form || !D) return;
 
+  var EN = D.lang === "en", L = function (el, en) { return EN ? en : el; }, P0 = EN ? "/en" : "";
   var M = "/shared/media/";
   var RM = document.documentElement.classList.contains("rm");
   var q = new URLSearchParams(location.search);
@@ -21,7 +24,14 @@
   var DEMO_ERROR = q.get("demo") === "error";
   var PATH_SVG = '<svg viewBox="0 0 40 16" aria-hidden="true"><path d="M1 13 C 10 13, 12 3, 20 3 S 30 13, 39 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="1 4" stroke-linecap="round"/><circle cx="39" cy="9" r="2.4" fill="currentColor"/></svg>';
 
-  var K = {
+  var K = EN ? {
+    trip: { legend: "Select a trip", future: "I’m interested in future trips", futureMeta: "No specific destination or date",
+      empty: "There are no trips open for enquiries right now. Let us know you’re interested in the next ones.", kind: "Trip",
+      need: "Choose a trip, or “I’m interested in future trips”.", subject: "Trip enquiry", subjectFuture: "Interest in future trips", art: "The trip" },
+    event: { legend: "Select an event", future: "I’m interested in future events", futureMeta: "No specific event or date",
+      empty: "There are no events open for enquiries right now. Let us know you’re interested in the next ones.", kind: "Event",
+      need: "Choose an event, or “I’m interested in future events”.", subject: "Event enquiry", subjectFuture: "Interest in future events", art: "The event" }
+  } : {
     trip: { legend: "Επιλογή ταξιδιού", future: "Ενδιαφέρομαι για μελλοντικά ταξίδια", futureMeta: "Χωρίς συγκεκριμένο προορισμό ή ημερομηνία",
       empty: "Αυτή τη στιγμή δεν υπάρχει ταξίδι ανοιχτό για αιτήματα. Πες μας ότι σε ενδιαφέρουν τα επόμενα.", kind: "Ταξίδι",
       need: "Διάλεξε ένα ταξίδι ή «Ενδιαφέρομαι για μελλοντικά ταξίδια».", subject: "Ενδιαφέρον για ταξίδι", subjectFuture: "Ενδιαφέρον για μελλοντικά ταξίδια", art: "Το ταξίδι" },
@@ -29,9 +39,11 @@
       empty: "Αυτή τη στιγμή δεν υπάρχει δράση ανοιχτή για αιτήματα. Πες μας ότι σε ενδιαφέρουν οι επόμενες.", kind: "Δράση",
       need: "Διάλεξε μια δράση ή «Ενδιαφέρομαι για μελλοντικές δράσεις».", subject: "Ενδιαφέρον για δράση", subjectFuture: "Ενδιαφέρον για μελλοντικές δράσεις", art: "Η δράση" }
   };
-  var REASON = { general: "Γενική επικοινωνία", trip: "Με ενδιαφέρει ένα ταξίδι", event: "Με ενδιαφέρει μια δράση" };
+  var REASON = EN ? { general: "General enquiry", trip: "I’m interested in a trip", event: "I’m interested in an event" }
+    : { general: "Γενική επικοινωνία", trip: "Με ενδιαφέρει ένα ταξίδι", event: "Με ενδιαφέρει μια δράση" };
   /* why an experience asked for in the URL cannot be chosen (copy only; the decision is AlongData's) */
-  var WHY = { completed: "έχει ολοκληρωθεί", ongoing: "βρίσκεται ήδη σε εξέλιξη", cancelled: "ακυρώθηκε", postponed: "αναβλήθηκε και δεν δέχεται αιτήματα αυτή τη στιγμή", full: "δεν δέχεται πλέον αιτήματα συμμετοχής" };
+  var WHY = EN ? { completed: "has already taken place", ongoing: "is already under way", cancelled: "has been cancelled", postponed: "has been postponed and is not taking enquiries at the moment", full: "is no longer taking participation requests" }
+    : { completed: "έχει ολοκληρωθεί", ongoing: "βρίσκεται ήδη σε εξέλιξη", cancelled: "ακυρώθηκε", postponed: "αναβλήθηκε και δεν δέχεται αιτήματα αυτή τη στιγμή", full: "δεν δέχεται πλέον αιτήματα συμμετοχής" };
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var cond = $("[data-cf-cond]"), condIn = $(".cf-cond__in"), list = $("[data-exp-list]"), legend = $("[data-exp-legend]");
@@ -83,11 +95,28 @@
     booking.hidden = !interest;
     /* general → message required; interest → message optional */
     F.message.required = !interest;
-    var flag = interest ? "προαιρετικό" : "υποχρεωτικό";
+    var flag = interest ? L("προαιρετικό", "optional") : L("υποχρεωτικό", "required");
     if (msgFlag.textContent !== flag) { msgFlag.textContent = flag; msgFlag.classList.remove("is-swap"); void msgFlag.offsetWidth; msgFlag.classList.add("is-swap"); }
     if (!interest) { clearError("experience"); }
     if (submitted || $(".cf-field.is-invalid[data-field=message]")) validateField("message");
     updateTicket();
+    syncLang();
+  }
+
+  /* ---------- Language switcher keeps the chosen experience (type + experience id only; never a field value).
+     shared/i18n.js writes the switcher once from the URL; this keeps it current while the visitor chooses. ---------- */
+  function syncLang() {
+    var other = document.querySelectorAll('.lang a[lang="' + (EN ? "el" : "en") + '"][href]');
+    if (!other.length) return;
+    var p = new URLSearchParams(location.search), exp = reason === "general" ? "" : radio("experience");
+    p.delete("type"); p.delete("experience");
+    if (reason !== "general") {
+      p.set("type", reason);
+      if (/^future-/.test(exp)) p.set("experience", "future");
+      else if (expById(exp)) p.set("experience", exp);
+    }
+    var qs = p.toString(), to = (EN ? "" : "/en") + "/contact/" + (qs ? "?" + qs : "");
+    other.forEach(function (a) { a.setAttribute("href", to); });
   }
 
   /* ---------- Context ticket: title and dates of the chosen experience ---------- */
@@ -97,7 +126,7 @@
     if (ticket.dataset.slug === x.slug && !ticket.hidden) return;
     ticket.dataset.slug = x.slug;
     ticket.innerHTML = '<span class="cf-ticket__img"><img src="' + M + esc(x.image) + '-800.webp" alt="" decoding="async"></span>' +
-      '<div class="cf-ticket__body"><p class="cf-ticket__k meta">Δηλώνεις ενδιαφέρον για</p><p class="cf-ticket__t">' + esc(x.title) + "</p>" +
+      '<div class="cf-ticket__body"><p class="cf-ticket__k meta">' + L("Δηλώνεις ενδιαφέρον για", "You’re registering interest in") + '</p><p class="cf-ticket__t">' + esc(x.title) + "</p>" +
       '<p class="cf-ticket__m"><span>' + K[x.type].kind + "</span><span>" + esc(D.range(x)) + "</span><span>" + esc(D.duration(x)) + "</span></p></div>";
     ticket.hidden = false;
     ticket.classList.remove("is-new"); void ticket.offsetWidth; ticket.classList.add("is-new");
@@ -105,7 +134,7 @@
 
   function showNotice(title, text) {
     notice.innerHTML = '<span class="cf-notice__dot" aria-hidden="true">!</span><div><p class="cf-notice__t">' + title + '</p><p class="cf-notice__c">' + text + "</p>" +
-      '<p class="cf-notice__act"><a class="tline" href="#cf-exp-list" data-notice="pick">Δες τις διαθέσιμες επιλογές</a><a class="tline" href="#form" data-notice="general">Γενική επικοινωνία</a></p></div>';
+      '<p class="cf-notice__act"><a class="tline" href="#cf-exp-list" data-notice="pick">' + L("Δες τις διαθέσιμες επιλογές", "See the available options") + '</a><a class="tline" href="#form" data-notice="general">' + REASON.general + '</a></p></div>';
     notice.hidden = false;
   }
   notice.addEventListener("click", function (e) {
@@ -119,11 +148,11 @@
   /* ---------- Validation ---------- */
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   function rules(key) {
-    if (key === "name") { var n = F.name.value.trim(); return n.length >= 2 ? "" : "Γράψε το ονοματεπώνυμό σου."; }
-    if (key === "email") { var e = F.email.value.trim(); if (!e) return "Γράψε το email σου, για να σου απαντήσουμε."; return EMAIL.test(e) ? "" : "Το email δεν μοιάζει σωστό. Έλεγξέ το, π.χ. onoma@example.com."; }
-    if (key === "phone") { var p = F.phone.value.trim(); if (!p) return ""; var digits = p.replace(/\D/g, ""); return (/^[+\d][\d\s().-]*$/.test(p) && digits.length >= 7 && digits.length <= 15) ? "" : "Ο αριθμός δεν μοιάζει σωστός. Μπορείς και να τον αφήσεις κενό."; }
+    if (key === "name") { var n = F.name.value.trim(); return n.length >= 2 ? "" : L("Γράψε το ονοματεπώνυμό σου.", "Please enter your full name."); }
+    if (key === "email") { var e = F.email.value.trim(); if (!e) return L("Γράψε το email σου, για να σου απαντήσουμε.", "Please enter your email address so we can reply."); return EMAIL.test(e) ? "" : L("Το email δεν μοιάζει σωστό. Έλεγξέ το, π.χ. onoma@example.com.", "That email address doesn’t look quite right. Please check it, e.g. name@example.com."); }
+    if (key === "phone") { var p = F.phone.value.trim(); if (!p) return ""; var digits = p.replace(/\D/g, ""); return (/^[+\d][\d\s().-]*$/.test(p) && digits.length >= 7 && digits.length <= 15) ? "" : L("Ο αριθμός δεν μοιάζει σωστός. Μπορείς και να τον αφήσεις κενό.", "That number doesn’t look quite right. You can also leave it blank."); }
     if (key === "experience") { return reason === "general" || radio("experience") ? "" : K[reason].need; }
-    if (key === "message") { return reason !== "general" || F.message.value.trim().length >= 2 ? "" : "Γράψε μας λίγα λόγια για το τι θα ήθελες να μάθεις."; }
+    if (key === "message") { return reason !== "general" || F.message.value.trim().length >= 2 ? "" : L("Γράψε μας λίγα λόγια για το τι θα ήθελες να μάθεις.", "Please write a few words about what you’d like to know."); }
     return "";
   }
   function box(key) { return form.querySelector('[data-field="' + key + '"]'); }
@@ -138,7 +167,7 @@
   function clearError(key) { setError(key, ""); }
   function validateField(key) { var m = rules(key); setError(key, m); return m; }
   var ORDER = ["experience", "name", "email", "phone", "message"];
-  var LABEL = { experience: function () { return K[reason] ? K[reason].legend : ""; }, name: "Ονοματεπώνυμο", email: "Email", phone: "Τηλέφωνο", message: "Μήνυμα" };
+  var LABEL = { experience: function () { return K[reason] ? K[reason].legend : ""; }, name: L("Ονοματεπώνυμο", "Full name"), email: L("Email", "Email address"), phone: L("Τηλέφωνο", "Phone number"), message: L("Μήνυμα", "Your message") };
 
   ["name", "email", "phone", "message"].forEach(function (key) {
     var el = F[key];
@@ -149,13 +178,13 @@
   form.addEventListener("change", function (e) {
     var t = e.target;
     if (t.name === "reason") { setReason(t.value); notice.hidden = true; summary.hidden = true; }
-    if (t.name === "experience") { if (submitted || box("experience").classList.contains("is-invalid")) validateField("experience"); updateTicket(); notice.hidden = true; }
+    if (t.name === "experience") { if (submitted || box("experience").classList.contains("is-invalid")) validateField("experience"); updateTicket(); syncLang(); notice.hidden = true; }
   });
 
   /* ---------- Subject & payload (future WordPress handler: server-side validation, sanitisation, spam protection) ---------- */
   function subjectFor(x, exp) {
     var s = "[along.] ";
-    if (reason === "general") return s + "Γενική επικοινωνία · " + F.name.value.trim();
+    if (reason === "general") return s + REASON.general + " · " + F.name.value.trim();
     if (x) return s + K[reason].subject + " · " + x.title + " (" + D.range(x) + ")";
     return s + (exp ? K[reason].subjectFuture : K[reason].subject);
   }
@@ -185,7 +214,7 @@
     btn.classList.toggle("is-loading", on);
     btn.setAttribute("aria-disabled", on ? "true" : "false");
     form.setAttribute("aria-busy", on ? "true" : "false");
-    btnLabel.textContent = on ? "Αποστολή…" : "Αποστολή μηνύματος";
+    btnLabel.textContent = on ? L("Αποστολή…", "Sending…") : L("Αποστολή μηνύματος", "Send your message");
   }
 
   form.addEventListener("submit", function (e) {
@@ -196,7 +225,7 @@
     var bad = [];
     ORDER.forEach(function (key) { var m = validateField(key); if (m) bad.push({ key: key, msg: m }); });
     if (bad.length) {
-      summary.innerHTML = '<p class="cf-summary__t">' + (bad.length === 1 ? "Χρειάζεται μία διόρθωση:" : "Χρειάζονται " + bad.length + " διορθώσεις:") + "</p><ul>" +
+      summary.innerHTML = '<p class="cf-summary__t">' + (bad.length === 1 ? L("Χρειάζεται μία διόρθωση:", "One thing needs your attention:") : L("Χρειάζονται " + bad.length + " διορθώσεις:", bad.length + " things need your attention:")) + "</p><ul>" +
         bad.map(function (b) { var c = control(b.key); return '<li><a href="#' + (c ? c.id || "cf-exp-err" : "") + '" data-go="' + b.key + '">' + (typeof LABEL[b.key] === "function" ? LABEL[b.key]() : LABEL[b.key]) + ": " + esc(b.msg) + "</a></li>"; }).join("") + "</ul>";
       summary.hidden = false;
       var first = control(bad[0].key); if (first) first.focus({ preventScroll: false });
@@ -205,15 +234,16 @@
     summary.hidden = true; summary.innerHTML = "";
     if (F.hp.value) return; /* bots: silently stop */
     setBusy(true);
-    statusBox.innerHTML = '<span class="sr-only">Αποστολή σε εξέλιξη…</span>';
+    statusBox.innerHTML = '<span class="sr-only">' + L("Αποστολή σε εξέλιξη…", "Sending your message…") + "</span>";
     var data = payload();
     transport(data).then(function (res) {
       setBusy(false); statusBox.innerHTML = "";
       showDone(data, res);
     }, function () {
       setBusy(false);
-      statusBox.innerHTML = "<strong>Το μήνυμα δεν στάλθηκε.</strong>Κάτι πήγε στραβά στη σύνδεση. Ό,τι έγραψες είναι ακόμη εδώ· δοκίμασε ξανά σε λίγο ή επικοινώνησε μαζί μας τηλεφωνικά." +
-        (DEMO_ERROR ? ' <span class="meta">(Demo · προσομοίωση σφάλματος)</span>' : "");
+      statusBox.innerHTML = L("<strong>Το μήνυμα δεν στάλθηκε.</strong>Κάτι πήγε στραβά στη σύνδεση. Ό,τι έγραψες είναι ακόμη εδώ· δοκίμασε ξανά σε λίγο ή επικοινώνησε μαζί μας τηλεφωνικά.",
+        "<strong>Your message wasn’t sent.</strong>Something went wrong with the connection. Everything you wrote is still here; please try again shortly or give us a call.") +
+        (DEMO_ERROR ? ' <span class="meta">' + L("(Demo · προσομοίωση σφάλματος)", "(Demo · simulated error)") + "</span>" : "");
       statusBox.setAttribute("tabindex", "-1"); statusBox.focus();
     });
   });
@@ -226,18 +256,19 @@
 
   /* ---------- Demo result: the future success layout, labelled DEMO; nothing was sent ---------- */
   function showDone(d, res) {
-    var rows = [["Θέμα", d.subject], ["Λόγος", REASON[d.reason]]];
-    if (d.experience) rows.push([d.reason === "event" ? "Δράση" : "Ταξίδι", d.experience.title ? d.experience.title + " · " + d.experience.dates : K[d.reason].future]);
-    if (d.people) rows.push(["Άτομα", d.people]);
-    rows.push(["Από", d.name + " · " + d.email + (d.phone ? " · " + d.phone : "")]);
-    if (d.message) rows.push(["Μήνυμα", d.message.length > 220 ? d.message.slice(0, 220) + "…" : d.message]);
+    var rows = [[L("Θέμα", "Subject"), d.subject], [L("Λόγος", "Reason"), REASON[d.reason]]];
+    if (d.experience) rows.push([K[d.reason].kind, d.experience.title ? d.experience.title + " · " + d.experience.dates : K[d.reason].future]);
+    if (d.people) rows.push([L("Άτομα", "Participants"), d.people]);
+    rows.push([L("Από", "From"), d.name + " · " + d.email + (d.phone ? " · " + d.phone : "")]);
+    if (d.message) rows.push([L("Μήνυμα", "Message"), d.message.length > 220 ? d.message.slice(0, 220) + "…" : d.message]);
     done.innerHTML = '<img class="cf-done__path" src="/shared/brand/shared-path-parchment-trace.svg" alt="" width="286" height="34">' +
-      '<p class="cf-done__badge meta"><i aria-hidden="true"></i>Demo · Το μήνυμα δεν στάλθηκε</p>' +
-      '<h3 class="cf-done__t">έτσι θα φτάσει το μήνυμά σου<span class="b-dot" aria-hidden="true"></span><span class="sr-only">.</span></h3>' +
-      '<p class="cf-done__c">Η φόρμα λειτουργεί σε preview. Όταν συνδεθεί η αποστολή, σε αυτό το σημείο θα εμφανίζεται η επιβεβαίωση ότι λάβαμε το μήνυμά σου.</p>' +
+      '<p class="cf-done__badge meta"><i aria-hidden="true"></i>' + L("Demo · Το μήνυμα δεν στάλθηκε", "Demo · Your message was not sent") + "</p>" +
+      '<h3 class="cf-done__t">' + L("έτσι θα φτάσει το μήνυμά σου", "this is how your message will reach us") + '<span class="b-dot" aria-hidden="true"></span><span class="sr-only">.</span></h3>' +
+      '<p class="cf-done__c">' + L("Η φόρμα λειτουργεί σε preview. Όταν συνδεθεί η αποστολή, σε αυτό το σημείο θα εμφανίζεται η επιβεβαίωση ότι λάβαμε το μήνυμά σου.",
+        "This form is in preview mode. Once sending is connected, this is where you’ll see confirmation that we’ve received your message.") + "</p>" +
       '<dl class="cf-done__sheet">' + rows.map(function (r) { return "<div><dt class=\"meta\">" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("") + "</dl>" +
-      '<div class="cf-done__act"><button class="btn btn--light" type="button" data-cf-back><span>Επιστροφή στη φόρμα</span><span class="btn__dot" aria-hidden="true"></span></button>' +
-      '<a class="tline" href="/trips/">Δες τα ταξίδια<svg class="tline__arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a></div>';
+      '<div class="cf-done__act"><button class="btn btn--light" type="button" data-cf-back><span>' + L("Επιστροφή στη φόρμα", "Back to the form") + '</span><span class="btn__dot" aria-hidden="true"></span></button>' +
+      '<a class="tline" href="' + P0 + '/trips/">' + L("Δες τα ταξίδια", "See the trips") + '<svg class="tline__arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a></div>';
     form.hidden = true; ticket.hidden = true; notice.hidden = true;
     done.hidden = false; done.classList.remove("is-in"); void done.offsetWidth; done.classList.add("is-in");
     main.scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "start" });
@@ -260,9 +291,9 @@
       setReason(t);
       if (x) {
         var why = x.availability === "full" ? WHY.full : (WHY[D.state(x, ASOF)] || WHY.full);
-        showNotice(K[x.type].art + " «" + esc(x.title) + "» " + why + ".", "Μπορείς να διαλέξεις άλλη εμπειρία παρακάτω ή να μας στείλεις ένα γενικό μήνυμα.");
+        showNotice(K[x.type].art + L(" «", " “") + esc(x.title) + L("» ", "” ") + why + ".", L("Μπορείς να διαλέξεις άλλη εμπειρία παρακάτω ή να μας στείλεις ένα γενικό μήνυμα.", "You can choose another experience below or send us a general message."));
       } else {
-        showNotice("Δεν βρήκαμε την εμπειρία που επέλεξες.", "Ίσως άλλαξε η διεύθυνση ή δεν είναι πλέον διαθέσιμη. Διάλεξε μια από τις επιλογές παρακάτω ή στείλε μας ένα γενικό μήνυμα.");
+        showNotice(L("Δεν βρήκαμε την εμπειρία που επέλεξες.", "We couldn’t find the experience you selected."), L("Ίσως άλλαξε η διεύθυνση ή δεν είναι πλέον διαθέσιμη. Διάλεξε μια από τις επιλογές παρακάτω ή στείλε μας ένα γενικό μήνυμα.", "The link may have changed, or it may no longer be available. Choose one of the options below or send us a general message."));
       }
       return;
     }
@@ -291,12 +322,13 @@
   var head = $("[data-cf-head]");
   if (head) head.addEventListener("click", function () { if (reason === "general") setReason("trip"); });
 
-  /* ---------- Good to know: questions from the shared FAQ source ---------- */
+  /* ---------- Good to know: questions from the shared FAQ source (English: i18n.en, untranslated entries skipped) ---------- */
+  function fq(f) { return EN ? (f.i18n && f.i18n.en && f.i18n.en.question) || "" : f.question; }
   (function () {
-    var box = $("[data-gk-qs]"), src = (window.ALONG_FAQ || []).filter(function (f) { return f.status === "publish"; })
+    var box = $("[data-gk-qs]"), src = (window.ALONG_FAQ || []).filter(function (f) { return f.status === "publish" && fq(f); })
       .sort(function (a, b) { return (a.order || 0) - (b.order || 0); }).slice(0, 3);
     if (!box || !src.length) return;
-    box.innerHTML = src.map(function (f, i) { return '<li class="gk-q" data-reveal style="--d:' + (i + 1) + '"><span class="gk-no meta" aria-hidden="true">0' + (i + 1) + '</span><span class="gk-qt">' + esc(f.question) + "</span></li>"; }).join("");
+    box.innerHTML = src.map(function (f, i) { return '<li class="gk-q" data-reveal style="--d:' + (i + 1) + '"><span class="gk-no meta" aria-hidden="true">0' + (i + 1) + '</span><span class="gk-qt">' + esc(fq(f)) + "</span></li>"; }).join("");
   })();
 
 })();
