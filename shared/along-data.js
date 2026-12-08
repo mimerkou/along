@@ -67,10 +67,19 @@ window.AlongData = (function () {
 
   /* participation CTA: only before/while a trip can still be joined, never after it, never when cancelled */
   function interestOpen(x, iso) { var s = state(x, iso); return x.interest !== false && (s === "upcoming" || s === "postponed"); }
+  /* Contact form (Stage 10): an experience can be requested only while it is upcoming (not ongoing, postponed or cancelled),
+     still takes interest (interest !== false) and is not full. Published only (bySlug / published already filter). */
+  function acceptsRequests(x, iso) { return !!x && x.status === "publish" && x.interest !== false && x.availability !== "full" && state(x, iso) === "upcoming"; }
+  function requestable(type, iso) {
+    return published(type).filter(function (x) { return acceptsRequests(x, iso); })
+      .sort(function (a, b) { return a.start < b.start ? -1 : a.start > b.start ? 1 : 0; });
+  }
+  /* the one place that builds the participation URL: /contact/?type=trip&experience={slug} (slug = stable identifier) */
+  function contactUrl(x) { return "/contact/?type=" + (x.type === "event" ? "event" : "trip") + "&experience=" + encodeURIComponent(x.slug); }
   function bySlug(slug) { for (var i = 0; i < ALL.length; i++) if (ALL[i].slug === slug && ALL[i].status === "publish") return ALL[i]; return null; }
 
   return {
-    all: ALL, interestOpen: interestOpen, bySlug: bySlug, today: today, state: state, stateLabel: function (x, iso) { var s = state(x, iso); return (x.type === "event" && s === "upcoming") ? "Επερχόμενη" : (STATE[s] || ""); },
+    all: ALL, interestOpen: interestOpen, acceptsRequests: acceptsRequests, requestable: requestable, contactUrl: contactUrl, bySlug: bySlug, today: today, state: state, stateLabel: function (x, iso) { var s = state(x, iso); return (x.type === "event" && s === "upcoming") ? "Επερχόμενη" : (STATE[s] || ""); },
     availability: function (x) { return (x.availability && AVAIL[x.availability]) || ""; },
     days: days, duration: duration, time: time, hours: hours, range: range, month: month, short: short, endOf: endOf,
     upcoming: upcoming, completed: completed, published: published

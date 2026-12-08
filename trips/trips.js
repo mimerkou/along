@@ -9,14 +9,14 @@
   var M = "/shared/media/";
   var ARROW = '<svg class="tline__arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
   var NOTE_TRIP = "Η σελίδα του ταξιδιού θα προστεθεί σε επόμενη φάση.";
-  var NOTE_FORM = "Η φόρμα εκδήλωσης ενδιαφέροντος θα προστεθεί σε επόμενη φάση.";
   var NOTE_CONTACT = "Η σελίδα «Επικοινωνία» (/contact/) θα προστεθεί σε επόμενη φάση.";
 
   function esc(t) { return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-  /* trips with a live single page (page: true, Stage 06.1) link for real; the interest form is still a preview destination */
+  /* trips with a live single page (page: true, Stage 06.1) link for real; «Δήλωσε ενδιαφέρον» opens /contact/ with the trip preselected (Stage 10) */
   function fut(x, hash, form) {
     if (!form && x.page) return 'href="' + esc(x.url) + '"';
-    return 'href="#' + hash + '" data-future="' + esc(form ? "/endiaferon/?trip=" + x.slug : x.url) + '" data-future-note="' + (form ? NOTE_FORM : NOTE_TRIP) + '"';
+    if (form) return 'href="' + esc(D.contactUrl(x)) + '"';
+    return 'href="#' + hash + '" data-future="' + esc(x.url) + '" data-future-note="' + NOTE_TRIP + '"';
   }
   function srcset(img) { return 'src="' + M + img + '-800.webp" srcset="' + M + img + "-800.webp 800w, " + M + img + '-1600.webp 1600w"'; }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
@@ -106,7 +106,7 @@
       html = '<div class="tu-empty"><span class="tu-empty__line" aria-hidden="true"><i></i></span>' +
         '<p class="tu-empty__title">Τα επόμενα ταξίδια ανακοινώνονται σύντομα.</p>' +
         '<p class="tu-empty__copy">Θέλεις να μάθεις πρώτος πού θα ταξιδέψουμε; Επικοινώνησε μαζί μας.</p>' +
-        '<a class="btn" href="#contact"><span>Επικοινώνησε μαζί μας</span><span class="btn__dot" aria-hidden="true"></span></a></div>';
+        '<a class="btn" href="/contact/?type=trip&amp;experience=future"><span>Επικοινώνησε μαζί μας</span><span class="btn__dot" aria-hidden="true"></span></a></div>';
     } else if (n === 2) {
       html = piece(UP[0], 0, "card") + piece(UP[1], 1, "card");
     } else {

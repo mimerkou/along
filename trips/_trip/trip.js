@@ -20,7 +20,6 @@
   var K = EV ? {
     base: "/events/", kindLabel: "Δράση", all: "Όλες οι δράσεις", archive: "Δράσεις", upcoming: "/events/#upcoming", nextLabel: "Επόμενες δράσεις",
     none: "η δράση δεν βρέθηκε", noneCta: "Όλες οι δράσεις",
-    form: "Η φόρμα ενδιαφέροντος, με προεπιλεγμένη αυτή τη δράση, θα προστεθεί σε επόμενη φάση.",
     hl: ["Experience highlights", "η εμπειρία με μια ματιά", "η εμπειρία με μια ματιά"],
     fin: { eyebrow: "More experiences together", up: "η επόμενη στιγμή μάς περιμένει", done: "η επόμενη στιγμή μάς περιμένει",
       upCopy: "Πάντα υπάρχει μια νέα αφορμή να βρεθούμε, να δοκιμάσουμε κάτι διαφορετικό και να δημιουργήσουμε νέες αναμνήσεις μαζί.",
@@ -29,13 +28,11 @@
   } : {
     base: "/trips/", kindLabel: "Ταξίδι", all: "Όλα τα ταξίδια", archive: "Ταξίδια", upcoming: "/trips/#upcoming", nextLabel: "Επόμενα ταξίδια",
     none: "το ταξίδι δεν βρέθηκε", noneCta: "Όλα τα ταξίδια",
-    form: "Η φόρμα ενδιαφέροντος, με προεπιλεγμένο αυτό το ταξίδι, θα προστεθεί σε επόμενη φάση.",
     hl: ["Experience highlights", "όσα μας περιμένουν", "όσα ζήσαμε"],
     fin: { eyebrow: "along. — travel &amp; beyond", up: "η επόμενη διαδρομή μάς περιμένει", done: "η ιστορία συνεχίζεται",
       upCopy: "Γίνε μέρος της επόμενης εμπειρίας μας.", doneCopy: "Κάπου εκεί έξω μάς περιμένει η επόμενη περιπέτεια.",
       next: "Ανακάλυψε τα επόμενα ταξίδια" }
   };
-  var NOTE_FORM = K.form;
   /* provenance label of one media ref (temporary AI illustration, destination image, credited photo) */
   var SRC = { ai: "Ενδεικτική εικόνα · AI", destination: "Εικόνα προορισμού" };
   function srcText(m) { return m ? [SRC[m.source] || "", m.credit || ""].filter(Boolean).join(" · ") : ""; }
@@ -79,9 +76,9 @@
   /* ---------- Lifecycle ---------- */
   var st = D.state(x, T.asof), done = st === "completed", open = D.interestOpen(x, T.asof);
   var authentic = (x.gallery || []).length > 0;
-  var formHref = "/endiaferon/?" + (EV ? "event=" : "trip=") + encodeURIComponent(x.slug);
+  var formHref = D.contactUrl(x); /* /contact/?type=trip|event&experience={slug} (Stage 10) */
   function ctaInterest(cls) {
-    return '<a class="btn ' + (cls || "") + '" href="#final" data-future="' + formHref + '" data-future-note="' + NOTE_FORM + '"><span>Δήλωσε ενδιαφέρον</span><span class="btn__dot" aria-hidden="true"></span></a>';
+    return '<a class="btn ' + (cls || "") + '" href="' + esc(formHref) + '"><span>Δήλωσε ενδιαφέρον</span><span class="btn__dot" aria-hidden="true"></span></a>';
   }
   var loc0 = (x.locations || [])[0];
   var html = "";
@@ -252,6 +249,7 @@
   var en = document.querySelector("[data-lang-en]"); if (en) { en.href = K.base + x.slug + "/"; en.dataset.future = "/en" + K.base + x.slug + "/"; }
   var hc = document.querySelector("[data-head-cta]");
   if (hc && !open) { hc.href = K.upcoming; hc.querySelector("span").textContent = K.nextLabel; }
+  else if (hc) hc.href = formHref;
 
   /* ---------- Gallery: view all + lightbox ---------- */
   var gRoot = root.querySelector("[data-gallery]");
