@@ -636,3 +636,18 @@
 - Pending: FAQPage JSON-LD στο WordPress stage, αγγλική έκδοση /en/faq/, Όροι συμμετοχής, Πολιτική απορρήτου.
 - Stage 11.1b: το accordion του /faq/ έγινε single-open (ανοίγει μία ερώτηση, κλείνει η προηγούμενη, σε όλη τη σελίδα). Όταν η ανοιχτή είναι πιο πάνω, η ερώτηση που πατήθηκε μένει ακίνητη όσο κλείνει η άλλη (instant scroll compensation, όπως στην αρχική). Check: 1440 και 390, μετατόπιση 0px, χωρίς errors.
 - Stage 11.1c: οι ερωτήσεις της αρχικής («Πριν ξεκινήσουμε μαζί») πήραν το styling του /faq/: λεπτοί αριθμοί, στρογγυλό toggle (Olive όταν ανοίγει), η ανοιχτή απάντηση σε απαλή κάρτα. Μόνο CSS στο `b.css` (μπλοκ Stage 04.3). Ίδιες 5 ερωτήσεις, ίδια σειρά, ίδιο layout ενότητας και single-open συμπεριφορά. Check: 1440 και 390, χωρίς overflow ή errors.
+
+## Stage 11.2 — Όροι συμμετοχής /participation-terms/ «Clear & Considered» (2026-12-08)
+
+- Νέο επαναχρησιμοποιήσιμο **Legal Page Template**: `shared/legal.css` + `shared/legal.js` (prefix `lg-`). Θα το χρησιμοποιήσει και η Πολιτική Απορρήτου.
+- Σελίδα `participation-terms/index.html`, noindex, κοινό header/menu/footer, όχι στο κύριο navigation. Χωρίς φωτογραφίες, μόνο η μάσκα του τίτλου στο load.
+- 01 Intro: τίτλος «όροι συμμετοχής.» με τις γνωστές μάσκες, δεξιά στοιχεία εγγράφου (Κατάσταση, Τελευταία ενημέρωση με κενό πεδίο, Ενότητες, Ανάγνωση) και Εκτύπωση. Ήπια Terracotta ειδοποίηση «Προσχέδιο» σε όλο το πλάτος (τυπώνεται κι αυτή).
+- 02 Έγγραφο: 15 αριθμημένες ενότητες με κρεμαστούς λεπτούς αριθμούς (CSS counter, ο αριθμός της τρέχουσας γίνεται Terracotta), στήλη ανάγνωσης ~68ch. Αριστερά sticky «Περιεχόμενα» (01 / 15 και μία hairline προόδου ανάγνωσης, χωρίς track/τελεία όπως στο FAQ). Mobile/tablet (<1000px): sticky μπάρα με την τρέχουσα ενότητα που ανοίγει τη λίστα (Esc/εκτός/επιλογή κλείνει).
+- Το περιεχόμενο είναι επίπεδο HTML (h2[id] + p/ul/a), δηλαδή ό,τι δίνει το WordPress `the_content()` από core blocks. Ο πίνακας περιεχομένων, η αρίθμηση, το πλήθος ενοτήτων και ο χρόνος ανάγνωσης παράγονται από τις πραγματικές ενότητες. Σταθερά English ids (`#cancellation`, `#photos-video` κ.λπ.), scroll offset για header + μπάρα.
+- 03 Κλείσιμο: compact πάνελ σε λίγο βαθύτερο Parchment, «θέλεις κάποια διευκρίνιση;», CTA Επικοινωνία + tline Συχνές ερωτήσεις.
+- Print stylesheet: μόνο το έγγραφο (χωρίς header, TOC, κλείσιμο, footer, animations).
+- Inline links Πολιτικής Απορρήτου: preview policy (`data-future="/privacy/"`, σημείωμα Prototype κάτω από την παράγραφο).
+- Footer: «Όροι συμμετοχής» ενεργό link σε όλα τα templates (9). Νέα αρχεία: `docs/PARTICIPATION-TERMS-PENDING.md`, ενότητα 9b στο `EDITORIAL-COPY-SYSTEM.md`.
+- WordPress (επόμενο stage): page template `page-legal.php`, πεδία eyebrow / title / intro / legal_status (draft|approved) / last_updated / closing, περιεχόμενο σε core Heading (HTML anchor) + Paragraph + List. Ανεξάρτητη κατάσταση έγκρισης ανά σελίδα. EN: /en/participation-terms/.
+- Checks: 1440/768/390 (intro, TOC + scroll spy, mobile μπάρα ανοιχτή/κλειστή, deep link `#conduct`, κλείσιμο), print PDF, 1 H1 + 15 H2, χωρίς overflow ή console errors.
+- Pending: έγκριση κειμένων και νομικός έλεγχος (βλ. PENDING), ημερομηνία ενημέρωσης, Πολιτική Απορρήτου, αγγλική έκδοση.
