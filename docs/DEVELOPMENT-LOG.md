@@ -672,3 +672,14 @@
 - Meta σε όλα τα templates (11, μαζί με `_trip` και `_event`): og:type, og:site_name, og:title (= <title> της σελίδας), og:locale el_GR, og:image (απόλυτο URL με `?v=2026-12-08` για cache-busting), og:image:type/width/height/alt, twitter:card summary_large_image, twitter:title, twitter:image, twitter:image:alt.
 - Checks: διαστάσεις/μέγεθος αρχείου, 1 σετ meta ανά σελίδα, το αρχείο σερβίρεται από το live deploy.
 - Pending: og:description και og:url ανά σελίδα όταν οριστικοποιηθούν τα meta descriptions (τώρα placeholder). Το site είναι ακόμη noindex. Στο WordPress τα meta θα τα δίνει το SEO plugin με αυτή την εικόνα ως default. Για WhatsApp/Facebook cache: Facebook Sharing Debugger → «Scrape again».
+
+## Stage 11.5 — Σελίδα 404 (2026-12-08)
+
+- Δεν υπήρχε 404. Νέο `404.html` στη ρίζα (το Netlify το σερβίρει αυτόματα με status 404 σε κάθε άγνωστο URL) + `shared/not-found.css` (prefix `nf-`).
+- Κοινό header/menu/footer, Parchment, χωρίς φωτογραφία. noindex (meta + το γενικό X-Robots-Tag). Όλα τα asset paths απόλυτα, ώστε να λειτουργεί σε οποιοδήποτε βάθος URL.
+- Copy: «Εκτός διαδρομής» / «πήραμε λάθος στροφή.», CTA «Επιστροφή στην αρχική» + tline «Δες τα ταξίδια». Καταγραφή στο `EDITORIAL-COPY-SYSTEM.md` §9d (EL + EN).
+- Path & Dot: SVG «404» σε Manrope 200, όπου το 0 είναι το Shared Path που κάνει μία θηλιά, συνεχίζει, σβήνει σε διάστικτο ίχνος, και η Terracotta τελεία στέκεται λίγο πιο πέρα (εκτός διαδρομής). Είσοδος ≤ 2.4s (λέξεις, σχεδίαση γραμμής, προσγείωση τελείας), μετά μόνο ήπια «αναπνοή» της τελείας. Reduced motion: στατικό.
+- Desktop: κείμενο αριστερά, σχέδιο δεξιά. <900px: σχέδιο πάνω, κείμενο κάτω.
+- WordPress: `404.php` με το ίδιο markup, τα λεκτικά ως translatable strings.
+- Checks: 1440/768/390, χωρίς overflow ή console errors, 1 H1.
+- Pending: /en/ εκδοχή (το EN copy είναι ήδη καταγεγραμμένο).
