@@ -808,5 +808,6 @@
 - Backup: πλήρες αντίγραφο (αρχεία και βάση) της καθαρής εγκατάστασης μέσω WP Toolkit, εκτός document root.
 - Checks: 401 χωρίς κωδικό (αρχική, wp-login, wp-admin), SSL, ξεχωριστή βάση, wp-config 0600. along.gr, www, mail, webmail, MX, SPF ίδια με πριν· μόνη νέα DNS εγγραφή το A του staging.
 - Πρόταση deployment (δεν έχει ενεργοποιηθεί): ξεχωριστό private repository μόνο με το custom theme και το custom plugin, Plesk Git με χειροκίνητο deploy.
-- Pending: επιβεβαίωση σύνδεσης στο wp-admin από τον Michalis· login στο Plesk μόνο για το along.gr· επιλογή plugins και αρχιτεκτονικής στο Stage 14.
+- Σύνδεση στο wp-admin: επιβεβαιώθηκε από τον Michalis.
+- Pending: login στο Plesk μόνο για το along.gr· επιλογή plugins και αρχιτεκτονικής στο Stage 14.
 - Επόμενο: Stage 13 — Brand Guidelines & Digital Design System.
