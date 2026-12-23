@@ -795,3 +795,14 @@
 - Checks (τοπικά, 1440×900, 768×1024, 390×844, EL/EN): crops, σειρά και λεζάντες, αναπαραγωγή βίντεο, console, 404, overflow: καθαρά. Not verified: πραγματικές συσκευές, Safari/Firefox.
 - Pending: έγκριση επιλογών από τον Michalis. Στο WordPress οι στιγμές περνούν στην εγγραφή της Τενερίφης.
 - Μαζί, «Οι αξίες μας» 02, πρώτη γραμμή (φάλαινες): νέα φωτογραφία `d-whales-780.webp` στη θέση του `d-ocean`, EL/EN, με `object-position` ώστε να φαίνονται τα πτερύγια στο κάθετο κάδρο. Το αρχείο που δόθηκε είναι 780×521, άρα στο desktop μεγεθύνεται ≈1,4×: αν υπάρχει μεγαλύτερο, αντικαθίσταται.
+
+## Stage 13 — Brand Guidelines & Digital Design System (2026-12-23)
+
+- Μόνο τεκμηρίωση. Εγκεκριμένο frontend: `58d1223`. Κανένα αρχείο HTML, CSS, JS ή media δεν άλλαξε.
+- Νέα έγγραφα: `docs/BRAND-GUIDELINES.md` (στρατηγική, φωνή, οπτική ταυτότητα, φωτογραφία, εφαρμογή), `docs/DESIGN-SYSTEM.md` (foundations, components, motion, page templates), `docs/FRONTEND-REFERENCE.md` (baseline, πεδία εμπειριών, αυτόματη διανομή, δίγλωσση αρχιτεκτονική, φόρμα, acceptance checklist, pending).
+- Ενδείξεις κατάστασης σε όλα: Approved, Implemented, Pending, Proposed, Not verified. Τα παλιά έγγραφα διατηρούνται, οι αποκλίσεις τους γράφονται στο FRONTEND-REFERENCE §9.
+- Global Header Rule: το CTA ακολουθεί το χρώμα του λογοτύπου. Επιβεβαιώθηκε σε browser στα 1440px, σε αρχική θέση και scroll, σε 10 ελληνικές και 4 αγγλικές σελίδες.
+- Ευρήματα χωρίς διόρθωση (§9.1): χωρίς language switcher στα 900–1099px, CTA σε αναβολή ή πλήρη εμπειρία που η φόρμα δεν δέχεται, ξεχωριστή λογική ημερομηνιών στην αρχική, HTTP 200 σε άγνωστα slugs, SEO των single σελίδων μέσω JS.
+- Εγκεκριμένα test cases για το WordPress: Τενερίφη (ολοκληρωμένο), Μπαλί 14–23 Μαΐου 2027 (επερχόμενο), αυθεντικές φωτογραφίες Φοινικούντας, εύκολη διαχείριση από τον Κωνσταντίνο. Newsletter εκτός scope.
+- Checks: paths, κλάσεις, μεταβλητές, tokens, πεδία και εσωτερικά links των τριών εγγράφων με script, `check-data.mjs` 4/4. Not verified: πραγματικές συσκευές, Safari/Firefox, Core Web Vitals.
+- Pending: έγκριση των εγγράφων από τον Michalis, απόφαση για τα ευρήματα. Το Stage 14 δεν ξεκινά χωρίς έγκριση.
