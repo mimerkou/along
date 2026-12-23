@@ -795,3 +795,18 @@
 - Checks (τοπικά, 1440×900, 768×1024, 390×844, EL/EN): crops, σειρά και λεζάντες, αναπαραγωγή βίντεο, console, 404, overflow: καθαρά. Not verified: πραγματικές συσκευές, Safari/Firefox.
 - Pending: έγκριση επιλογών από τον Michalis. Στο WordPress οι στιγμές περνούν στην εγγραφή της Τενερίφης.
 - Μαζί, «Οι αξίες μας» 02, πρώτη γραμμή (φάλαινες): νέα φωτογραφία `d-whales-780.webp` στη θέση του `d-ocean`, EL/EN, με `object-position` ώστε να φαίνονται τα πτερύγια στο κάθετο κάδρο. Το αρχείο που δόθηκε είναι 780×521, άρα στο desktop μεγεθύνεται ≈1,4×: αν υπάρχει μεγαλύτερο, αντικαθίσταται.
+
+## Stage 12.6 — Staging Environment Setup (2026-12-23)
+
+- Scope: μόνο το staging. Κανένα theme, plugin, CPT ή περιεχόμενο. Το main, το Netlify frontend και το production domain δεν άλλαξαν.
+- Frontend reference για το WordPress Integration: `58d1223` (main και live στο Netlify). Αντίγραφα (zip και git bundle) στα Project files, `frontend-freeze/`.
+- Hosting: WebDots, Plesk Obsidian. PHP 8.3.38 (διαθέσιμα έως 8.5), MariaDB 11.4.14. memory 256M, upload/post 128M, execution 60s, input 180s. Χωρίς όριο χώρου στο πακέτο.
+- Διαθέσιμα: WP Toolkit, WP-CLI (μέσα από το WP Toolkit), Plesk Git, καθημερινό scheduled backup. SSH απενεργοποιημένο.
+- Staging: https://staging.along.gr/ με δικό του document root εκτός httpdocs, δική του βάση, Let's Encrypt με αυτόματη ανανέωση και HTTPS redirect.
+- Πρόσβαση: password protection σε επίπεδο server σε όλο το subdomain. Χωρίς credentials εδώ ή στο repository.
+- WordPress 7.2, καθαρή εγκατάσταση: ελληνικά, Europe/Athens, noindex, κλειστή εγγραφή χρηστών. Ενεργό το προεπιλεγμένο theme, κανένα ενεργό plugin.
+- Backup: πλήρες αντίγραφο (αρχεία και βάση) της καθαρής εγκατάστασης μέσω WP Toolkit, εκτός document root.
+- Checks: 401 χωρίς κωδικό (αρχική, wp-login, wp-admin), SSL, ξεχωριστή βάση, wp-config 0600. along.gr, www, mail, webmail, MX, SPF ίδια με πριν· μόνη νέα DNS εγγραφή το A του staging.
+- Πρόταση deployment (δεν έχει ενεργοποιηθεί): ξεχωριστό private repository μόνο με το custom theme και το custom plugin, Plesk Git με χειροκίνητο deploy.
+- Pending: επιβεβαίωση σύνδεσης στο wp-admin από τον Michalis· login στο Plesk μόνο για το along.gr· επιλογή plugins και αρχιτεκτονικής στο Stage 14.
+- Επόμενο: Stage 13 — Brand Guidelines & Digital Design System.
