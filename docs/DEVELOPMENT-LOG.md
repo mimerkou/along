@@ -819,3 +819,4 @@
 - Repository σε private: δεν έγινε ακόμη. Το Netlify είναι σε Free plan με ένα μέλος και τα commits έχουν author «Claude», οπότε τα αυτόματα deploys από private repo μπορεί να μπλοκαριστούν. Περιμένει απόφαση.
 - Frontend freeze: το Netlify είναι πλέον μόνο design reference για το WordPress Integration.
 - Status: Stage 13 Approved & Completed. Επόμενο, μετά από έγκριση: Stage 14 — WordPress Architecture & Technical Planning.
+- Τελικό baseline: tag `frontend-final-v1.0`, commit `eecc9a351a1debbab6d1994afa6662b245972639`.

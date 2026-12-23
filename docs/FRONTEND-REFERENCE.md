@@ -10,7 +10,7 @@ Stage 13 · 2026-12-23. Η τεχνική αναφορά του εγκεκριμ
 
 | | |
 |---|---|
-| **Τελικό baseline** | Git tag `frontend-final-v1.0` · commit: βλ. Development Log (2026-12-23) |
+| **Τελικό baseline** | Git tag `frontend-final-v1.0` · commit `eecc9a351a1debbab6d1994afa6662b245972639` (2026-12-23) |
 | Κατάσταση | **Frontend freeze.** Το Netlify είναι αποκλειστικά design reference για το WordPress Integration |
 | Design reference | https://along-travel.netlify.app/ |
 | WordPress staging | https://staging.along.gr/ |
