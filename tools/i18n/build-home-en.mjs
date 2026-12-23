@@ -47,8 +47,8 @@ const PAIRS = [
   ['<a class="btn btn--light" href="#next"><span>Επόμενο ταξίδι</span>', '<a class="btn btn--light" href="#next"><span>Next trip</span>'],
 
   /* ---- 01 Hero ---- */
-  ['aria-label="Στιγμές από τα ταξίδια μας στη Σλοβενία και στο Μαρόκο: λίμνες, μονοπάτια, θάλασσα, ηλιοβασιλέματα και η παρέα"',
-   'aria-label="Moments from our trips to Slovenia and Morocco: lakes, trails, the sea, sunsets and the group"'],
+  ['aria-label="Στιγμές από τα ταξίδια μας στη Σλοβενία, στο Μαρόκο και στην Τενερίφη: δρόμοι, λίμνες, θάλασσα, ηλιοβασιλέματα και η παρέα"',
+   'aria-label="Moments from our trips to Slovenia, Morocco and Tenerife: open roads, lakes, the sea, sunsets and the group"'],
   ['<span class="lx-sub__in">Είτε ξεκινάς μόνος είτε με την παρέα σου,</span>', '<span class="lx-sub__in">Whether you set off solo or with friends,</span>'],
   ['<span class="lx-sub__in">υπάρχει πάντα χώρος για σένα.</span>', '<span class="lx-sub__in">there’s always room for you.</span>'],
   ['<span>Ταξίδια &amp; δράσεις · Ελλάδα και εξωτερικό</span>', '<span>Trips &amp; events · Greece and beyond</span>'],

@@ -275,7 +275,7 @@ const PAGES = [
     ['<p class="gm__cap meta">Ηλιοβασίλεμα στις ακτές του Ατλαντικού · Μαρόκο</p>', '<p class="gm__cap meta">Sunset on the Atlantic coast · Morocco</p>'],
     ['data-gm-lines>Είτε ξεκινάς μόνος είτε με την παρέα σου, υπάρχει πάντα χώρος για σένα στην επόμενη εμπειρία <span class="b-nowrap">μας<span', 'data-gm-lines>Whether you set off on your own or with friends, there’s always room for you in our next <span class="b-nowrap">adventure<span'],
     /* 04 Konstantinos · The Portrait Letter (same photo; name, role and alt also come from shared/together.js → i18n.en) */
-    ['alt="Ο Κωνσταντίνος Μάης, ιδρυτής του along., σε γέφυρα πάνω από τον ποταμό Λιουμπλιάνιτσα στη Λιουμπλιάνα"', 'alt="Konstantinos Mais, founder of along., on a bridge over the Ljubljanica river in Ljubljana"'],
+    ['alt="Ο Κωνσταντίνος Μάης, ιδρυτής του along., καθισμένος σε δρόμο της Τενερίφης με τα χέρια ανοιχτά, μπροστά στο Τέιδε"', 'alt="Konstantinos Mais, founder of along., sitting on a road in Tenerife with his arms wide open, Mount Teide behind him"'],
     ['<span class="gk__tag gk__tag--a meta">η κίνηση</span><span class="gk__tag gk__tag--b meta">τα ταξίδια</span>', '<span class="gk__tag gk__tag--a meta">movement</span><span class="gk__tag gk__tag--b meta">travel</span>'],
     ['<span class="b-eyebrow__dot" aria-hidden="true"></span>Ο ιδρυτής</p>', '<span class="b-eyebrow__dot" aria-hidden="true"></span>The founder</p>'],
     ['id="gk-title" data-reveal style="--d:1">πίσω από κάθε <span class="b-nowrap">διαδρομή<span', 'id="gk-title" data-reveal style="--d:1">behind every <span class="b-nowrap">journey<span'],
@@ -333,8 +333,9 @@ const PAGES = [
     ['<a class="btn btn--sm b-header__cta" href="/contact/?type=trip"><span>Δήλωσε ενδιαφέρον</span>', '<a class="btn btn--sm b-header__cta" href="#contact" data-route="/contact/" data-query="?type=trip"><span>Register interest</span>'],
     ['<a class="btn btn--light" href="/trips/#upcoming"><span>Επόμενο ταξίδι</span>', '<a class="btn btn--light" href="/en/trips/#upcoming"><span>Next trip</span>'],
     /* 01 Memory Wall (static no-JS prints; stories.js rebuilds them in English from the shared data) */
-    ['Μαρόκο · Οκτ 2026', 'Morocco · Oct 2026', 5],
-    ['Σλοβενία · Απρ – Μάι 2026', 'Slovenia · Apr – May 2026', 4],
+    ['Τενερίφη · Δεκ 2026', 'Tenerife · Dec 2026', 3],
+    ['Μαρόκο · Οκτ 2026', 'Morocco · Oct 2026', 3],
+    ['Σλοβενία · Απρ – Μάι 2026', 'Slovenia · Apr – May 2026', 3],
     ['<span class="sw-l"><span>κάποιες στιγμές</span></span> <span class="sw-l"><span>ταξιδεύουν για πάντα</span></span> <span class="sw-l"><span class="b-nowrap">μαζί μας<span',
      '<span class="sw-l"><span>some moments</span></span> <span class="sw-l"><span>travel with us</span></span> <span class="sw-l"><span class="b-nowrap">forever<span'],
     ['<p class="sw-copy">Ταξίδια που έγιναν ιστορίες, άνθρωποι που έγιναν παρέα και στιγμές που συνεχίζουν να μας συντροφεύουν.</p>',

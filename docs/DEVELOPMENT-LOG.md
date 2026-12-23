@@ -769,3 +769,17 @@
 - Ίδιο όνομα αρχείου, οπότε δεν άλλαξε κανένα meta tag. Μόνο το cache-busting έγινε `?v=2026-12-08b` σε og:image και twitter:image σε όλες τις σελίδες EL και EN (22 σελίδες, 44 αναφορές). Το alt ισχύει όπως είναι.
 - Checks: διαστάσεις και μέγεθος αρχείου, οπτικός έλεγχος crop (logo, tagline και αεροπλάνο μέσα), ένα URL εικόνας σε όλο το site, Netlify deploy ready.
 - Pending: «Scrape again» στο Facebook Sharing Debugger για links που έχουν ήδη μοιραστεί.
+
+## Final Media Update / Pre-WordPress — Brand film, πορτραίτο ιδρυτή, Memory Wall (2026-12-23)
+
+- Βάση: το `along-main.zip` είναι ίδιο με το `main` (443b8d1), καμία μεταγενέστερη αλλαγή δεν χάθηκε. Scope: μόνο τα τρία sections.
+- Παλιό hero film, αιτία θολότητας: οριζόντια λωρίδα 1080×608 από κάθετα clips, μεγεθυμένη στα 1280×720 (H.264 25fps, ≈0,96 Mbps, 25,6″). Σε Full HD προβαλλόταν ≈1,8× πάνω από την πραγματική ανάλυση, με συμπίεση ορατή στις κινήσεις. `object-fit: cover` και `scale(1.12 → 1)` είναι σωστά: στο πλήρες άνοιγμα η κλίμακα είναι 1. Δεν άλλαξαν.
+- Νέο film «Life Along the Way»: 13 αυθεντικές φωτογραφίες (Τενερίφη 4, Μαρόκο 6, Σλοβενία 3), Discover → Experience → Connect, 23,8″, 30fps, loop χωρίς ραφή (το τελευταίο crossfade καταλήγει στο πρώτο πλάνο). Διαφορετική κίνηση ανά πλάνο, δύο clean cuts, ενιαίο ήπιο grading, ελαφρύ σκούρωμα χαμηλά σε 4 φωτεινά πλάνα για το κείμενο. Χωρίς 2.5D (θα ήθελε τεχνητό φόντο πίσω από ανθρώπους).
+- Αρχεία: `shared/media/video/along-film-1920.mp4`, `along-film-portrait-1080.mp4` (κινητό/tablet portrait: ξεχωριστό κάδρο, όπως και πριν, αλλιώς το 16:9 χάνει ≈3/4 του πλάτους), `along-film-poster.webp`. Builder: `tools/media/build-brand-film.py`. Μόνο `src`, `poster` και `aria-label` άλλαξαν στο hero.
+- Όριο: τα originals Σλοβενίας/Μαρόκου δεν ήταν στον φάκελο, οπότε αυτά τα πλάνα βγαίνουν από τις εκδόσεις 1600px (μεγέθυνση έως 1,29× στο desktop). Γι' αυτό master 1080p και όχι 4K. Με τα originals: `--originals <φάκελος> --height 2160`.
+- Rollback: τα προηγούμενα videos στο git (443b8d1, `shared/media/video/film-*`) και στα Project files (`media-update/previous-hero-film/`).
+- Μαζί: `founder-tenerife-{800,1600}.webp` (IMG_3033, επιλογή και επιβεβαίωση ταυτότητας από τον Michalis), νέα alt EL/EN στο `shared/together.js`. Μόνο crop, έκθεση, χρώμα.
+- Memory Wall: 9 θέσεις όπως πριν (3 Τενερίφη, 3 Μαρόκο, 3 Σλοβενία). Νέες: van-laughs, cliffs-from-the-boat, surfer-shore. Βγήκαν από το wall: surf-crew, yoga-studio, ljubljana-evening (μένουν στις σελίδες των ταξιδιών). Τα δύο videos άλλαξαν θέση μεταξύ τους για σωστό crop.
+- Προσωρινή editorial επιλογή στο `shared/stories-page.js → hero.media` (βλ. ALONG-STORIES-RULES): η Τενερίφη δίνει μόνο λεζάντα, χωρίς εγγραφή, link, φίλτρο ή χάρτη. Το εύρος ημερομηνιών του wall ακολουθεί τα prints (Απρ 2026 — Δεκ 2026).
+- Checks (τοπικά, 1920×1080, 1440×900, 768×1024, 390×844, έξι σελίδες): άνοιγμα τελείας, autoplay/pause/loop, σωστό αρχείο ανά συσκευή, crops, εικόνες, console, overflow, switcher: καθαρά. Archive και Moments του Stories ίδια με πριν.
+- Pending για WordPress: gallery πεδίο για το wall, video/poster πεδία hero, εγγραφή Τενερίφης. Προτάσεις: `founder-home` της αρχικής. Not verified: πραγματικές συσκευές, Safari/Firefox.

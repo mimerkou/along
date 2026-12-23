@@ -89,11 +89,18 @@
   /* ================= 01 · Hero · The Memory Wall ================= */
   var sw = document.querySelector("[data-sw]"), wall = sw && sw.querySelector("[data-sw-wall]");
   var heroPicks = [];
+  /* editorial prints (CFG.hero.media): `exp` borrows place and dates from a completed record; a print without a record yet
+     carries its own { place, placeEn, start, end } for the caption only. It never becomes a story, a filter or a link. */
+  function sourceOf(m, real) {
+    if (m.exp) return real.filter(function (x) { return x.id === m.exp; })[0] || {};
+    if (m.place) return { place: EN ? m.placeEn : m.place, start: m.start, end: m.end };
+    return m.x || real[0] || {};
+  }
   (function pickHero() {
     var real = done.filter(function (x) { return !x.demo; });
     var override = (CFG.hero && CFG.hero.media) || [];
     var pool;
-    if (override.length) pool = override.map(function (m) { var o = m.video ? { video: m.video } : { src: m.src }; o.alt = (EN ? m.altEn : m.alt) || ""; o.x = m.x || real[0] || {}; return o; });
+    if (override.length) pool = override.map(function (m) { var o = m.video ? { video: m.video } : { src: m.src }; o.alt = (EN ? m.altEn : m.alt) || ""; o.x = sourceOf(m, real); return o; });
     else {
       pool = interleave(real.map(function (x) { return (x.highlights || []).map(function (h) { return norm(h.media, x); }).filter(Boolean); }));
       if (pool.length < 9) pool = pool.concat(interleave(real.map(function (x) { return (x.gallery || []).map(function (m) { return norm(m, x); }).filter(Boolean); })));
@@ -129,7 +136,8 @@
     var real = done.filter(function (x) { return !x.demo; });
     var range = sw.querySelector("[data-sw-range]");
     if (range && real.length) range.textContent = real.length === 1 ? stamp(real[0]) : (function () {
-      var s0 = real.map(function (x) { return x.start; }).sort()[0], e1 = real.map(D.endOf).sort().pop();
+      var span = real.concat(heroPicks.map(function (m) { return m.x || {}; }).filter(function (x) { return x.start; })); /* the row may hold editorial prints newer than the archive */
+      var s0 = span.map(function (x) { return x.start; }).sort()[0], e1 = span.map(D.endOf).sort().pop();
       return ym(s0) === ym(e1) ? ym(s0) : ym(s0) + " — " + ym(e1);
     })();
   }

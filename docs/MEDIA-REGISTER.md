@@ -15,7 +15,7 @@ Originals: `along/original-material/` στον φάκελο του έργου (O
 | Asset (shared/media/) | Πηγή | Πρ. | Πού |
 |---|---|---|---|
 | brand/horizon-ridge | home-hero-proposition04.jpg | C | Αρχική · hero |
-| video/film-1280.mp4, film-portrait-720.mp4, film-poster.webp | 12 clips, βλ. κάτω | A | Αρχική · hero film |
+| video/along-film-1920.mp4, along-film-portrait-1080.mp4, along-film-poster.webp | 13 φωτογραφίες, βλ. «Final Media Update» στο τέλος | A | Αρχική · hero film |
 | slovenia/vintgar-boardwalk | SI IMG_6175 | A | Αρχική · reel «ανακάλυψε» |
 | morocco/quads-sunset | MA IMG_0989 | A | Αρχική · reel «ζήσε» |
 | morocco/shared-breakfast | MA IMG_0762 | A | Αρχική · reel «μοιράσου» (κύρια) |
@@ -105,3 +105,10 @@ Stills από αχρησιμοποίητα videos των ταξιδιών (A). �
 - `c-b` (4:5): MA IMG_1526.MOV (καρέ 4,7″), δύο φίλοι αγκαλιασμένοι γελάνε στο δείπνο στο Μαρακές. Αντικατέστησε το SI IMG_5958 (δεύτερη λήψη με ομπρέλα). Το IMG_1254 απορρίφθηκε ως ίδια στιγμή με το `morocco/g-beach-selfie`. Κοντινότερο στο site: `together/v-dance` (ίδιο δείπνο, άλλη στιγμή και άνθρωποι).
 - `c-c` (4:3): SI IMG_5828.MOV, κοινό τραπέζι (spritz, πίτσα, μπουράτα).
 - Το `morocco/g-horses-shore` βγήκε από το /contact/ (και τα άλογα υπάρχουν ήδη σε άλλες σελίδες).
+
+## Final Media Update (2026-12-23) · πρώτο υλικό από την Τενερίφη (A)
+Originals: φάκελος `along/tenerife` (OneDrive, 10–14 Δεκ 2026). Builders: `tools/media/build-brand-film.py`, `tools/media/build-tenerife.py`.
+- **Hero film «Life Along the Way»** (αντικατέστησε το montage των 12 clips): TF 2975 → SI 6006 → MA 0667 → TF 3104 → SI 6175 (κινητό 6249) → MA 1264 → TF 3415 → MA 0989 → SI 6074 → MA 0762 (κινητό 1254) → MA 0707 → TF 3030 → MA 0972. Τα αρχεία Σλοβενίας/Μαρόκου είναι οι εκδόσεις 1600px του site, γιατί τα originals δεν ήταν διαθέσιμα.
+- **/together/ ιδρυτής:** `together/founder/founder-tenerife` (TF 3033), επιβεβαιωμένη από τον Michalis. Το `founder-portrait` (Λιουμπλιάνα) μένει στο repo, εκτός χρήσης. Η αρχική κρατά το `founder-home`.
+- **/stories/ Memory Wall** (θέσεις 1–9, `shared/stories-page.js → hero.media`): `tenerife/van-laughs` (TF 2873, 1179px), `tenerife/cliffs-from-the-boat` (WhatsApp 22/12, 1200px), `morocco/beach-horses`, `morocco/v-quads-dusk`, `slovenia/v-pletna`, `tenerife/surfer-shore` (TF 3415), `slovenia/meadow-yoga`, `slovenia/vintgar-waterfall`, `morocco/argan-cooperative`. Βγήκαν μόνο από το wall: `morocco/surf-crew`, `morocco/yoga-studio`, `slovenia/ljubljana-evening`.
+- Τα `van-laughs` και `cliffs-from-the-boat` έχουν χαμηλή ανάλυση: μόνο σε μικρά prints.

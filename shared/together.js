@@ -26,9 +26,9 @@ window.ALONG_TOGETHER = {
         name: "Konstantinos Mais",
         role: "Founder & Tour Leader",
         quote: "“I don’t have to choose between my work and seeing the world.”",
-        portrait: { alt: "Konstantinos Mais, founder of along., on a bridge over the Ljubljanica river in Ljubljana" }
+        portrait: { alt: "Konstantinos Mais, founder of along., sitting on a road in Tenerife with his arms wide open, Mount Teide behind him" }
       } },
-      portrait: { src: "/shared/media/together/founder/founder-portrait-800.webp", srcset: "/shared/media/together/founder/founder-portrait-800.webp 800w, /shared/media/together/founder/founder-portrait-1179.webp 1179w", alt: "Ο Κωνσταντίνος Μάης, ιδρυτής του along., σε γέφυρα πάνω από τον ποταμό Λιουμπλιάνιτσα στη Λιουμπλιάνα", credit: null }
+      portrait: { src: "/shared/media/together/founder/founder-tenerife-800.webp", srcset: "/shared/media/together/founder/founder-tenerife-800.webp 800w, /shared/media/together/founder/founder-tenerife-1600.webp 1600w", alt: "Ο Κωνσταντίνος Μάης, ιδρυτής του along., καθισμένος σε δρόμο της Τενερίφης με τα χέρια ανοιχτά, μπροστά στο Τέιδε", credit: null }
     }
     /* Example of a future, confirmed collaborator (keep as draft until confirmed):
     , { id: "name-surname", status: "draft", order: 2, kind: "partner", name: "…", role: "Yoga & Pilates instructor", portrait: null } */

@@ -3,13 +3,28 @@
    published, completed trips and events in shared/experiences.js (rules: docs/ALONG-STORIES-RULES.md, «/stories/»).
 
    - hero.media / moments.media: optional editorial overrides, [{ src | video, alt, altEn }]. Empty = automatic selection.
+     hero.media also takes `exp` (id of a completed experience) or place / placeEn / start / end for the caption.
    - demoPool: DEMO images supplied by along. (shared/media/stories/demo-*). Never presented as memories: they only fill
      the hero when there is too little authentic material, or stand in for «the next story», and always carry a visible label.
    - previewSamples: fictional entries for ?preview=many (review aid only: shows the archive with many entries, two years,
      Load More). Every sample is labelled «Ενδεικτική καταχώριση» and links nowhere. Never used without the query string.
    - Stage 12.3 · English: altEn on images, `en` on samples (the English page reads only these, never the Greek). */
 window.ALONG_STORIES_PAGE = {
-  hero: { media: [] },
+  /* Editorial selection of the Memory Wall (final media update, 2026-12-23), in slot order 1–9; the first five also show on phones.
+     TEMPORARY for Tenerife: the trip has no record yet (it will be entered through the WordPress administration), so its prints
+     carry their own place and dates. In WordPress: a page-level ordered gallery (attachment + optional related trip).
+     Once Tenerife is published, replace place/placeEn/start/end with its `exp`, or empty the list for the automatic selection. */
+  hero: { media: [
+    { src: "tenerife/van-laughs", alt: "Γέλια μέσα στο βανάκι, στον δρόμο", altEn: "Laughter in the van, on the road", place: "Τενερίφη", placeEn: "Tenerife", start: "2026-12-10", end: "2026-12-14" },
+    { src: "tenerife/cliffs-from-the-boat", alt: "Τα βράχια της ακτής μέσα από τις σταγόνες της θάλασσας", altEn: "The coastal cliffs through the sea spray", place: "Τενερίφη", placeEn: "Tenerife", start: "2026-12-10", end: "2026-12-14" },
+    { src: "morocco/beach-horses", alt: "Η ομάδα με άλογα στην παραλία", altEn: "The group on horseback along the beach", exp: "maroko" },
+    { video: "morocco/v-quads-dusk", alt: "Με γουρούνες στους αμμόλοφους το σούρουπο", altEn: "Quad bikes in the dunes at dusk", exp: "maroko" },
+    { video: "slovenia/v-pletna", alt: "Με την πλέτνα στη λίμνη του Μπλεντ", altEn: "On a pletna boat on Lake Bled", exp: "slovenia" },
+    { src: "tenerife/surfer-shore", alt: "Με τη σανίδα στο χέρι, μπροστά στα κύματα", altEn: "Board in hand, facing the waves", place: "Τενερίφη", placeEn: "Tenerife", start: "2026-12-10", end: "2026-12-14" },
+    { src: "slovenia/meadow-yoga", alt: "Yoga στο λιβάδι", altEn: "Yoga in the meadow", exp: "slovenia" },
+    { src: "slovenia/vintgar-waterfall", alt: "Μπροστά στον καταρράκτη, στο φαράγγι Vintgar", altEn: "In front of the waterfall in the Vintgar gorge", exp: "slovenia" },
+    { src: "morocco/argan-cooperative", alt: "Γυναίκες σε συνεταιρισμό αργκάν", altEn: "Women at an argan cooperative", exp: "maroko" }
+  ] },
   moments: { media: [] },
   demoPool: [
     { src: "stories/demo-alpine-lake", alt: "Αλπική λίμνη με κορυφές", altEn: "An alpine lake beneath the peaks" },
