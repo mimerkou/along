@@ -55,7 +55,6 @@
 .b-header[data-over="dark"] .b-header__cta { --btn-bg: var(--parchment); --btn-fg: var(--cocoa); }
 .b-menu-btn { display: none; align-items: center; gap: .6rem; min-height: 44px; padding: 0 .2rem; font-size: .875rem; font-weight: 600; }
 
-@media (max-width: 1099px) { .b-header .lang { display: none; } }
 @media (max-width: 899px) {
   .b-header { grid-template-columns: 1fr auto; }
   .b-nav, .b-header__cta { display: none; }

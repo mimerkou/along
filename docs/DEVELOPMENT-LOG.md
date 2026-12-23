@@ -807,3 +807,15 @@
 - Checks: paths, κλάσεις, μεταβλητές, tokens, πεδία και εσωτερικά links των τριών εγγράφων με script, `check-data.mjs` 4/4. Not verified: πραγματικές συσκευές, Safari/Firefox, Core Web Vitals.
 - Pending: έγκριση των εγγράφων από τον Michalis, απόφαση για τα ευρήματα. Το Stage 14 δεν ξεκινά χωρίς έγκριση.
 - Commit 657fc34.
+
+## Stage 13 — Final Closeout & Frontend Freeze (2026-12-23)
+
+- Τα BRAND-GUIDELINES, DESIGN-SYSTEM και FRONTEND-REFERENCE εγκρίθηκαν από τον Michalis ως βάση για το WordPress.
+- C1: ο υπάρχων language switcher είναι ορατός σε όλα τα πλάτη. Αφαιρέθηκε ο κανόνας του `b.css` που τον έκρυβε κάτω από 1100px. Καμία άλλη αλλαγή στο frontend, κανένα δεύτερο switcher.
+- Checks (τοπικά, Chromium): 11 σελίδες × EL/EN × 9 πλάτη (390, 768, 899, 900, 1024, 1099, 1100, 1280, 1440). Ένας ορατός switcher, καμία επικάλυψη, ελάχιστη απόσταση 18px. Αλλαγή γλώσσας EL ↔ EN στα 900 και 1024 με διατήρηση σελίδας και query.
+- Νέο εύρημα C15, υπήρχε ήδη: στην ελληνική αρχική στα 900–935px περίπου, σημείωση του `#together` ξεπερνά το πλάτος έως 12px. Δεν διορθώθηκε λόγω scope lock.
+- C2–C15 μεταφέρονται σε WordPress Architecture, Integration και Production QA.
+- Αποφάσεις για το Stage 14 (FRONTEND-REFERENCE §8.3): κοινός μηχανισμός διαθεσιμότητας και CTA, Next Journey μόνο με upcoming, server-side SEO ανά εμπειρία και γλώσσα, πραγματικό 404, ένδειξη πληρότητας και ανεξάρτητη έγκριση μετάφρασης.
+- Repository σε private: δεν έγινε ακόμη. Το Netlify είναι σε Free plan με ένα μέλος και τα commits έχουν author «Claude», οπότε τα αυτόματα deploys από private repo μπορεί να μπλοκαριστούν. Περιμένει απόφαση.
+- Frontend freeze: το Netlify είναι πλέον μόνο design reference για το WordPress Integration.
+- Status: Stage 13 Approved & Completed. Επόμενο, μετά από έγκριση: Stage 14 — WordPress Architecture & Technical Planning.

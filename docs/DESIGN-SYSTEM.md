@@ -1,6 +1,6 @@
 # along. — Digital Design System
 
-Stage 13 · 2026-12-23 · βάση: εγκεκριμένο frontend `58d1223`.
+Stage 13 · 2026-12-23 · βάση: τελικό frontend `frontend-final-v1.0`.
 
 Περιγράφει **ό,τι υπάρχει στον κώδικα**, όχι γενικές προδιαγραφές. Εκτός αν σημειώνεται αλλιώς, κάθε στοιχείο εδώ είναι **Approved · Implemented**. Ενδείξεις κατάστασης: [BRAND-GUIDELINES](BRAND-GUIDELINES.md). Δεδομένα, routing και κριτήρια migration: [FRONTEND-REFERENCE](FRONTEND-REFERENCE.md).
 
@@ -179,7 +179,7 @@ Tokens στο `:root` του `shared/base.css`:
 | **Burger** | Δύο γραμμές που γίνονται X, με label «Μενού / Κλείσιμο» | `aria-expanded` | `b.css` |
 | **Language switcher** | `EL / EN`, τελεία κάτω από την ενεργή | Ίδια σελίδα, ίδιο slug, ίδιο query. Μη διαθέσιμη γλώσσα: ορατή, χωρίς `href`, `aria-disabled` | `shared/i18n.js` |
 
-Στα 900–1099px η γενική CSS κρύβει το switcher του header (`max-width: 1099px`) και ο κανόνας κάτω από 900px τον επαναφέρει. Στο εύρος 900–1099 επομένως δεν φαίνεται στο header: βλ. [ευρήματα](FRONTEND-REFERENCE.md#9-αποκλίσεις-και-ευρήματα).
+Ο switcher είναι **ένα** στοιχείο, ορατό σε όλα τα πλάτη: ανάμεσα σε nav και CTA από 900px, δίπλα στο κουμπί μενού κάτω από 900px. Στο στενότερο σημείο (900px, ελληνικά) μένουν 24px από το nav και 18px από το CTA: νέο στοιχείο nav ή μακρύτερο λεκτικό θέλει έλεγχο εκεί.
 
 ### 3.3 Footer
 
