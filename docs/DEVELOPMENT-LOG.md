@@ -784,3 +784,13 @@
 - Checks (τοπικά, 1920×1080, 1440×900, 768×1024, 390×844, έξι σελίδες): άνοιγμα τελείας, autoplay/pause/loop, σωστό αρχείο ανά συσκευή, crops, εικόνες, console, overflow, switcher: καθαρά. Archive και Moments του Stories ίδια με πριν.
 - Pending για WordPress: gallery πεδίο για το wall, video/poster πεδία hero, εγγραφή Τενερίφης. Προτάσεις: `founder-home` της αρχικής. Not verified: πραγματικές συσκευές, Safari/Firefox.
 - Commit 6c0a3e0. Live (along-travel.netlify.app, built-in browser): έξι σελίδες 200, noindex, νέα assets, film σε αναπαραγωγή, wall και πορτραίτο EL/EN, χωρίς broken εικόνες, console errors ή overflow.
+
+## Final Media Update, διορθώσεις Michalis — φωτογραφία αρχικής, στιγμές Τενερίφης (2026-12-23)
+
+- Αρχική, «Η ιστορία μας» (EL/EN): η φωτογραφία της Λιουμπλιάνας που ήταν στο Μαζί (`founder-portrait-{800,1179}.webp`, ήδη στο repo) στη θέση του `founder-home`. Νέα alt. Χωρίς αλλαγή σε layout ή CSS.
+- Ιστορίες, «Μικρές αναμνήσεις»: δύο νέες στιγμές από την Τενερίφη, `open-arms` (φωτογραφία, θέση 3) και `v-pilot-whales` (βίντεο, θέση 5). Οι έξι προηγούμενες μένουν όλες (6 → 8).
+- Βίντεο: IMG_3345.MOV (SDR, 720×1280), crop 720×900, 4″, 30fps, βουβό, ≈1,1 MB, με dissolve στο σημείο του loop.
+- Νέο προαιρετικό `moments.extra` στο `shared/stories-page.js`: προσθέτει στιγμές στη θέση `at` με δική τους λεζάντα τόπου/ημερομηνίας. Προσωρινό, χωρίς εγγραφή ταξιδιού, link ή φίλτρο. Διορθώθηκε και η λεζάντα τόπου του `moments.media`.
+- Το ύψος του pinned scene ακολουθεί πλέον τον αριθμό των στιγμών, ώστε ο ρυθμός του scroll να μένει ίδιος (με 6 στιγμές ίδιο ύψος με πριν).
+- Checks (τοπικά, 1440×900, 768×1024, 390×844, EL/EN): crops, σειρά και λεζάντες, αναπαραγωγή βίντεο, console, 404, overflow: καθαρά. Not verified: πραγματικές συσκευές, Safari/Firefox.
+- Pending: έγκριση επιλογών από τον Michalis. Στο WordPress οι στιγμές περνούν στην εγγραφή της Τενερίφης.

@@ -3,7 +3,7 @@
    published, completed trips and events in shared/experiences.js (rules: docs/ALONG-STORIES-RULES.md, «/stories/»).
 
    - hero.media / moments.media: optional editorial overrides, [{ src | video, alt, altEn }]. Empty = automatic selection.
-     hero.media also takes `exp` (id of a completed experience) or place / placeEn / start / end for the caption.
+     Both also take `exp` (id of a completed experience) or place / placeEn / start / end for the caption.
    - demoPool: DEMO images supplied by along. (shared/media/stories/demo-*). Never presented as memories: they only fill
      the hero when there is too little authentic material, or stand in for «the next story», and always carry a visible label.
    - previewSamples: fictional entries for ?preview=many (review aid only: shows the archive with many entries, two years,
@@ -25,7 +25,12 @@ window.ALONG_STORIES_PAGE = {
     { src: "slovenia/vintgar-waterfall", alt: "Μπροστά στον καταρράκτη, στο φαράγγι Vintgar", altEn: "In front of the waterfall in the Vintgar gorge", exp: "slovenia" },
     { src: "morocco/argan-cooperative", alt: "Γυναίκες σε συνεταιρισμό αργκάν", altEn: "Women at an argan cooperative", exp: "maroko" }
   ] },
-  moments: { media: [] },
+  /* moments.extra: single moments ADDED to the automatic selection, at 1-based position `at`. TEMPORARY for Tenerife, like the
+     hero above: once the trip is published, use its own storyMoments and empty this list. */
+  moments: { media: [], extra: [
+    { at: 3, src: "tenerife/open-arms", alt: "Με τα χέρια ανοιχτά, πάνω από τα βουνά", altEn: "Arms wide open, above the mountains", place: "Τενερίφη", placeEn: "Tenerife", start: "2026-12-10", end: "2026-12-14" },
+    { at: 5, video: "tenerife/v-pilot-whales", alt: "Μαυροδέλφινα δίπλα στο σκάφος", altEn: "Pilot whales alongside the boat", place: "Τενερίφη", placeEn: "Tenerife", start: "2026-12-10", end: "2026-12-14" }
+  ] },
   demoPool: [
     { src: "stories/demo-alpine-lake", alt: "Αλπική λίμνη με κορυφές", altEn: "An alpine lake beneath the peaks" },
     { src: "stories/demo-atlas-valley", alt: "Κοιλάδα ανάμεσα σε χιονισμένα βουνά", altEn: "A valley between snow-capped mountains" },

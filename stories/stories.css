@@ -178,7 +178,7 @@ html:has(.page-stories) { scroll-behavior: smooth; }
 .sm-head .b-eyebrow { grid-column: 1 / -1; margin-bottom: 1.2rem; }
 .sm-title { grid-column: 1 / span 8; font-weight: 800; letter-spacing: -.05em; line-height: .9; text-transform: lowercase; font-size: clamp(2.5rem, 1rem + 4.2vw, 5.5rem); text-wrap: balance; }
 .sm-copy { grid-column: 9 / -1; font-size: var(--fs-lead); line-height: 1.5; color: var(--parch-80); max-width: 24rem; padding-bottom: .5rem; }
-.sm-scene { position: relative; height: 250svh; margin-top: clamp(2.5rem, 1.5rem + 3vw, 4.5rem); }
+.sm-scene { position: relative; height: calc(100svh + var(--glides, 5) * 30svh); margin-top: clamp(2.5rem, 1.5rem + 3vw, 4.5rem); }
 .sm-stage { position: sticky; top: 0; height: 100svh; min-height: 600px; overflow: hidden; }
 .sm-sheet {
   --cols: 8; position: absolute; inset: calc(var(--header-h) + .6rem) var(--gutter) 1.4rem; counter-reset: frame;
@@ -292,7 +292,7 @@ html:has(.page-stories) { scroll-behavior: smooth; }
   .sc-sfx { margin-top: 1.6rem; }
   .sc-list { gap: 4rem; }
 
-  .sm-scene { height: 230svh; }
+  .sm-scene { height: calc(100svh + var(--glides, 5) * 26svh); }
   .sm-sheet { --cols: 4; inset: calc(var(--header-h) + .4rem) var(--gutter) 1rem; }
   .sm-loupe { width: min(66vw, 340px); }
   .sm-ring { inset: -8px; }

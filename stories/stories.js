@@ -358,7 +358,7 @@
     var override = (CFG.moments && CFG.moments.media) || [];
     var stops = [], sheetPool = [], seen = {};
     function add(arr, m) { var k = key(m); if (!m || seen[k] || used[k]) return; seen[k] = 1; arr.push(m); }
-    if (override.length) override.forEach(function (m) { var o = m.video ? { video: m.video } : { src: m.src }; o.alt = (EN ? m.altEn : m.alt) || ""; o.x = real[0] || {}; add(stops, o); });
+    if (override.length) override.forEach(function (m) { var o = m.video ? { video: m.video } : { src: m.src }; o.alt = (EN ? m.altEn : m.alt) || ""; o.x = sourceOf(m, real); add(stops, o); });
     else interleave(real.map(function (x) {
       return (x.storyMoments || []).map(function (p) { var o = fromPath(p, x); o.alt = altOf(p, x); return o; });
     })).forEach(function (m) { add(stops, m); });
@@ -373,6 +373,12 @@
         if (wantVid && vi < vids.length) add(stops, vids[vi++]); else if (ii < ims.length) add(stops, ims[ii++]); else if (vi < vids.length) add(stops, vids[vi++]);
       }
     }
+    /* editorial additions: placed among the automatic moments at their 1-based position (`at`), nothing is replaced */
+    ((CFG.moments && CFG.moments.extra) || []).forEach(function (m) {
+      var one = [], o = m.video ? { video: m.video } : { src: m.src };
+      o.alt = (EN ? m.altEn : m.alt) || ""; o.x = sourceOf(m, real); add(one, o);
+      if (one.length) stops.splice(m.at ? Math.min(m.at - 1, stops.length) : stops.length, 0, one[0]);
+    });
     interleave(auto).forEach(function (m) { add(sheetPool, m); });
     var total = stops.length + sheetPool.length;
     if (stops.length < 4 || total < 6) { sm.remove(); return; } /* not enough authentic material: the section steps aside */
@@ -402,6 +408,7 @@
     var sheet = sm.querySelector("[data-sm-sheet]"), lens = sm.querySelector("[data-sm-lens]"), loupe = sm.querySelector("[data-sm-loupe]");
     var stage = sm.querySelector("[data-sm-stage]"), scene = sm.querySelector("[data-sm-scene]");
     sheet.style.setProperty("--n", cells.length);
+    if (stops.length > 6) scene.style.setProperty("--glides", stops.length - 1); /* more moments, same pace */
     sheet.innerHTML = cells.map(function (m, i) {
       var st = stopCell.indexOf(i);
       var im = '<img data-src="' + M + (m.video ? m.video + ".webp" : m.src + "-800.webp") + '" alt="" decoding="async">';

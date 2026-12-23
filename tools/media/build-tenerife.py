@@ -1,10 +1,10 @@
 """along. — authentic Tenerife photographs in use before the WordPress entry exists (final media update, 2026-12-23).
-Founder portrait of /together/ and the Tenerife prints of the /stories/ Memory Wall. Crop, exposure / white balance and
+Founder portrait of /together/, the Tenerife prints of the /stories/ Memory Wall and its two moments on the Light Table. Crop, exposure / white balance and
 web export only: no retouching of people. Originals stay outside the repo.
 
   python3 tools/media/build-tenerife.py <folder with the IMG_*.HEIC / .DNG originals>
 """
-import io, os, sys
+import io, os, subprocess, sys
 import numpy as np
 from PIL import Image, ImageCms, ImageOps
 import pillow_heif
@@ -18,7 +18,11 @@ ITEMS = [
     ("tenerife/van-laughs", "IMG_2873.JPG.jpeg", (0, 600, 1179, 2074), (800, 1600), 1.0, 1.06, 1.04, .008, 1),
     ("tenerife/cliffs-from-the-boat", "WhatsApp Image 2026-12-22 at 21.26.08.jpeg", (0, 330, 1200, 1130), (800, 1600), 1.06, 1.0, .98, .008, .88),
     ("tenerife/surfer-shore", "IMG_3415.HEIC", (500, 1150, 2700, 3900), (800, 1600), 1.04, 1.05, 1.02, .016, .8),
+    ("tenerife/open-arms", "IMG_3084.HEIC", (0, 1550, 2120, 4000), (800, 1600), 1.06, 1.04, 1.02, .012, .85),
 ]
+# silent loops (720x900, cropped to the subject): name, source (SDR, 720x1280), start s, length s; the last XF seconds dissolve into the first, so the loop has no cut
+CLIPS = [("tenerife/v-pilot-whales", "IMG_3345.MOV", 5.9, 4.4)]
+XF = .4
 
 
 def load(path):
@@ -49,3 +53,14 @@ for name, src, box, widths, *look in ITEMS:
         p = os.path.join(ROOT, "%s-%d.webp" % (name, w))
         out.save(p, quality=82 if w == 800 else 80, method=6)
         print(p, out.size, "%d KB" % (os.path.getsize(p) // 1024))
+
+for name, src, start, length in CLIPS:
+    p = os.path.join(ROOT, name)
+    graph = ("[0:v]trim=%g:%g,setpts=PTS-STARTPTS,fps=30,crop=720:900:0:300,hqdn3d=2:1.5:4:4,split[a][b];[a]trim=%g,setpts=PTS-STARTPTS[body];"
+             "[b]trim=0:%g,setpts=PTS-STARTPTS[head];[body][head]xfade=duration=%g:offset=%g,format=yuv420p[v]"
+             % (start, start + length, XF, XF, XF, length - 2 * XF))
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(sys.argv[1], src), "-filter_complex", graph, "-map", "[v]", "-an",
+                    "-map_metadata", "-1", "-c:v", "libx264", "-preset", "slow", "-crf", "31", "-movflags", "+faststart", p + ".mp4"], check=True)
+    frame = subprocess.run(["ffmpeg", "-v", "error", "-i", p + ".mp4", "-frames:v", "1", "-f", "image2pipe", "-c:v", "png", "-"], check=True, capture_output=True).stdout
+    Image.open(io.BytesIO(frame)).convert("RGB").save(p + ".webp", quality=80, method=6)
+    print(p, "%d KB" % (os.path.getsize(p + ".mp4") // 1024))

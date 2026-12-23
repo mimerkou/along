@@ -96,7 +96,7 @@ const PAIRS = [
   ['<span class="meta">Ανακάλυψε · Ζήσε · Μοιράσου</span>', '<span class="meta">Discover · Experience · Connect</span>'],
 
   /* ---- 04 Founder ---- */
-  ['alt="Ο Κωνσταντίνος Μάης, ιδρυτής του along., στην όχθη της λίμνης του Μπλεντ στη Σλοβενία"', 'alt="Konstantinos Mais, founder of along., on the shore of Lake Bled in Slovenia"'],
+  ['alt="Ο Κωνσταντίνος Μάης, ιδρυτής του along., σε γέφυρα πάνω από τον ποταμό Λιουμπλιάνιτσα στη Λιουμπλιάνα"', 'alt="Konstantinos Mais, founder of along., on a bridge over the Ljubljanica river in Ljubljana"'],
   ['<span class="b-eyebrow__dot" aria-hidden="true"></span>Η ιστορία μας</p>', '<span class="b-eyebrow__dot" aria-hidden="true"></span>Our story</p>'],
   ['<span class="b-founder__line"><span>όλα ξεκίνησαν από</span></span>\n        <span class="b-founder__line"><span>δύο μεγάλες <span class="b-nowrap">αγάπες<span class="b-dot" aria-hidden="true"></span></span><span class="sr-only">.</span></span></span>',
    '<span class="b-founder__line"><span>it all began with</span></span>\n        <span class="b-founder__line"><span>two <span class="b-nowrap">passions<span class="b-dot" aria-hidden="true"></span></span><span class="sr-only">.</span></span></span>'],
