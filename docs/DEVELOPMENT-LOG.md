@@ -783,3 +783,4 @@
 - Προσωρινή editorial επιλογή στο `shared/stories-page.js → hero.media` (βλ. ALONG-STORIES-RULES): η Τενερίφη δίνει μόνο λεζάντα, χωρίς εγγραφή, link, φίλτρο ή χάρτη. Το εύρος ημερομηνιών του wall ακολουθεί τα prints (Απρ 2026 — Δεκ 2026).
 - Checks (τοπικά, 1920×1080, 1440×900, 768×1024, 390×844, έξι σελίδες): άνοιγμα τελείας, autoplay/pause/loop, σωστό αρχείο ανά συσκευή, crops, εικόνες, console, overflow, switcher: καθαρά. Archive και Moments του Stories ίδια με πριν.
 - Pending για WordPress: gallery πεδίο για το wall, video/poster πεδία hero, εγγραφή Τενερίφης. Προτάσεις: `founder-home` της αρχικής. Not verified: πραγματικές συσκευές, Safari/Firefox.
+- Commit 6c0a3e0. Live (along-travel.netlify.app, built-in browser): έξι σελίδες 200, noindex, νέα assets, film σε αναπαραγωγή, wall και πορτραίτο EL/EN, χωρίς broken εικόνες, console errors ή overflow.
